@@ -17,12 +17,14 @@ flowchart LR
     IN[Inbound call] --> DIAL[Dial owner 18s]
     SMSIN[Inbound SMS]
   end
-  DIAL -- no answer --> TB[/twilio/voice/dial-result/] --> TXT[Text-back]
-  SMSIN --> OPT{STOP / YES / reply}
-  FORM[Web form / FB lead / GHL] --> LEAD[/leads/] --> TXT2[Text in seconds] & CALL[Retell outbound call]
-  CALL & RIN[Retell inbound agent] --> FN[/retell/functions/<br/>check_availability · book_appointment · take_message/]
-  RIN --> WH[/retell/webhook/ call_analyzed] --> SEQ[Recovery sequences]
-  CRON[cron / n8n every 5 min] --> TICK[/jobs/tick/] --> SEQ
+  DIAL -- no answer --> TB["dial-result webhook"] --> TXT[Text-back]
+  SMSIN --> OPT{"STOP / YES / reply"}
+  FORM["Web form / FB lead / GHL"] --> LEAD["POST /leads"] --> TXT2[Text in seconds]
+  LEAD --> CALL[Retell outbound call]
+  CALL --> FN["Retell functions: check_availability, book_appointment, take_message"]
+  RIN[Retell inbound agent] --> FN
+  RIN --> WH["call_analyzed webhook"] --> SEQ[Recovery sequences]
+  CRON["cron / n8n every 5 min"] --> TICK["POST /jobs/tick"] --> SEQ
 ```
 
 ## Compliance built in, not bolted on
