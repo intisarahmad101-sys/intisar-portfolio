@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:8.0
+    volumes: [mongo:/data/db]
+  api:
+    build: .
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/shop
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:?set FIREBASE_PROJECT_ID in .env}
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase.json
+    secrets: [firebase.json]
+    depends_on: [mongo]
+    ports: ["4000:4000"]
+secrets:
+  firebase.json:
+    file: ./firebase-service-account.json   # downloaded from Firebase console; never committed
+volumes:
+  mongo:
