@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Audit a domain's DNS: A/AAAA, MX, NS, SPF, DMARC, CAA, and whether the
+# authoritative nameservers agree on the SOA serial.
+# Usage: dns-audit example.com
+set -euo pipefail
+[[ $# -eq 1 ]] || { echo "usage: $(basename "$0") domain" >&2; exit 64; }
+command -v dig >/dev/null || { echo "dig not found: install dnsutils (Debian/Ubuntu) or bind-utils (RHEL)" >&2; exit 69; }
+domain=$1 issues=0
+
+q() { dig +short +time=3 +tries=2 "$@" 2>/dev/null; }
+section() { printf '\n== %s\n' "$1"; }
+problem() { printf '  ! %s\n' "$1"; issues=$((issues + 1)); }
+show() {  # show LABEL VALUES: print each line of VALUES with a label
+  local label=$1 line
+  while IFS= read -r line; do printf '  %-5s %s\n' "$label" "$line"; done <<<"$2"
+}
+
+section "Addresses"
+a=$(q A "$domain"); aaaa=$(q AAAA "$domain")
+if [[ -n $a ]]; then show A "$a"; else problem "no A record"; fi
+if [[ -n $aaaa ]]; then show AAAA "$aaaa"; fi
+
+section "Nameservers"
+ns=$(q NS "$domain")
+if [[ -z $ns ]]; then problem "no NS records"; else
+  serials=()
+  while read -r server; do
+    serial=$(dig +short +time=3 SOA "$domain" "@$server" | awk '{print $3}')
+    printf '  %-36s serial %s\n' "$server" "${serial:-timeout}"
+    serials+=("${serial:-x}")
+  done <<<"$ns"
+  [[ $(printf '%s\n' "${serials[@]}" | sort -u | wc -l) -eq 1 ]] || problem "nameservers disagree on SOA serial (zone not in sync)"
+fi
+
+section "Mail"
+mx=$(q MX "$domain")
+if [[ -n $mx ]]; then show MX "$mx"; else echo "  (no MX: domain does not receive mail)"; fi
+spf=$(q TXT "$domain" | grep -i 'v=spf1' || true)
+if [[ -z $spf ]]; then problem "no SPF record"
+else
+  echo "  SPF   $spf"
+  if [[ $(wc -l <<<"$spf") -gt 1 ]]; then problem "more than one SPF record (receivers treat this as permerror)"; fi
+  if grep -q '+all' <<<"$spf"; then problem "SPF ends in +all (anyone can send as this domain)"; fi
+fi
+dmarc=$(q TXT "_dmarc.$domain" | grep -i 'v=DMARC1' || true)
+if [[ -z $dmarc ]]; then problem "no DMARC record at _dmarc.$domain"
+else
+  echo "  DMARC $dmarc"
+  if grep -qi "p=none" <<<"$dmarc"; then echo "  - DMARC policy is p=none (monitor only); move to quarantine once reports are clean"; fi
+fi
+
+section "CAA"
+caa=$(q CAA "$domain")
+if [[ -n $caa ]]; then show CAA "$caa"; else echo "  (no CAA: any certificate authority may issue for this domain)"; fi
+
+printf '\n%d issue(s) found\n' "$issues"
+(( issues == 0 ))

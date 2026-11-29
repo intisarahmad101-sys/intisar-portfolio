@@ -1,0 +1,31 @@
+parameters:
+  - name: namespace
+    type: string
+  - name: valuesFile
+    type: string
+    default: ""
+  - name: host
+    type: string
+
+steps:
+  - task: HelmInstaller@1
+    inputs: {helmVersionToInstall: 3.16.4}
+  - task: HelmDeploy@1
+    displayName: Helm upgrade ${{ parameters.namespace }}
+    inputs:
+      connectionType: Kubernetes Service Connection
+      kubernetesServiceEndpoint: $(aksServiceConnection)
+      namespace: ${{ parameters.namespace }}
+      command: upgrade
+      chartType: FilePath
+      chartPath: $(Pipeline.Workspace)/chart
+      releaseName: rag
+      install: true
+      waitForExecution: true
+      ${{ if ne(parameters.valuesFile, '') }}:
+        valueFile: $(Pipeline.Workspace)/chart/${{ parameters.valuesFile }}
+      overrideValues: >-
+        image.repository=$(acrLoginServer)/$(imageRepo),image.tag=$(tag),ingress.host=${{ parameters.host }}
+      arguments: --atomic --timeout 5m
+  - script: curl --fail --retry 5 --retry-delay 5 --max-time 10 "https://${{ parameters.host }}/health"
+    displayName: Smoke test

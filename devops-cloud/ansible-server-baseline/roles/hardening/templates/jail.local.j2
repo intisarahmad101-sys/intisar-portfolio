@@ -1,0 +1,13 @@
+[DEFAULT]
+bantime = {{ hardening_fail2ban_bantime }}
+findtime = 10m
+maxretry = {{ hardening_fail2ban_maxretry }}
+backend = systemd
+
+[sshd]
+enabled = true
+port = {{ ssh_port }}
+
+[nginx-limit-req]
+enabled = true
+logpath = /var/log/nginx/error.log

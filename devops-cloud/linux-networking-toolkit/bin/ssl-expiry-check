@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Report TLS certificate expiry for one or more hosts.
+# Usage: ssl-expiry-check [-w WARN_DAYS] [-c CRIT_DAYS] host[:port] ...
+# Exit: 0 all OK, 1 at least one warning, 2 at least one critical or unreachable.
+set -euo pipefail
+
+warn=21 crit=7
+while getopts ":w:c:h" opt; do
+  case $opt in
+    w) warn=$OPTARG ;;
+    c) crit=$OPTARG ;;
+    h) sed -n '2,4p' "$0"; exit 0 ;;
+    *) echo "unknown option -$OPTARG" >&2; exit 64 ;;
+  esac
+done
+shift $((OPTIND - 1))
+[[ $# -gt 0 ]] || { echo "usage: $(basename "$0") [-w days] [-c days] host[:port] ..." >&2; exit 64; }
+
+days_left() {  # $1 = notAfter date string
+  local end now
+  end=$(date -d "$1" +%s) now=$(date +%s)
+  echo $(( (end - now) / 86400 ))
+}
+
+status=0
+printf '%-32s %-6s %-28s %s\n' HOST DAYS EXPIRES ISSUER
+for target in "$@"; do
+  host=${target%%:*}
+  port=${target##*:}; [[ $port == "$target" ]] && port=443
+  if ! cert=$(timeout 10 openssl s_client -connect "$host:$port" -servername "$host" </dev/null 2>/dev/null \
+              | openssl x509 -noout -enddate -issuer 2>/dev/null); then
+    printf '%-32s %-6s %s\n' "$target" "ERR" "no certificate (unreachable or not TLS)"
+    status=2; continue
+  fi
+  end=$(sed -n 's/^notAfter=//p' <<<"$cert")
+  issuer=$(sed -n 's/^issuer=.*O *= *\([^,]*\).*/\1/p' <<<"$cert")
+  left=$(days_left "$end")
+  flag=""
+  if (( left <= crit )); then flag=" CRITICAL"; status=2
+  elif (( left <= warn )); then flag=" WARN"; (( status < 1 )) && status=1
+  fi
+  printf '%-32s %-6s %-28s %s%s\n' "$target" "$left" "$end" "${issuer:-unknown}" "$flag"
+done
+exit $status

@@ -1,0 +1,51 @@
+image:
+  repository: acrwebplatformdev.azurecr.io/rag-api
+  tag: ""            # defaults to .Chart.AppVersion
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+containerPort: 8000
+
+env:
+  LLM_PROVIDER: extractive
+
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {memory: 512Mi}
+
+probes:
+  path: /health
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPU: 70
+
+pdb:
+  minAvailable: 1
+
+serviceAccount:
+  create: true
+  # Azure workload identity: client ID of a user-assigned managed identity
+  workloadIdentityClientId: ""
+
+ingress:
+  enabled: true
+  className: nginx
+  host: api.example.com
+  tls: true
+  clusterIssuer: letsencrypt-prod
+
+networkPolicy:
+  enabled: true
+  ingressNamespace: ingress-nginx
+
+keyVault:
+  enabled: false
+  name: ""
+  tenantId: ""
+  secrets: []        # [{name: LLM_API_KEY, key: llm-api-key}]
+
+nodeSelector:
+  workload: apps

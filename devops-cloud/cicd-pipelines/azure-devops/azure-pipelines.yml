@@ -1,0 +1,95 @@
+# Azure DevOps multi-stage pipeline: CI -> Dev -> Prod (manual approval on the Prod environment).
+trigger:
+  branches:
+    include: [main]
+  paths:
+    include: [ai-engineering/rag-knowledge-assistant/*, devops-cloud/k8s-helm-platform/*]
+
+pr:
+  branches:
+    include: [main]
+
+variables:
+  - group: platform-shared            # acrServiceConnection, aksServiceConnection, acrLoginServer, appHost
+  - name: appDir
+    value: ai-engineering/rag-knowledge-assistant
+  - name: chart
+    value: devops-cloud/k8s-helm-platform/charts/webapp
+  - name: imageRepo
+    value: rag-api
+  - name: tag
+    value: $(Build.SourceVersion)
+
+stages:
+  - stage: CI
+    jobs:
+      - job: Test
+        pool: {vmImage: ubuntu-24.04}
+        steps:
+          - task: UsePythonVersion@0
+            inputs: {versionSpec: "3.12"}
+          - script: |
+              pip install -r requirements.txt -r requirements-dev.txt
+              pytest -q --junitxml=$(Build.ArtifactStagingDirectory)/junit.xml
+            workingDirectory: $(appDir)
+            displayName: Unit tests
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFiles: $(Build.ArtifactStagingDirectory)/junit.xml
+
+      - job: BuildScanPush
+        dependsOn: Test
+        pool: {vmImage: ubuntu-24.04}
+        steps:
+          - task: Docker@2
+            displayName: Build image
+            inputs:
+              command: build
+              containerRegistry: $(acrServiceConnection)
+              repository: $(imageRepo)
+              Dockerfile: $(appDir)/Dockerfile
+              buildContext: $(appDir)
+              tags: $(tag)
+          - script: |
+              docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.57.0 \
+                image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+                $(acrLoginServer)/$(imageRepo):$(tag)
+            displayName: Trivy scan (fails on HIGH/CRITICAL)
+          - task: Docker@2
+            displayName: Push to ACR
+            condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+            inputs:
+              command: push
+              containerRegistry: $(acrServiceConnection)
+              repository: $(imageRepo)
+              tags: $(tag)
+          - publish: $(chart)
+            artifact: chart
+
+  - stage: Dev
+    dependsOn: CI
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+    jobs:
+      - deployment: DeployDev
+        environment: rag-dev
+        pool: {vmImage: ubuntu-24.04}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: templates/helm-deploy.yml
+                  parameters: {namespace: rag-dev, valuesFile: "", host: dev.$(appHost)}
+
+  - stage: Prod
+    dependsOn: Dev
+    jobs:
+      - deployment: DeployProd
+        environment: rag-prod           # approvals and checks are configured on this environment
+        pool: {vmImage: ubuntu-24.04}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: templates/helm-deploy.yml
+                  parameters: {namespace: rag, valuesFile: values-prod.yaml, host: $(appHost)}

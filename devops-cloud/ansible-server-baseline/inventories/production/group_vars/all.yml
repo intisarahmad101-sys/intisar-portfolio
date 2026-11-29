@@ -1,0 +1,11 @@
+---
+admin_users:
+  - name: deploy
+    pubkey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyReplaceMe deploy@workstation"
+ssh_port: 22
+timezone: UTC
+sites:
+  - domain: app.example.com
+    upstream: "127.0.0.1:8000"
+letsencrypt_email: ops@example.com
+letsencrypt_staging: false

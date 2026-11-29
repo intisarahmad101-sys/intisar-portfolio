@@ -1,0 +1,5 @@
+project       = "webplatform"
+environment   = "prod"
+location      = "eastus2"
+alert_email   = "alerts@example.com"
+address_space = "10.30.0.0/16"

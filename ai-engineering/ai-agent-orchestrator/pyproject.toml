@@ -1,0 +1,12 @@
+[project]
+name = "agentkit"
+version = "1.0.0"
+description = "Small, inspectable tool-calling agent loop with approvals and traces"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
