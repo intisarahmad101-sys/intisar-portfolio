@@ -1,0 +1,277 @@
+{
+  "id": "5Lq7z9KhxvH3jvbm",
+  "name": "Lead intake → GoHighLevel → AI call",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "71718d9e-109e-4e52-9233-2466a0ba5e62",
+      "name": "Form webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "aec899aa-2965-4841-9be3-abd093313611"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "58f81175-3356-4561-a6db-e8a9026ebc1b",
+              "name": "name",
+              "value": "={{ ($json.body.name || [$json.body.first_name, $json.body.last_name].join(' ')).trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "befc2176-7dec-460b-b87f-8245eb4e48eb",
+              "name": "phone",
+              "value": "={{ ($json.body.phone || '').replace(/[^0-9+]/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "29080eda-b6ab-4e53-8524-c5dee9f69908",
+              "name": "email",
+              "value": "={{ $json.body.email || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "04274258-26e7-4fe1-998c-4e92cc5d96cd",
+              "name": "service",
+              "value": "={{ $json.body.service || 'General enquiry' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5df4b74-c23e-40f8-94bc-8dd20f1e33ea",
+              "name": "source",
+              "value": "={{ $json.body.source || 'website' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bb0f5ea3-ce46-4e99-95ef-067098f1e65e",
+      "name": "Normalise fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "b01250ec-3a46-4c27-92a4-6b9ea9aea316",
+              "leftValue": "={{ $json.phone.replace(/[^0-9]/g, '').length }}",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "472617dd-7e22-4ce6-a8f9-b33c68aa780f",
+      "name": "Has a phone number?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/contacts/upsert",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ locationId: \"YOUR_LOCATION_ID\", firstName: $json.name.split(\" \")[0], lastName: $json.name.split(\" \").slice(1).join(\" \"), phone: $json.phone, email: $json.email || undefined, source: $json.source, tags: [\"new-lead\", \"n8n\"] }) }}"
+      },
+      "id": "70cb4f2f-0182-41f5-a4fd-0eb334a4168a",
+      "name": "Upsert contact in GoHighLevel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "GoHighLevel token (Authorization: Bearer ...)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://voice.example.com/leads",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: $('Normalise fields').item.json.name, phone: $('Normalise fields').item.json.phone, service: $('Normalise fields').item.json.service, source: $('Normalise fields').item.json.source }) }}"
+      },
+      "id": "620b4516-aa9c-48d0-a9cb-052b80d46a35",
+      "name": "Text + AI call (speed-to-lead)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "AI front desk secret (X-Webhook-Secret)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, lead_id: $json.lead_id, response_seconds: $json.response_seconds }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "67e48df4-571c-4866-bc6b-059d457be3c5",
+      "name": "Respond 201",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1160,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: \"A valid phone number is required so we can call you back.\" }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "id": "28cde70a-b85d-4e0a-82a7-85f7b78490d5",
+      "name": "Respond 422",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Form webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalise fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise fields": {
+      "main": [
+        [
+          {
+            "node": "Has a phone number?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has a phone number?": {
+      "main": [
+        [
+          {
+            "node": "Upsert contact in GoHighLevel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 422",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert contact in GoHighLevel": {
+      "main": [
+        [
+          {
+            "node": "Text + AI call (speed-to-lead)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text + AI call (speed-to-lead)": {
+      "main": [
+        [
+          {
+            "node": "Respond 201",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "versionId": "1a28505b-fbb9-443e-9467-b208b6fa99bc"
+}

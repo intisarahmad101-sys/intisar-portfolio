@@ -1,0 +1,51 @@
+[
+  {
+    "type": "custom",
+    "name": "check_availability",
+    "description": "Get up to three open 2-hour arrival windows. Use before offering times.",
+    "url": "https://voice.example.com/retell/functions",
+    "speak_during_execution": true,
+    "execution_message_description": "Let me check the schedule.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "day": {"type": "string", "description": "'soonest', 'today', 'tomorrow' or a date as YYYY-MM-DD"}
+      },
+      "required": ["day"]
+    }
+  },
+  {
+    "type": "custom",
+    "name": "book_appointment",
+    "description": "Book one arrival window returned by check_availability.",
+    "url": "https://voice.example.com/retell/functions",
+    "speak_during_execution": true,
+    "execution_message_description": "Booking that for you now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "window_id": {"type": "string", "description": "window_id from check_availability"},
+        "name": {"type": "string"},
+        "service": {"type": "string", "description": "e.g. AC repair, furnace tune-up"},
+        "address": {"type": "string"},
+        "phone": {"type": "string", "description": "only if different from the number they are calling from"}
+      },
+      "required": ["window_id", "name", "service", "address"]
+    }
+  },
+  {
+    "type": "custom",
+    "name": "take_message",
+    "description": "Pass a message to the team for a call back (questions, quotes, urgent issues).",
+    "url": "https://voice.example.com/retell/functions",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "reason": {"type": "string"},
+        "callback_number": {"type": "string"}
+      },
+      "required": ["name", "reason"]
+    }
+  }
+]

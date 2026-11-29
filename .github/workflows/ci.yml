@@ -1,0 +1,107 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: python / ${{ matrix.project }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: ai-engineering/rag-knowledge-assistant
+            install: pip install -r requirements.txt -r requirements-dev.txt
+            test: pytest -q
+          - project: ai-engineering/mcp-business-tools
+            install: pip install -e ".[dev]"
+            test: pytest -q
+          - project: ai-engineering/ai-agent-orchestrator
+            install: pip install -e ".[dev]"
+            test: pytest -q
+          - project: full-stack/clinic-booking-platform/backend
+            install: pip install -r requirements.txt -r requirements-dev.txt
+            test: pytest -q
+          - project: full-stack/django-inventory-api
+            install: pip install Django djangorestframework django-filter
+            test: python manage.py test
+          - project: voice-automation/ai-front-desk-suite
+            install: pip install -r requirements.txt -r requirements-dev.txt
+            test: pytest -q
+          - project: integrations/gohighlevel-sync
+            install: pip install -e ".[dev]"
+            test: pytest -q
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: ${{ matrix.install }}
+      - run: ${{ matrix.test }}
+
+  node:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Orders API (integration tests on in-memory MongoDB)
+        working-directory: full-stack/node-orders-api
+        run: npm install --no-audit --no-fund && npm test
+      - name: Clinic frontend (type-check and production build)
+        working-directory: full-stack/clinic-booking-platform/frontend
+        run: npm install --no-audit --no-fund && npx tsc --noEmit && npm run build
+
+  infrastructure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform fmt and validate (dev, prod)
+        working-directory: devops-cloud/azure-aks-terraform
+        run: |
+          terraform fmt -check -recursive
+          for env in dev prod; do
+            terraform -chdir=envs/$env init -backend=false -input=false
+            terraform -chdir=envs/$env validate
+          done
+      - uses: azure/setup-helm@v4
+      - name: Helm lint (default and prod values)
+        working-directory: devops-cloud/k8s-helm-platform
+        run: |
+          helm lint charts/webapp
+          helm lint charts/webapp -f charts/webapp/values-prod.yaml --set serviceAccount.workloadIdentityClientId=ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ansible syntax check and lint
+        working-directory: devops-cloud/ansible-server-baseline
+        run: |
+          pip install ansible-core ansible-lint
+          ansible-galaxy collection install -r requirements.yml
+          ansible-playbook site.yml --syntax-check
+          ansible-lint
+      - name: ShellCheck and toolkit tests
+        run: |
+          shellcheck devops-cloud/linux-networking-toolkit/bin/* devops-cloud/linux-networking-toolkit/tests/*.sh \
+            devops-cloud/azure-aks-terraform/scripts/*.sh devops-cloud/k8s-helm-platform/cluster/*.sh
+          devops-cloud/linux-networking-toolkit/tests/test_toolkit.sh
+      - name: Lint example pipelines and n8n exports
+        run: |
+          pip install actionlint-py
+          actionlint devops-cloud/cicd-pipelines/github-actions/*.yml .github/workflows/*.yml
+          python integrations/n8n-workflows/validate.py

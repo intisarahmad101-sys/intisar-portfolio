@@ -1,0 +1,130 @@
+{
+  "id": "vzgpC1rZKvaQpuab",
+  "name": "Daily front desk report → Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "bafd572e-7660-43ad-a9e6-b942d97efe18",
+      "name": "Every day 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://voice.example.com/ops/metrics?days=7",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "1d0f2129-8bdd-4d36-8793-6df972685856",
+      "name": "Get metrics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "AI front desk secret (X-Webhook-Secret)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const m = $input.first().json;\nconst fmt = (n) => (n === null || n === undefined ? 'n/a' : n);\nconst text = [\n  `*Front desk, last ${m.period_days} days*`,\n  `• Missed calls: ${m.missed_calls} (callers who later booked: ${m.missed_callers_who_booked})`,\n  `• Text-backs sent: ${m.textbacks_sent}`,\n  `• Leads: ${m.leads}, booked: ${m.leads_booked}, median first response: ${fmt(m.median_lead_response_seconds)} s`,\n  `• Jobs booked by the AI receptionist: ${m.ai_bookings}`,\n  `• Estimated recovered revenue: $${m.estimated_recovered_revenue} (${m.estimate_basis})`,\n].join('\\n');\nreturn [{ json: { text } }];"
+      },
+      "id": "457dbec3-3d40-469d-9a9b-0d28cb9b5796",
+      "name": "Format report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}"
+      },
+      "id": "333f7d07-1c0f-4f36-8784-5f2f61c4d5c7",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every day 08:00": {
+      "main": [
+        [
+          {
+            "node": "Get metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get metrics": {
+      "main": [
+        [
+          {
+            "node": "Format report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format report": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "versionId": "f4aa0851-e7f9-41de-bb3e-d6faa9550de9"
+}

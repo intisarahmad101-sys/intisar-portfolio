@@ -1,0 +1,2 @@
+pytest>=8
+twilio>=9          # only used to cross-check the signature implementation
