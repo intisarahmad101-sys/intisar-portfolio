@@ -75,6 +75,34 @@ jobs:
         working-directory: full-stack/clinic-booking-platform/frontend
         run: npm install --no-audit --no-fund && npx tsc --noEmit && npm run build
 
+  support-dashboard:
+    name: node / ai-support-agent-dashboard
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ai-engineering/ai-support-agent-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ai-engineering/ai-support-agent-dashboard/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Type-check and unit/API tests
+        run: npm run typecheck && npm test
+      - name: Production and static demo builds
+        run: npm run build && npm run build:demo
+      - name: Playwright smoke tests
+        run: npx playwright install --with-deps chromium && npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: ai-engineering/ai-support-agent-dashboard/playwright-report
+      - name: Docker image builds
+        run: docker build -t support-agent-dashboard .
+
   infrastructure:
     runs-on: ubuntu-24.04
     steps:

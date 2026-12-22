@@ -27,6 +27,7 @@ Every project below is working code with its own README and tests, and CI runs t
 | [RAG knowledge assistant](ai-engineering/rag-knowledge-assistant) | Staff ask questions about company documents and get answers that cite the exact passage | FastAPI, pgvector, hybrid BM25 + vector search, OpenAI / Anthropic / Ollama |
 | [AI agent orchestrator](ai-engineering/ai-agent-orchestrator) | Tool-calling agent with approval gates for risky actions and a full trace of every step | Python, JSON-schema tools, OpenAI-compatible APIs |
 | [MCP business tools server](ai-engineering/mcp-business-tools) | Lets an AI assistant check availability, book and cancel jobs without direct database access | Model Context Protocol, Python |
+| [AI support agent + dashboard](ai-engineering/ai-support-agent-dashboard) | Support agent that looks up orders, answers FAQs and requests refunds that a supervisor must approve; dashboard tracks resolution rate, handoffs and the approval queue | TypeScript, Node.js/Express, React/Vite, OpenAI-compatible / Anthropic / offline LLM, Vitest, Playwright, Docker |
 
 ### Automation & n8n
 
