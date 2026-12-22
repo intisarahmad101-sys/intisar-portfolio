@@ -47,6 +47,9 @@ jobs:
           - project: voice-automation/voice-receptionist-webhooks
             install: pip install -r requirements.txt -r requirements-dev.txt
             test: pytest -q
+          - project: integrations/n8n-workflow-pack
+            install: pip install -r requirements-dev.txt
+            test: pytest -q && python validate.py
     defaults:
       run:
         working-directory: ${{ matrix.project }}

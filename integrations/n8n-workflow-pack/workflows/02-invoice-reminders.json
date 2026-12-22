@@ -1,0 +1,413 @@
+{
+  "name": "Invoice reminders (3 days before → due → 7 → 14 days overdue)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "d9678da5-929b-5435-aa07-85b63e3661a6",
+      "name": "Weekdays 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9e1c738f-7331-5f28-8762-378cf391f521",
+              "name": "accountingApiUrl",
+              "value": "https://accounting.example.com/api/v1",
+              "type": "string"
+            },
+            {
+              "id": "dcee033f-f412-5749-b1c7-4ef075282907",
+              "name": "financeChannel",
+              "value": "#finance",
+              "type": "string"
+            },
+            {
+              "id": "c140577b-9124-5c72-8140-c0c60f0c5b46",
+              "name": "fromEmail",
+              "value": "accounts@example.com",
+              "type": "string"
+            },
+            {
+              "id": "58958e8b-1bd8-548b-a94d-dbccab6bfbc0",
+              "name": "companyName",
+              "value": "Example Studio LLC",
+              "type": "string"
+            },
+            {
+              "id": "ab03304a-4d48-5eb2-9945-e854f5fc77d9",
+              "name": "payUrlBase",
+              "value": "https://pay.example.com/invoice/",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "30a1c662-cafa-5193-ad8d-02e95d815706",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.accountingApiUrl }}/invoices",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "open"
+            },
+            {
+              "name": "limit",
+              "value": "500"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "730e7251-d513-5ad1-866b-e76165df0459",
+      "name": "Fetch open invoices",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Accounting API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.financeChannel }}",
+          "mode": "name"
+        },
+        "text": "=:warning: Invoice reminders did not run: could not load open invoices ({{ $json.error?.message || $json.error || 'unknown error' }}). No emails were sent today.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "f086f4a8-d948-5da2-aab6-4cf836ddd065",
+      "name": "Alert finance: fetch failed",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        500
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// One reminder per invoice per stage. Stages are cumulative, so a stage missed over a weekend is sent on the next run,\n// and lastReminderStage (written back after each send) stops the same stage going out twice.\nconst cfg = $('Config').first().json;\nconst first = $input.first().json;\nconst list = Array.isArray(first) ? first\n  : Array.isArray(first.invoices) ? first.invoices\n  : Array.isArray(first.data) ? first.data\n  : $input.all().map((i) => i.json);\nconst STAGES = [\n  { key: 'upcoming', day: -3 },\n  { key: 'due', day: 0 },\n  { key: 'overdue', day: 7 },\n  { key: 'final', day: 14 },\n];\nconst ORDER = STAGES.map((s) => s.key);\nconst DAY = 86400000;\nconst today = new Date();\ntoday.setUTCHours(0, 0, 0, 0);\nconst esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c]));\nconst money = (n, cur) => new Intl.NumberFormat('en-US', { style: 'currency', currency: cur || 'USD' }).format(n);\n\nconst out = [];\nfor (const inv of list) {\n  const balance = Number(inv.amountDue ?? inv.balance ?? 0);\n  if (!inv.id || !inv.dueDate || !(balance > 0) || !inv.customerEmail || inv.paused) continue;\n  const due = new Date(inv.dueDate);\n  if (Number.isNaN(due.getTime())) continue;\n  due.setUTCHours(0, 0, 0, 0);\n  const daysPastDue = Math.round((today - due) / DAY);\n  const reached = STAGES.filter((s) => daysPastDue >= s.day);\n  if (!reached.length) continue;\n  const stage = reached[reached.length - 1].key;\n  if (ORDER.indexOf(inv.lastReminderStage ?? '') >= ORDER.indexOf(stage)) continue;\n\n  const amount = money(balance, inv.currency);\n  const number = inv.number ?? inv.id;\n  const name = esc(inv.customerName || 'there');\n  const payUrl = inv.paymentUrl || `${cfg.payUrlBase}${encodeURIComponent(inv.id)}`;\n  const subject = {\n    upcoming: `Invoice ${number} for ${amount} is due on ${inv.dueDate}`,\n    due: `Invoice ${number} (${amount}) is due today`,\n    overdue: `Overdue: invoice ${number} for ${amount}`,\n    final: `Final notice: invoice ${number} is ${daysPastDue} days overdue`,\n  }[stage];\n  const lead = {\n    upcoming: `A quick heads-up that invoice ${esc(number)} for <b>${amount}</b> is due in ${-daysPastDue} day${daysPastDue === -1 ? '' : 's'}.`,\n    due: `Invoice ${esc(number)} for <b>${amount}</b> is due today.`,\n    overdue: `Invoice ${esc(number)} for <b>${amount}</b> is now ${daysPastDue} days past its due date of ${esc(inv.dueDate)}.`,\n    final: `Invoice ${esc(number)} for <b>${amount}</b> is ${daysPastDue} days overdue. Please arrange payment within 7 days or reply to agree a plan, otherwise we will pause further work.`,\n  }[stage];\n  const html = `<p>Hi ${name},</p><p>${lead}</p><p><a href=\"${esc(payUrl)}\">View and pay the invoice</a></p>`\n    + `<p>If you have already paid, please ignore this email or reply with the remittance so we can match it.</p>`\n    + `<p>Thanks,<br>${esc(cfg.companyName)}</p>`;\n  out.push({ json: { invoiceId: inv.id, number, customerName: inv.customerName ?? '', customerEmail: inv.customerEmail, amount, daysPastDue, stage, subject, html } });\n}\nreturn out;\n"
+      },
+      "id": "7ce9150c-70c8-55e4-a91c-bbd84326aa14",
+      "name": "Pick reminders due today",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.fromEmail }}",
+        "toEmail": "={{ $json.customerEmail }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "9fd7b89d-ea57-5139-b5e6-9b69cf18f4d7",
+      "name": "Send reminder email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        200
+      ],
+      "credentials": {
+        "smtp": {
+          "name": "SMTP"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.financeChannel }}",
+          "mode": "name"
+        },
+        "text": "=:warning: Reminder for invoice {{ $('Pick reminders due today').item.json.number }} to {{ $('Pick reminders due today').item.json.customerEmail }} failed: {{ $json.error?.message || $json.error }}. It will be retried on the next run.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "9c0eaf34-9bb7-5283-815d-0e0f454afbca",
+      "name": "Alert finance: email failed",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1100,
+        400
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Config').first().json.accountingApiUrl }}/invoices/{{ $('Pick reminders due today').item.json.invoiceId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ lastReminderStage: $('Pick reminders due today').item.json.stage, lastReminderAt: $now.toISO() }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "df011945-2867-5442-9872-f453eb8b1505",
+      "name": "Record reminder sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Accounting API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9a35e00d-6485-5508-8b4d-342a272b37f5",
+              "leftValue": "={{ $('Pick reminders due today').item.json.stage }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "final"
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "cbd48cfb-0c63-5766-9fe8-3906421ffc3c",
+      "name": "Final notice?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.financeChannel }}",
+          "mode": "name"
+        },
+        "text": "=:rotating_light: Final notice sent: invoice {{ $('Pick reminders due today').item.json.number }} — {{ $('Pick reminders due today').item.json.customerName }} — {{ $('Pick reminders due today').item.json.amount }}, {{ $('Pick reminders due today').item.json.daysPastDue }} days overdue. Please call the client.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "2537f5ef-7bf2-5cda-a2a8-7b2ca1dc0458",
+      "name": "Escalate to finance",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1540,
+        100
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Weekdays 09:00": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch open invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch open invoices": {
+      "main": [
+        [
+          {
+            "node": "Pick reminders due today",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert finance: fetch failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick reminders due today": {
+      "main": [
+        [
+          {
+            "node": "Send reminder email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send reminder email": {
+      "main": [
+        [
+          {
+            "node": "Record reminder sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert finance: email failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record reminder sent": {
+      "main": [
+        [
+          {
+            "node": "Final notice?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final notice?": {
+      "main": [
+        [
+          {
+            "node": "Escalate to finance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

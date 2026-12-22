@@ -1,0 +1,600 @@
+{
+  "name": "Lead capture → enrichment → HubSpot → Slack/email alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-capture",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "7465e818-eb78-5b52-aace-e2b7aecc6afd",
+      "name": "Lead form webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "78a6aa1a-97c8-5962-b40e-9a9420af26dd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54424a0b-144e-507a-a8f3-12f7687ed953",
+              "name": "enrichmentUrl",
+              "value": "https://enrichment.example.com/v1/companies/find",
+              "type": "string"
+            },
+            {
+              "id": "b0c6cfcc-0742-5b1c-b712-3f796d2c1718",
+              "name": "hotLeadScore",
+              "value": 70,
+              "type": "number"
+            },
+            {
+              "id": "1b5c53b8-1d82-5d73-9ecc-26a11fc60ddd",
+              "name": "salesChannel",
+              "value": "#sales-hot-leads",
+              "type": "string"
+            },
+            {
+              "id": "7c850cfa-d69c-504d-b39f-750a129d6e21",
+              "name": "opsChannel",
+              "value": "#automation-alerts",
+              "type": "string"
+            },
+            {
+              "id": "1a6a19d5-577e-528b-aea0-5442754a4e70",
+              "name": "salesEmail",
+              "value": "sales@example.com",
+              "type": "string"
+            },
+            {
+              "id": "c140577b-9124-5c72-8140-c0c60f0c5b46",
+              "name": "fromEmail",
+              "value": "automations@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "43397232-fe6c-5d05-9ad8-5db5c20e98e4",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalise any form payload (website, Facebook lead ads relay, Typeform, Webflow) into one lead shape.\nconst FREE = new Set(['gmail.com', 'googlemail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'live.com', 'msn.com',\n  'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'yandex.com', 'mail.com']);\nconst str = (v) => (v == null ? '' : String(v).trim());\nconst out = [];\nfor (const item of $('Lead form webhook').all()) {\n  const b = item.json.body ?? item.json;\n  const errors = [];\n  const email = str(b.email).toLowerCase();\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) errors.push('email is missing or invalid');\n  let firstName = str(b.first_name ?? b.firstName);\n  let lastName = str(b.last_name ?? b.lastName);\n  const full = str(b.name ?? b.full_name);\n  if (!firstName && full) {\n    const parts = full.split(/\\s+/);\n    firstName = parts.shift();\n    lastName = lastName || parts.join(' ');\n  }\n  if (!firstName) errors.push('name is required');\n  const rawPhone = str(b.phone);\n  const phone = rawPhone.replace(/[^\\d+]/g, '').replace(/(?!^)\\+/g, '');\n  if (rawPhone && phone.replace('+', '').length < 7) errors.push('phone looks too short');\n  if (str(b.hp_field)) errors.push('spam trap field was filled');\n  const emailDomain = email.includes('@') ? email.split('@')[1] : '';\n  const website = str(b.website).toLowerCase().replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split('/')[0];\n  const companyDomain = emailDomain && !FREE.has(emailDomain) ? emailDomain : website;\n  out.push({\n    json: {\n      valid: errors.length === 0,\n      errors,\n      lead: {\n        email, firstName, lastName, phone,\n        company: str(b.company),\n        companyDomain,\n        jobTitle: str(b.job_title ?? b.jobTitle),\n        message: str(b.message).slice(0, 2000),\n        source: str(b.utm_source ?? b.source) || 'website',\n        receivedAt: new Date().toISOString(),\n      },\n    },\n  });\n}\nreturn out;\n"
+      },
+      "id": "893dafd0-dd44-5e77-ab4e-98ff9c92b773",
+      "name": "Validate & normalise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4eb1c981-befb-51fb-8194-5696f075e667",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "4a1b1d11-c5dc-5205-81df-df61a245d547",
+      "name": "Valid lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'rejected', errors: $json.errors }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "id": "7654b052-e608-57f4-8f83-a94a65f9f554",
+      "name": "Reject (422)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "314127f8-8b26-53d4-b59f-0fd159d0d808",
+              "leftValue": "={{ $json.lead.companyDomain }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "dcb77a63-bb90-54bc-a821-fc08fbace538",
+      "name": "Has company domain?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.enrichmentUrl }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "domain",
+              "value": "={{ $json.lead.companyDomain }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "c3e97894-dbbf-5ffe-b879-ce19eb3c818e",
+      "name": "Enrich company",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Enrichment API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Works with or without enrichment: if the enrichment call failed or was skipped we score on form data alone.\nconst cfg = $('Config').first().json;\nconst lead = $('Validate & normalise').first().json.lead;\nconst raw = $input.first().json ?? {};\nconst enrichment = !raw.error && (raw.name || raw.employees || raw.industry) ? raw : null;\nconst reasons = [];\nlet score = 0;\nconst add = (pts, why) => { score += pts; reasons.push(`${pts > 0 ? '+' : ''}${pts} ${why}`); };\n\nif (lead.companyDomain) add(15, 'business email or website');\nelse add(-10, 'free email domain');\nif (lead.phone) add(10, 'phone provided');\nconst title = lead.jobTitle.toLowerCase();\nif (/\\b(ceo|cto|coo|founder|owner|president|director|vp|head|chief|partner|principal)\\b/.test(title)) add(20, 'decision-maker title');\nelse if (/\\b(manager|lead)\\b/.test(title)) add(10, 'manager title');\nif (/\\b(budget|quote|pricing|proposal|asap|urgent|this week|ready to)\\b/.test(lead.message.toLowerCase())) add(15, 'buying intent in message');\nif (['google-ads', 'referral', 'partner'].includes(lead.source.toLowerCase())) add(10, `high-intent source (${lead.source})`);\n\nconst employees = Number(enrichment?.employees ?? enrichment?.metrics?.employees ?? 0);\nif (employees >= 200) add(25, `${employees} employees`);\nelse if (employees >= 20) add(15, `${employees} employees`);\nelse if (employees > 0) add(5, `${employees} employees`);\nconst industry = String(enrichment?.industry ?? enrichment?.category?.industry ?? '').toLowerCase();\nconst targets = ['software', 'saas', 'healthcare', 'real estate', 'legal', 'financial services', 'e-commerce', 'construction'];\nif (industry && targets.some((t) => industry.includes(t))) add(10, `target industry (${industry})`);\n\nscore = Math.max(0, Math.min(100, score));\nconst tier = score >= Number(cfg.hotLeadScore) ? 'hot' : score >= 40 ? 'warm' : 'cold';\nreturn [{\n  json: {\n    ...lead,\n    company: lead.company || enrichment?.name || '',\n    industry,\n    employees: employees || null,\n    enriched: Boolean(enrichment),\n    score,\n    tier,\n    reasons,\n  },\n}];\n"
+      },
+      "id": "04483227-672b-5430-8c5e-016480a41bce",
+      "name": "Score lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $json.email }}",
+        "additionalFields": {
+          "firstName": "={{ $json.firstName }}",
+          "lastName": "={{ $json.lastName }}",
+          "phoneNumber": "={{ $json.phone }}",
+          "companyName": "={{ $json.company }}",
+          "jobTitle": "={{ $json.jobTitle }}",
+          "message": "={{ `[score ${$json.score} / ${$json.tier}] ${$json.message}` }}"
+        }
+      },
+      "id": "615edc69-6806-5b42-8a0c-4eb9ed86c915",
+      "name": "Upsert contact in HubSpot",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        200
+      ],
+      "credentials": {
+        "hubspotAppToken": {
+          "name": "HubSpot private app"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a6660d6b-9d8d-5922-b11f-794fa8a07356",
+              "leftValue": "={{ $('Score lead').item.json.score }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "rightValue": "={{ $('Config').first().json.hotLeadScore }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "ae92e73f-7173-580b-b025-7831c2e71e92",
+      "name": "Hot lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.salesChannel }}",
+          "mode": "name"
+        },
+        "text": "=:fire: *Hot lead* — score {{ $('Score lead').item.json.score }}/100\n*{{ $('Score lead').item.json.firstName }} {{ $('Score lead').item.json.lastName }}*, {{ $('Score lead').item.json.jobTitle || 'title not given' }} at {{ $('Score lead').item.json.company || $('Score lead').item.json.companyDomain || 'unknown company' }}\nEmail: {{ $('Score lead').item.json.email }}  Phone: {{ $('Score lead').item.json.phone || '—' }}\nSource: {{ $('Score lead').item.json.source }}\nWhy: {{ $('Score lead').item.json.reasons.join(', ') }}\n> {{ $('Score lead').item.json.message || '(no message)' }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "b0642a45-0c5e-5831-8613-a02b2e0678b9",
+      "name": "Alert sales in Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1980,
+        0
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.fromEmail }}",
+        "toEmail": "={{ $('Config').first().json.salesEmail }}",
+        "subject": "=Hot lead: {{ $('Score lead').item.json.firstName }} {{ $('Score lead').item.json.lastName }} ({{ $('Score lead').item.json.score }}/100)",
+        "emailFormat": "html",
+        "html": "=<p><b>{{ $('Score lead').item.json.firstName }} {{ $('Score lead').item.json.lastName }}</b> — {{ $('Score lead').item.json.jobTitle }} at {{ $('Score lead').item.json.company }}</p><p>Email: {{ $('Score lead').item.json.email }}<br>Phone: {{ $('Score lead').item.json.phone }}<br>Source: {{ $('Score lead').item.json.source }}</p><p>Why: {{ $('Score lead').item.json.reasons.join(', ') }}</p><p>Slack alert failed, so this came by email.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "fc48b6e4-d176-5f86-8c82-dea97932954d",
+      "name": "Email sales (Slack fallback)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2200,
+        100
+      ],
+      "credentials": {
+        "smtp": {
+          "name": "SMTP"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'accepted', tier: $('Score lead').item.json.tier, score: $('Score lead').item.json.score }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "66c17f4b-ec58-5bf5-90b0-0b2813d8c10f",
+      "name": "Accepted (201)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.opsChannel }}",
+          "mode": "name"
+        },
+        "text": "=:warning: HubSpot upsert failed for *{{ $('Score lead').item.json.email }}*: {{ $json.error?.message || $json.error || 'unknown error' }}\nLead kept here so it is not lost:\n```{{ JSON.stringify($('Score lead').item.json, null, 2) }}```",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "d5e620f0-c310-5010-ac1b-0c19ced757b1",
+      "name": "Alert ops: CRM sync failed",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1760,
+        400
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'queued', message: 'Lead received; CRM sync will be retried by the team.' }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "de12624c-9ae9-550b-87c0-b92089144677",
+      "name": "Queued (202)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Lead form webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Validate & normalise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & normalise": {
+      "main": [
+        [
+          {
+            "node": "Valid lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid lead?": {
+      "main": [
+        [
+          {
+            "node": "Has company domain?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject (422)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has company domain?": {
+      "main": [
+        [
+          {
+            "node": "Enrich company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Score lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich company": {
+      "main": [
+        [
+          {
+            "node": "Score lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Score lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score lead": {
+      "main": [
+        [
+          {
+            "node": "Upsert contact in HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert contact in HubSpot": {
+      "main": [
+        [
+          {
+            "node": "Hot lead?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert ops: CRM sync failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert sales in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Accepted (201)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert sales in Slack": {
+      "main": [
+        [
+          {
+            "node": "Accepted (201)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email sales (Slack fallback)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email sales (Slack fallback)": {
+      "main": [
+        [
+          {
+            "node": "Accepted (201)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert ops: CRM sync failed": {
+      "main": [
+        [
+          {
+            "node": "Queued (202)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -32,6 +32,7 @@ Every project below is working code with its own README and tests, and CI runs t
 
 | Project | Outcome | Stack |
 |---|---|---|
+| [n8n workflow pack](integrations/n8n-workflow-pack) | Five production workflows (lead capture to CRM, invoice reminders, review requests, LLM email triage with fallback, daily KPI digest) with failure branches on every external call | n8n, HubSpot, Slack, Twilio, Stripe, OpenAI-compatible LLMs, Python validator, Code-node tests |
 | [n8n workflows](integrations/n8n-workflows) | Importable workflows: new lead to CRM to text and AI call, with no per-task fees | n8n (self-hosted), webhooks, validator |
 | [Zapier & Make recipes](integrations/no-code-recipes) | Same automations for clients already on Zapier or Make, rebuildable in minutes | Zapier, Make, Facebook Lead Ads |
 

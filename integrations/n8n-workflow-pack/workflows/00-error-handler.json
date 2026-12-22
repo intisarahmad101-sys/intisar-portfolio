@@ -1,0 +1,182 @@
+{
+  "name": "Error handler (alerts for any failed workflow)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e8b42042-1639-52d1-aeab-bf7b1487705e",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7c850cfa-d69c-504d-b39f-750a129d6e21",
+              "name": "opsChannel",
+              "value": "#automation-alerts",
+              "type": "string"
+            },
+            {
+              "id": "a90eb272-1113-5ef9-8054-29a77cde214f",
+              "name": "opsEmail",
+              "value": "ops@example.com",
+              "type": "string"
+            },
+            {
+              "id": "c140577b-9124-5c72-8140-c0c60f0c5b46",
+              "name": "fromEmail",
+              "value": "automations@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1c33ce2-0648-55f1-b600-2e15faeb48e1",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const e = $('On workflow error').first().json;\nconst workflow = e.workflow?.name ?? 'Unknown workflow';\nconst exec = e.execution ?? {};\nconst message = exec.error?.message ?? e.trigger?.error?.message ?? 'Unknown error';\nconst node = exec.lastNodeExecuted ?? exec.error?.node?.name ?? 'n/a';\nconst link = exec.url ? `<${exec.url}|Open execution ${exec.id}>` : 'Trigger failed before an execution was created';\nreturn [{\n  json: {\n    text: `:rotating_light: *${workflow}* failed at *${node}*\\n> ${message}\\n${link}`,\n    subject: `[n8n] ${workflow} failed at ${node}`,\n    html: `<p><b>${workflow}</b> failed at <b>${node}</b></p><p>${message}</p>${exec.url ? `<p><a href=\"${exec.url}\">Open execution</a></p>` : ''}`,\n  },\n}];\n"
+      },
+      "id": "cc39eda7-be3e-5da2-aa67-b2c2c5ecf984",
+      "name": "Format alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.opsChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "e45828a3-d9cf-5235-abb7-2bd007fdd80e",
+      "name": "Alert ops channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        300
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.fromEmail }}",
+        "toEmail": "={{ $('Config').first().json.opsEmail }}",
+        "subject": "={{ $('Format alert').item.json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $('Format alert').item.json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7e3e7fca-8e81-5a03-91a3-a880b1270c52",
+      "name": "Email ops (Slack down)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        420
+      ],
+      "credentials": {
+        "smtp": {
+          "name": "SMTP"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Format alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format alert": {
+      "main": [
+        [
+          {
+            "node": "Alert ops channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert ops channel": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Email ops (Slack down)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

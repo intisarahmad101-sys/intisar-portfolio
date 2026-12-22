@@ -1,0 +1,350 @@
+{
+  "name": "Daily KPI digest (Stripe + HubSpot + helpdesk → Slack, email fallback)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "2fa8ebae-8855-55c0-acac-79066e0ae2da",
+      "name": "Weekdays 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f3af0c9-21a0-5404-8131-8d8f068533fb",
+              "name": "timezone",
+              "value": "America/New_York",
+              "type": "string"
+            },
+            {
+              "id": "b0af51a3-c735-5fbf-80de-4700da7a0dbb",
+              "name": "currency",
+              "value": "USD",
+              "type": "string"
+            },
+            {
+              "id": "bcb94731-b974-59cd-b475-d41e174ab952",
+              "name": "helpdeskApiUrl",
+              "value": "https://helpdesk.example.com/api/v2",
+              "type": "string"
+            },
+            {
+              "id": "5288959a-96c9-5b3f-a627-db0c3d9b924b",
+              "name": "digestChannel",
+              "value": "#daily-kpis",
+              "type": "string"
+            },
+            {
+              "id": "7a759431-74d2-5723-90f1-59c190efcaed",
+              "name": "digestEmail",
+              "value": "leadership@example.com",
+              "type": "string"
+            },
+            {
+              "id": "c140577b-9124-5c72-8140-c0c60f0c5b46",
+              "name": "fromEmail",
+              "value": "automations@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7f325be7-3e9d-5e2d-adc8-060acdfab831",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.stripe.com/v1/charges",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "stripeApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "100"
+            },
+            {
+              "name": "created[gte]",
+              "value": "={{ Math.floor($now.setZone($json.timezone).minus({ days: 1 }).startOf('day').toSeconds()) }}"
+            },
+            {
+              "name": "created[lt]",
+              "value": "={{ Math.floor($now.setZone($json.timezone).startOf('day').toSeconds()) }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a40b6988-7690-582f-ad7d-92ef6aae3161",
+      "name": "Fetch yesterday's revenue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "stripeApi": {
+          "name": "Stripe"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"filterGroups\": [{ \"filters\": [{ \"propertyName\": \"hs_is_closed\", \"operator\": \"EQ\", \"value\": \"false\" }] }],\n  \"properties\": [\"amount\", \"dealstage\", \"dealname\"],\n  \"limit\": 100\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "7784398a-6f32-5453-869e-d67623d6bfdf",
+      "name": "Fetch open pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "credentials": {
+        "hubspotAppToken": {
+          "name": "HubSpot private app"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.helpdeskApiUrl }}/stats/daily",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "date",
+              "value": "={{ $now.setZone($('Config').first().json.timezone).minus({ days: 1 }).toISODate() }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "73f61fbb-0d02-5e8d-8062-d0c3fbac437d",
+      "name": "Fetch support stats",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Helpdesk API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// A source that failed is shown as \"unavailable\" instead of stopping the whole report.\nconst cfg = $('Config').first().json;\nconst ok = (name) => {\n  try {\n    const j = $(name).first().json;\n    return j && !j.error ? j : null;\n  } catch (err) {\n    return null;\n  }\n};\nconst stripe = ok(\"Fetch yesterday's revenue\");\nconst deals = ok('Fetch open pipeline');\nconst support = ok('Fetch support stats');\n\nconst m = {};\nif (stripe) {\n  const charges = (stripe.data ?? []).filter((c) => c.status === 'succeeded');\n  m.revenue = charges.reduce((s, c) => s + (Number(c.amount) - Number(c.amount_refunded ?? 0)), 0) / 100;\n  m.orders = charges.length;\n  m.avgOrder = m.orders ? m.revenue / m.orders : 0;\n}\nif (deals) {\n  const rows = deals.results ?? [];\n  m.pipelineValue = rows.reduce((s, d) => s + Number(d.properties?.amount ?? 0), 0);\n  m.openDeals = Number(deals.total ?? rows.length);\n}\nif (support) {\n  m.ticketsOpened = Number(support.opened ?? 0);\n  m.ticketsSolved = Number(support.solved ?? 0);\n  m.backlog = Number(support.backlog ?? 0);\n  if (support.medianFirstResponseMinutes != null) m.firstResponseMins = Number(support.medianFirstResponseMinutes);\n}\n\nconst store = $getWorkflowStaticData('global');\nconst prev = store.lastDigest?.metrics ?? {};\nconst money = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: cfg.currency || 'USD', maximumFractionDigits: 0 }).format(n);\nconst num = (n) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(n);\n// lowerIsBetter flips the arrow colour logic for backlog and response time\nconst delta = (key, lowerIsBetter = false) => {\n  if (prev[key] == null || m[key] == null || prev[key] === 0) return '';\n  const pct = ((m[key] - prev[key]) / Math.abs(prev[key])) * 100;\n  if (Math.abs(pct) < 0.5) return ' (flat)';\n  const good = lowerIsBetter ? pct < 0 : pct > 0;\n  return ` (${pct > 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(0)}% ${good ? 'better' : 'worse'})`;\n};\nconst line = (label, key, fmt, lowerIsBetter) => (m[key] == null ? null : `${label}: *${fmt(m[key])}*${delta(key, lowerIsBetter)}`);\nconst sections = [\n  ['Sales', stripe, [line('Revenue', 'revenue', money), line('Orders', 'orders', num), line('Average order', 'avgOrder', money)]],\n  ['Pipeline', deals, [line('Open pipeline', 'pipelineValue', money), line('Open deals', 'openDeals', num)]],\n  ['Support', support, [line('Tickets opened', 'ticketsOpened', num), line('Tickets solved', 'ticketsSolved', num), line('Backlog', 'backlog', num, true), line('Median first response (min)', 'firstResponseMins', num, true)]],\n];\nconst date = new Date(Date.now() - 86400000).toISOString().slice(0, 10);\nconst unavailable = sections.filter(([, src]) => !src).map(([title]) => title);\nconst text = [`:bar_chart: *Daily KPIs for ${date}*`]\n  .concat(sections.flatMap(([title, src, lines]) => (src ? [`\\n*${title}*`, ...lines.filter(Boolean)] : [`\\n*${title}*: unavailable (source failed, see n8n executions)`])))\n  .join('\\n');\nconst html = `<h2>Daily KPIs for ${date}</h2>` + sections.map(([title, src, lines]) => `<h3>${title}</h3>`\n  + (src ? `<ul>${lines.filter(Boolean).map((l) => `<li>${l.replace(/\\*(.+?)\\*/g, '<b>$1</b>')}</li>`).join('')}</ul>` : '<p>Unavailable: the source failed.</p>')).join('');\n\nstore.lastDigest = { date, metrics: m };\nreturn [{ json: { date, metrics: m, unavailable, text, html } }];\n"
+      },
+      "id": "9f4aa302-01a8-5f02-bb51-b5c677d822ce",
+      "name": "Build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.digestChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "1720cedd-25cb-5df6-b87e-6b695649381c",
+      "name": "Post digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1320,
+        300
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.fromEmail }}",
+        "toEmail": "={{ $('Config').first().json.digestEmail }}",
+        "subject": "=Daily KPIs for {{ $('Build digest').item.json.date }}",
+        "emailFormat": "html",
+        "html": "={{ $('Build digest').item.json.html }}<p><i>Sent by email because posting to Slack failed.</i></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e3114e13-e91c-5ffe-8167-0aaca198fce0",
+      "name": "Email digest (Slack fallback)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        420
+      ],
+      "credentials": {
+        "smtp": {
+          "name": "SMTP"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Weekdays 08:00": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch yesterday's revenue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch yesterday's revenue": {
+      "main": [
+        [
+          {
+            "node": "Fetch open pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch open pipeline": {
+      "main": [
+        [
+          {
+            "node": "Fetch support stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch support stats": {
+      "main": [
+        [
+          {
+            "node": "Build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest": {
+      "main": [
+        [
+          {
+            "node": "Post digest to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post digest to Slack": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Email digest (Slack fallback)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

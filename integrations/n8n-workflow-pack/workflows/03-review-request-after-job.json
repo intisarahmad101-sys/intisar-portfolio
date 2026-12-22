@@ -1,0 +1,769 @@
+{
+  "name": "Review request after a completed job (SMS or email, one reminder)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "job-completed",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "06b22fc9-0583-580a-8220-47633176d60c",
+      "name": "Job completed webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "4dec1048-c190-51e9-a8e3-0a5e17b3b999"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "39b55f83-cdaf-59f9-a8e5-700ec1f83745",
+              "name": "businessName",
+              "value": "Example Plumbing Co",
+              "type": "string"
+            },
+            {
+              "id": "7bad6d40-6822-5a37-95e6-67b3aa58fce2",
+              "name": "reviewUrl",
+              "value": "https://g.page/r/YOUR_PLACE_ID/review",
+              "type": "string"
+            },
+            {
+              "id": "ceea96f4-470b-58c4-b9c8-fc46b0b80896",
+              "name": "jobsApiUrl",
+              "value": "https://jobs.example.com/api/v1",
+              "type": "string"
+            },
+            {
+              "id": "c140577b-9124-5c72-8140-c0c60f0c5b46",
+              "name": "fromEmail",
+              "value": "hello@example.com",
+              "type": "string"
+            },
+            {
+              "id": "431b00d3-4fed-5433-a6f0-1ca47679c0c9",
+              "name": "fromPhone",
+              "value": "+15555550100",
+              "type": "string"
+            },
+            {
+              "id": "7c850cfa-d69c-504d-b39f-750a129d6e21",
+              "name": "opsChannel",
+              "value": "#automation-alerts",
+              "type": "string"
+            },
+            {
+              "id": "403ed284-3edd-54e1-87a4-b907e37635fa",
+              "name": "delayHours",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "6cabfe3d-e8a1-58e8-9e11-63b06cadc3d9",
+              "name": "reminderDays",
+              "value": 3,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "692aa533-51c5-525d-ada9-5392c9ccf556",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Accepts the job-completed payload from a field-service app (Jobber, ServiceTitan, Housecall Pro relay, or custom).\nconst str = (v) => (v == null ? '' : String(v).trim());\nconst out = [];\nfor (const item of $('Job completed webhook').all()) {\n  const b = item.json.body ?? item.json;\n  const c = b.customer ?? {};\n  const errors = [];\n  const email = str(c.email ?? b.email).toLowerCase();\n  const phone = str(c.phone ?? b.phone).replace(/[^\\d+]/g, '');\n  const name = str(c.name ?? b.name);\n  if (!b.jobId) errors.push('jobId is required');\n  if (b.status && b.status !== 'completed') errors.push(`job status is ${b.status}, not completed`);\n  if (c.optedOut || b.optedOut) errors.push('customer opted out of messages');\n  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email);\n  const validPhone = /^\\+[1-9]\\d{7,14}$/.test(phone);\n  if (!validEmail && !validPhone) errors.push('need a valid email or an E.164 phone number');\n  const preferred = str(c.preferredChannel).toLowerCase();\n  const channel = validPhone && (preferred === 'sms' || !validEmail) ? 'sms' : validEmail ? 'email' : 'none';\n  out.push({\n    json: {\n      valid: errors.length === 0,\n      errors,\n      jobId: str(b.jobId),\n      firstName: name.split(/\\s+/)[0] || 'there',\n      email: validEmail ? email : '',\n      phone: validPhone ? phone : '',\n      channel,\n      technician: str(b.technician),\n      service: str(b.service) || 'your recent job',\n    },\n  });\n}\nreturn out;\n"
+      },
+      "id": "9d442d2f-bdff-594e-b685-7d0f3f911fa3",
+      "name": "Validate job",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4eb1c981-befb-51fb-8194-5696f075e667",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "aed81028-1b03-51cc-a849-8ce5d8fdefa3",
+      "name": "Eligible?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'skipped', reasons: $json.errors }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c870caa8-ce8c-57e8-b72b-d89123204100",
+      "name": "Skipped (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'scheduled', jobId: $json.jobId, channel: $json.channel }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "de3b1600-ccbf-5fe4-b2ac-7c2d442cccac",
+      "name": "Accepted (202)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "amount": "={{ $('Config').first().json.delayHours }}",
+        "unit": "hours"
+      },
+      "id": "a30075bc-b557-5913-b610-57647f17b62c",
+      "name": "Wait before asking",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        200
+      ],
+      "webhookId": "ae5da73d-b6e3-51b7-9b2f-ad3990e78d28"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.jobsApiUrl }}/jobs/{{ $('Validate job').item.json.jobId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "9bf9f22f-66ad-5a30-9850-52944380ad2e",
+      "name": "Re-check job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Jobs API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.opsChannel }}",
+          "mode": "name"
+        },
+        "text": "=:warning: Review request for job {{ $('Validate job').item.json.jobId }} skipped: could not re-check the job ({{ $json.error?.message || $json.error }}).",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "e816d111-084e-59e7-8c08-346172d438a7",
+      "name": "Alert ops: job check failed",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1540,
+        420
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "652db193-09b0-5057-8f2e-2e2b118df411",
+              "leftValue": "={{ $json.status === 'completed' && !$json.complaintOpen && !$json.refundRequested }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a595415c-4ab6-53ee-8ad7-5e8fd9f2a84e",
+      "name": "Still OK to ask?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "86cfd379-bac7-588c-a79f-4fb2a5f35b70",
+                    "leftValue": "={{ $('Validate job').item.json.channel }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "sms"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sms"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8b40bd39-0662-5c7a-9c6e-d3c59afb62e4",
+                    "leftValue": "={{ $('Validate job').item.json.channel }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "email"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6df0eeb3-d3e6-5c3b-9332-eca39cba57e6",
+      "name": "SMS or email?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "from": "={{ $('Config').first().json.fromPhone }}",
+        "to": "={{ $('Validate job').item.json.phone }}",
+        "message": "=Hi {{ $('Validate job').item.json.firstName }}, thanks for choosing {{ $('Config').first().json.businessName }}{{ $('Validate job').item.json.technician ? ' and ' + $('Validate job').item.json.technician : '' }}. Would you leave us a quick review? {{ $('Config').first().json.reviewUrl }} Reply STOP to opt out.",
+        "options": {}
+      },
+      "id": "f4830d4e-ae58-527e-ab23-a00bf606ec25",
+      "name": "Send review SMS",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        100
+      ],
+      "credentials": {
+        "twilioApi": {
+          "name": "Twilio"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.fromEmail }}",
+        "toEmail": "={{ $('Validate job').item.json.email }}",
+        "subject": "=How did we do, {{ $('Validate job').item.json.firstName }}?",
+        "emailFormat": "html",
+        "html": "=<p>Hi {{ $('Validate job').item.json.firstName }},</p><p>Thanks for choosing {{ $('Config').first().json.businessName }} for {{ $('Validate job').item.json.service }}. If you were happy with the work, a short review helps other local customers find us.</p><p><a href=\"{{ $('Config').first().json.reviewUrl }}\">Leave a review (takes 30 seconds)</a></p><p>If anything wasn't right, just reply to this email and we'll fix it.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "0e8158a7-e678-59d2-8f8a-aff455910eb5",
+      "name": "Send review email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2200,
+        260
+      ],
+      "credentials": {
+        "smtp": {
+          "name": "SMTP"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.opsChannel }}",
+          "mode": "name"
+        },
+        "text": "=:warning: Could not send the review request for job {{ $('Validate job').item.json.jobId }}: {{ $json.error?.message || $json.error }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "6e7fda55-023b-5971-a4ab-4f3292f67a26",
+      "name": "Alert ops: request failed",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2420,
+        440
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "amount": "={{ $('Config').first().json.reminderDays }}",
+        "unit": "days"
+      },
+      "id": "c3c0c271-3d6b-5f09-b84c-605a0b6e8752",
+      "name": "Wait for review",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        160
+      ],
+      "webhookId": "fe3382a9-cb32-5a8c-8ebb-a2ee7be95b0c"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.jobsApiUrl }}/jobs/{{ $('Validate job').item.json.jobId }}/review",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "c6933d78-41cf-5f28-b98c-7f6466f44b6d",
+      "name": "Check for review",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        160
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Jobs API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8e1e14aa-4514-5b82-8df8-7cb6aeb65f64",
+              "leftValue": "={{ !$json.error && !$json.reviewed && !!$('Validate job').item.json.email }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "5d9fce04-2fb7-5d06-8063-a274fcf6a57a",
+      "name": "Still no review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.fromEmail }}",
+        "toEmail": "={{ $('Validate job').item.json.email }}",
+        "subject": "=A quick favour, {{ $('Validate job').item.json.firstName }}?",
+        "emailFormat": "html",
+        "html": "=<p>Hi {{ $('Validate job').item.json.firstName }}, just a gentle nudge: if you have a minute, <a href=\"{{ $('Config').first().json.reviewUrl }}\">a quick review</a> would mean a lot to our team. This is the only reminder we'll send.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "eab513df-ea4d-5635-898b-497c98df3bd5",
+      "name": "Send one reminder",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        3080,
+        60
+      ],
+      "credentials": {
+        "smtp": {
+          "name": "SMTP"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.opsChannel }}",
+          "mode": "name"
+        },
+        "text": "=:warning: Review reminder for job {{ $('Validate job').item.json.jobId }} failed: {{ $json.error?.message || $json.error }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "bba17b1c-28db-5ea5-9925-a4c42d0d995d",
+      "name": "Alert ops: reminder failed",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3300,
+        240
+      ],
+      "credentials": {
+        "slackApi": {
+          "name": "Slack bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Job completed webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Validate job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate job": {
+      "main": [
+        [
+          {
+            "node": "Eligible?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eligible?": {
+      "main": [
+        [
+          {
+            "node": "Accepted (202)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skipped (200)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accepted (202)": {
+      "main": [
+        [
+          {
+            "node": "Wait before asking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait before asking": {
+      "main": [
+        [
+          {
+            "node": "Re-check job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Re-check job": {
+      "main": [
+        [
+          {
+            "node": "Still OK to ask?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert ops: job check failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still OK to ask?": {
+      "main": [
+        [
+          {
+            "node": "SMS or email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SMS or email?": {
+      "main": [
+        [
+          {
+            "node": "Send review SMS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send review email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send review SMS": {
+      "main": [
+        [
+          {
+            "node": "Wait for review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send review email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send review email": {
+      "main": [
+        [
+          {
+            "node": "Wait for review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert ops: request failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for review": {
+      "main": [
+        [
+          {
+            "node": "Check for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for review": {
+      "main": [
+        [
+          {
+            "node": "Still no review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still no review?": {
+      "main": [
+        [
+          {
+            "node": "Send one reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send one reminder": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Alert ops: reminder failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
