@@ -1,0 +1,22 @@
+{
+  "name": "Lakeside Auto Repair",
+  "timezone": "America/Denver",
+  "open_hour": 8,
+  "close_hour": 17,
+  "slot_minutes": 60,
+  "open_weekdays": [0, 1, 2, 3, 4, 5],
+  "closed_dates": ["2026-12-25", "2027-01-01"],
+  "services": [
+    {"name": "Oil change", "value": 90, "keywords": ["oil change", "oil", "lube"]},
+    {"name": "Brake service", "value": 380, "keywords": ["brake", "brakes", "squeal", "pads", "rotor"]},
+    {"name": "Diagnostics", "value": 140, "keywords": ["check engine", "diagnostic", "warning light", "noise", "won't start"]},
+    {"name": "Tire replacement", "value": 650, "keywords": ["tire", "tyre", "flat", "puncture"]},
+    {"name": "AC recharge", "value": 180, "keywords": ["ac", "air conditioning", "a/c", "not cooling"]}
+  ],
+  "departments": {
+    "service_desk": {"number": "+13035550140", "always_available": false},
+    "parts": {"number": "+13035550141", "always_available": false},
+    "billing": {"number": "+13035550142", "always_available": false},
+    "towing": {"number": "+13035550199", "always_available": true}
+  }
+}

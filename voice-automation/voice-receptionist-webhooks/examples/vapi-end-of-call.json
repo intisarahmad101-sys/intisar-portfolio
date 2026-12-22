@@ -1,0 +1,10 @@
+{
+  "message": {
+    "type": "end-of-call-report",
+    "call": {"id": "call_demo_1", "customer": {"number": "+13035550123"}},
+    "durationSeconds": 94,
+    "artifact": {
+      "transcript": "AI: Lakeside Auto Repair, this is the virtual receptionist. How can I help?\nUser: Hi, it's Dana. My brakes are squealing, can I get them checked tomorrow morning?\nAI: I have 8 AM, 9 AM or 10 AM. Which works best?\nUser: 9 AM please. Roughly how much does a brake job cost?\nAI: You're booked for 9 AM tomorrow. The technician will give you a quote after the inspection.\nUser: Great, thanks."
+    }
+  }
+}

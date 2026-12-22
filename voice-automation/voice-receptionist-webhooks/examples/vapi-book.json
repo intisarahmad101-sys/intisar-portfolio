@@ -1,0 +1,10 @@
+{
+  "message": {
+    "type": "tool-calls",
+    "call": {"id": "call_demo_1", "customer": {"number": "+13035550123"}},
+    "toolCallList": [
+      {"id": "tool_2", "type": "function",
+       "function": {"name": "book_appointment", "arguments": {"name": "Dana Cole", "start": "REPLACE_WITH_A_SLOT_START", "service": "Brake service"}}}
+    ]
+  }
+}

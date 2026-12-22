@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice Receptionist Webhooks</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 1200px; font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+         background: radial-gradient(1100px 800px at 90% 0%, #2a2050 0%, #120f24 55%, #0a0916 100%); color: #eeeaff; overflow: hidden; }
+  .wrap { padding: 96px 80px; }
+  .eyebrow { font-size: 22px; letter-spacing: .18em; text-transform: uppercase; color: #a99bff; font-weight: 700; }
+  h1 { font-size: 72px; line-height: 1.05; margin-top: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  h1 span { color: #a99bff; }
+  .sub { font-size: 28px; color: #bdb6dd; margin-top: 20px; max-width: 980px; line-height: 1.4; }
+  .main { display: flex; gap: 48px; margin-top: 64px; }
+  .flow { flex: 1.2; display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; gap: 14px; align-items: stretch; }
+  .node { background: #1a1634; border: 2px solid #3a3170; border-radius: 16px; padding: 16px 20px; font-size: 22px; font-weight: 600; flex: 1; }
+  .node small { display: block; font-size: 17px; color: #a49dc9; font-weight: 500; margin-top: 4px; }
+  .node.hl { border-color: #a99bff; background: #221c45; }
+  .tool { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; font-size: 19px; color: #d9d2ff; }
+  .arrow { align-self: center; color: #a99bff; font-size: 30px; font-weight: 700; }
+  .down { text-align: center; color: #a99bff; font-size: 24px; line-height: 1; }
+  .card { flex: 0.8; background: #16132c; border: 2px solid #3a3170; border-radius: 28px; padding: 30px; }
+  .card h3 { font-size: 20px; color: #a49dc9; font-weight: 600; border-bottom: 1px solid #3a3170; padding-bottom: 14px; }
+  .score { display: flex; align-items: baseline; gap: 16px; margin-top: 20px; }
+  .score .n { font-size: 84px; font-weight: 800; color: #ffd27a; line-height: 1; }
+  .score .g { font-size: 26px; font-weight: 700; color: #1a1634; background: #ffd27a; border-radius: 999px; padding: 6px 18px; }
+  .reasons { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .r { display: flex; justify-content: space-between; font-size: 19px; color: #d6d0f2; }
+  .r b { color: #8ee6b0; font-weight: 700; }
+  .r b.neg { color: #ff9a9a; }
+  .crm { margin-top: 22px; border-top: 1px solid #3a3170; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .step { font-size: 17px; border-radius: 10px; padding: 8px 12px; background: #221c45; color: #d9d2ff; }
+  .step::before { content: "✓ "; color: #8ee6b0; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 56px; }
+  .chip { border: 2px solid #4a3f8a; color: #ddd7fb; border-radius: 999px; padding: 10px 20px; font-size: 20px; font-weight: 600; }
+  .foot { margin-top: 26px; font-size: 19px; color: #8a83ad; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Voice AI · Tool-call webhooks · CRM automation</div>
+  <h1>Voice Receptionist <span>Webhooks</span></h1>
+  <div class="sub">The backend behind an AI phone receptionist: live availability, booking, messages and transfers during the call, then a scored, summarised lead in the CRM.</div>
+
+  <div class="main">
+    <div class="flow">
+      <div class="row">
+        <div class="node">Caller<small>phone call</small></div>
+        <div class="arrow">→</div>
+        <div class="node">Voice AI platform<small>Vapi-style · Retell-style · generic</small></div>
+      </div>
+      <div class="down">↓ signed tool calls (HMAC + timestamp)</div>
+      <div class="row">
+        <div class="node hl">Tool executor<small>validated · idempotent under retries</small></div>
+      </div>
+      <div class="row">
+        <div class="node tool">check_availability</div>
+        <div class="node tool">book_appointment</div>
+      </div>
+      <div class="row">
+        <div class="node tool">take_message</div>
+        <div class="node tool">transfer</div>
+      </div>
+      <div class="down">↓ call ended</div>
+      <div class="row">
+        <div class="node">Summary + lead score<small>every point explained</small></div>
+        <div class="node">CRM sync<small>retry, backoff, outbox replay</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Sample post-call result</h3>
+      <div class="score"><div class="n">85</div><div class="g">HOT</div></div>
+      <div class="reasons">
+        <div class="r">Answered inbound call (base)<b>+10</b></div>
+        <div class="r">Booked an appointment<b>+45</b></div>
+        <div class="r">Asked about brake service<b>+10</b></div>
+        <div class="r">Gave name and callback number<b>+10</b></div>
+        <div class="r">Buying signal: "how much"<b>+5</b></div>
+        <div class="r">On the line over a minute<b>+5</b></div>
+      </div>
+      <div class="crm">
+        <div class="step">contact upserted</div>
+        <div class="step">tags</div>
+        <div class="step">call note</div>
+        <div class="step">opportunity</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chips">
+    <div class="chip">Python 3.12</div><div class="chip">FastAPI</div><div class="chip">SQLite</div>
+    <div class="chip">GoHighLevel API v2</div><div class="chip">HMAC webhooks</div><div class="chip">Docker</div>
+    <div class="chip">pytest · CI</div>
+  </div>
+  <div class="foot">Intisar Ahmad · github.com/intisarahmad101-sys/intisar-portfolio</div>
+</div>
+</body>
+</html>
