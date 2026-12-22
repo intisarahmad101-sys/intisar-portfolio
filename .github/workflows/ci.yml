@@ -41,6 +41,12 @@ jobs:
           - project: integrations/gohighlevel-sync
             install: pip install -e ".[dev]"
             test: pytest -q
+          - project: ai-engineering/whatsapp-ai-booking-bot
+            install: pip install -r requirements.txt -r requirements-dev.txt
+            test: pytest -q
+          - project: voice-automation/voice-receptionist-webhooks
+            install: pip install -r requirements.txt -r requirements-dev.txt
+            test: pytest -q
     defaults:
       run:
         working-directory: ${{ matrix.project }}

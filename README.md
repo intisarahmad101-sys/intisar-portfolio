@@ -40,6 +40,8 @@ Every project below is working code with its own README and tests, and CI runs t
 | Project | Outcome | Stack |
 |---|---|---|
 | [AI front desk suite](voice-automation/ai-front-desk-suite) | AI receptionist backend: missed-call text-back, speed-to-lead calls, live booking, follow-ups that stop on reply | FastAPI, Retell AI, Twilio |
+| [WhatsApp AI booking bot](ai-engineering/whatsapp-ai-booking-bot) | Customers ask questions, book, reschedule and cancel on WhatsApp; staff take over the chat on request; no double bookings | FastAPI, WhatsApp Cloud API, SQLite, any OpenAI-compatible model or offline |
+| [Voice receptionist webhooks](voice-automation/voice-receptionist-webhooks) | Voice AI agent checks availability, books, takes messages and transfers live; every call lands in the CRM with a summary and an explained lead score | FastAPI, Vapi/Retell-style tool calls, GoHighLevel API v2, HMAC |
 
 ### Integrations & CRM
 
