@@ -1,0 +1,60 @@
+{
+  "business": {
+    "name": "Bright Smile Dental",
+    "closed_dates": ["2026-12-25", "2027-01-01"]
+  },
+  "services": [
+    {"name": "Check-up", "minutes": 30, "price": "$75", "aliases": ["checkup", "check up", "exam", "examination"]},
+    {"name": "Cleaning", "minutes": 30, "price": "$90", "aliases": ["clean", "scale and polish", "hygiene"]},
+    {"name": "Whitening", "minutes": 30, "price": "$250", "aliases": ["teeth whitening", "bleaching"]},
+    {"name": "Filling", "minutes": 30, "price": "from $120", "aliases": ["cavity", "tooth filling"]},
+    {"name": "Emergency visit", "minutes": 30, "price": "$110", "aliases": ["emergency", "toothache", "broken tooth"]}
+  ],
+  "faqs": [
+    {
+      "q": "What are your opening hours?",
+      "a": "We're open Monday to Saturday, 9 am to 5 pm. We're closed on Sundays and public holidays.",
+      "tags": ["hours", "open", "close", "timing", "saturday", "sunday"]
+    },
+    {
+      "q": "Where are you located?",
+      "a": "We're at 120 Main Street, Suite 4 (sample address). Free parking is behind the building.",
+      "tags": ["address", "location", "parking", "directions", "find"]
+    },
+    {
+      "q": "How much does a visit cost?",
+      "a": "Check-up $75, cleaning $90, whitening $250, fillings from $120 and emergency visits $110. Type *book* to choose a time.",
+      "tags": ["price", "cost", "fee", "charge", "rates", "expensive"]
+    },
+    {
+      "q": "Do you accept insurance?",
+      "a": "Yes. We accept most PPO dental plans and can file the claim for you. Bring your insurance card to the visit.",
+      "tags": ["insurance", "ppo", "coverage", "claim", "plan"]
+    },
+    {
+      "q": "What payment methods do you accept?",
+      "a": "Cash, all major cards, Apple Pay and Google Pay. Payment plans are available for treatment over $500.",
+      "tags": ["payment", "pay", "card", "cash", "installment", "plan"]
+    },
+    {
+      "q": "What should I do in a dental emergency?",
+      "a": "Type *book emergency today* and we'll offer the first free slot. If you have severe swelling or trouble breathing, go to the nearest emergency room.",
+      "tags": ["emergency", "pain", "toothache", "swelling", "broken", "urgent"]
+    },
+    {
+      "q": "What is your cancellation policy?",
+      "a": "Please cancel or reschedule at least 24 hours ahead. You can do it right here: type *reschedule* or *cancel*.",
+      "tags": ["cancellation", "cancel", "policy", "late", "no-show", "fee"]
+    },
+    {
+      "q": "Do you treat children?",
+      "a": "Yes, we see patients of all ages. Children under 16 need a parent or guardian at the appointment.",
+      "tags": ["kids", "children", "child", "family", "age"]
+    },
+    {
+      "q": "How long does teeth whitening last?",
+      "a": "In-office whitening usually lasts 6 to 12 months, depending on diet and habits like coffee or smoking.",
+      "tags": ["whitening", "last", "duration", "results"]
+    }
+  ]
+}

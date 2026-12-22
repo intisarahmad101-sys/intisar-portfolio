@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp AI Booking Bot</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 1200px; font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+         background: radial-gradient(1200px 800px at 85% 10%, #123b33 0%, #0b1714 55%, #070d0c 100%); color: #e8f3ef; overflow: hidden; }
+  .wrap { padding: 72px 80px; height: 100%; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 22px; letter-spacing: .18em; text-transform: uppercase; color: #5fd3a6; font-weight: 700; }
+  h1 { font-size: 72px; line-height: 1.05; margin-top: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  h1 span { color: #5fd3a6; }
+  .sub { font-size: 28px; color: #a9c4bb; margin-top: 20px; max-width: 900px; line-height: 1.4; }
+  .main { display: flex; gap: 56px; margin-top: 48px; }
+  .flow { flex: 1.25; display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; align-items: stretch; gap: 14px; }
+  .row .arrow { align-self: center; }
+  .node { background: #10231e; border: 2px solid #1f4a3e; border-radius: 16px; padding: 18px 22px; font-size: 22px; font-weight: 600; flex: 1; }
+  .node small { display: block; font-size: 17px; color: #8fb3a7; font-weight: 500; margin-top: 4px; }
+  .node.hl { border-color: #5fd3a6; background: #123329; }
+  .arrow { color: #5fd3a6; font-size: 30px; font-weight: 700; }
+  .down { text-align: center; color: #5fd3a6; font-size: 26px; line-height: 1; }
+  .chat { flex: 0.85; background: #0f1f1b; border: 2px solid #1f4a3e; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .chat .hdr { font-size: 20px; color: #8fb3a7; border-bottom: 1px solid #1f4a3e; padding-bottom: 14px; margin-bottom: 4px; }
+  .b { max-width: 88%; padding: 14px 18px; border-radius: 18px; font-size: 20px; line-height: 1.4; }
+  .u { align-self: flex-end; background: #1d6b52; border-bottom-right-radius: 6px; }
+  .a { align-self: flex-start; background: #1a2d28; border-bottom-left-radius: 6px; }
+  .a b { color: #7ee2bb; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .chip { border: 2px solid #2a5a4c; color: #cfe6de; border-radius: 999px; padding: 10px 20px; font-size: 20px; font-weight: 600; }
+  .foot { margin-top: 26px; font-size: 19px; color: #6f9488; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">AI Automation · WhatsApp Cloud API · FastAPI</div>
+  <h1>WhatsApp <span>AI Booking Bot</span></h1>
+  <div class="sub">Answers FAQs from the business's own knowledge base, books and reschedules appointments in a real calendar, and hands off to a human on request.</div>
+
+  <div class="main">
+    <div class="flow">
+      <div class="row">
+        <div class="node">Customer message<small>text, buttons, lists</small></div>
+        <div class="arrow">→</div>
+        <div class="node">Signed webhook<small>HMAC-SHA256 verified</small></div>
+      </div>
+      <div class="down">↓</div>
+      <div class="row">
+        <div class="node">Idempotency<small>retries processed once</small></div>
+        <div class="arrow">→</div>
+        <div class="node">Rate limit<small>token bucket per sender</small></div>
+      </div>
+      <div class="down">↓</div>
+      <div class="row">
+        <div class="node hl">Dialog engine<small>book · reschedule · cancel · FAQ · handoff</small></div>
+      </div>
+      <div class="down">↓</div>
+      <div class="row">
+        <div class="node">LLM provider<small>offline rules or any OpenAI-compatible API</small></div>
+        <div class="node">Calendar + SQLite<small>no double booking, by constraint</small></div>
+        <div class="node">Human handoff<small>staff reply via admin API</small></div>
+      </div>
+    </div>
+
+    <div class="chat">
+      <div class="hdr">Sample conversation</div>
+      <div class="b u">Can I book a cleaning tomorrow?</div>
+      <div class="b a">Free times on <b>Tuesday</b>:<br>1. 9:00 AM &nbsp; 2. 9:30 AM &nbsp; 3. 10:00 AM<br>Reply with a number.</div>
+      <div class="b u">3</div>
+      <div class="b a">You're booked! <b>Cleaning</b>, Tue 10:00 AM.<br>Reference: BK-93A2F1</div>
+      <div class="b u">I'd like to talk to a person</div>
+      <div class="b a">I've passed your chat to our team.</div>
+    </div>
+  </div>
+
+  <div class="chips">
+    <div class="chip">Python 3.12</div><div class="chip">FastAPI</div><div class="chip">SQLite</div>
+    <div class="chip">Pluggable LLM</div><div class="chip">Structured logs</div><div class="chip">Docker</div>
+    <div class="chip">pytest · CI</div>
+  </div>
+  <div class="foot">Intisar Ahmad · github.com/intisarahmad101-sys/intisar-portfolio</div>
+</div>
+</body>
+</html>
