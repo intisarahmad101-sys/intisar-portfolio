@@ -1,25 +1,73 @@
-# Intisar Ahmad
+# Intisar Ahmad: AI Automation & AI Agent Developer
 
-**AI Engineer · DevOps & Cloud Engineer · Full-Stack Developer**
-Islamabad, Pakistan · working remotely with teams in the US, UK, Europe and the Gulf
-[calvyrn.com](https://calvyrn.com) · intisar.ahmad.101@gmail.com
+**AI agents · n8n automation · chatbots & voice AI · CRM integrations · DevOps · full-stack web apps**
+Islamabad, Pakistan · working remotely with clients in the US, UK, Europe, the Gulf and Australia
 
-I build AI systems that do real work for businesses (voice agents that book jobs, RAG assistants, MCP tools), and the cloud platforms and pipelines that run them in production. This repository collects one working project for each area I work in. Every project has tests, and CI runs all of them on each push.
+**[Hire me on Upwork](https://www.upwork.com/freelancers/~012f2063994fca9537)** · [calvyrn.com](https://calvyrn.com) · intisar.ahmad.101@gmail.com
 
 [![ci](https://github.com/intisarahmad101-sys/intisar-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/intisarahmad101-sys/intisar-portfolio/actions/workflows/ci.yml)
 
-## Expertise map
+**What I build for clients**
 
-| Area | Projects | Highlights |
+- **AI agents and assistants** that answer from your documents, call tools safely and hand off to a human when needed
+- **Business automation** with n8n, Zapier and Make: lead intake, follow-ups, reporting, no manual copy-paste
+- **Chatbots and voice AI** for websites, WhatsApp and phone lines: booking, FAQs, missed-call text-back, speed-to-lead
+- **CRM and API integrations**: GoHighLevel, Twilio, Retell AI, webhooks, custom REST APIs
+- **Web apps and dashboards**: FastAPI, Django, Node.js, Next.js, PostgreSQL
+- **DevOps and cloud**: Azure, Kubernetes, Terraform, Docker, CI/CD, secure Linux servers
+
+Every project below is working code with its own README and tests, and CI runs them on each push.
+
+## Projects by service
+
+### AI agents & LLM apps
+
+| Project | Outcome | Stack |
 |---|---|---|
-| **1. AI Engineering** <br/><sub>LLMs · RAG · MCP · AI agents · voice AI</sub> | [RAG knowledge assistant](ai-engineering/rag-knowledge-assistant) · [MCP business tools server](ai-engineering/mcp-business-tools) · [Agent orchestrator](ai-engineering/ai-agent-orchestrator) | Hybrid BM25 + vector retrieval with rank fusion and pgvector HNSW; MCP server exposing safe booking tools; tool-calling agent with JSON-schema tools, approval gates for side effects and full traces |
-| **2. DevOps & Cloud** <br/><sub>Azure · CI/CD · Docker · Kubernetes · Terraform · Ansible · Linux · networking · DNS · SSL</sub> | [Azure AKS platform (Terraform)](devops-cloud/azure-aks-terraform) · [Hardened Helm chart](devops-cloud/k8s-helm-platform) · [Ansible server baseline](devops-cloud/ansible-server-baseline) · [Linux & networking toolkit](devops-cloud/linux-networking-toolkit) · [CI/CD pipelines](devops-cloud/cicd-pipelines) | AKS with Entra RBAC, workload identity, Key Vault, ACR, Cilium; zero-secret OIDC deployments; Trivy-gated images; Let's Encrypt automation; SSH/ufw/fail2ban hardening; DNS and certificate-expiry audits |
-| **3. Full-Stack Development** <br/><sub>Django · FastAPI · Node.js · React · Next.js · PostgreSQL · MySQL · MongoDB · Firebase</sub> | [Clinic booking platform](full-stack/clinic-booking-platform) · [Django inventory API](full-stack/django-inventory-api) · [Node.js orders API](full-stack/node-orders-api) | Database-enforced double-booking protection; row-locked, audited stock movements; idempotent checkout that can't oversell; JWT and Firebase Auth roles |
-| **4. AI Voice & Business Automation** <br/><sub>AI front desk · speed-to-lead · missed-call text-back · revenue recovery · AI operations</sub> | [AI front desk suite](voice-automation/ai-front-desk-suite) | Retell voice agent tools for live booking, text-back within seconds, follow-up sequences that stop on reply, quiet hours and opt-outs, ops metrics |
-| **5. Websites & Web Applications** <br/><sub>portals · dashboards · e-commerce · AI-powered web apps</sub> | [46 live builds across 32 industries](web-apps) | Real-photo 360° scroll experiences, WebGL product views, working booking/cart/quote features, Lighthouse-checked |
-| **6. Platforms & Integrations** <br/><sub>GoHighLevel · Retell AI · Twilio · n8n · Zapier · Make</sub> | [GoHighLevel API v2 sync](integrations/gohighlevel-sync) · [n8n workflows](integrations/n8n-workflows) · [Zapier & Make recipes](integrations/no-code-recipes) | Typed GHL client with retry/backoff; Twilio and Retell signature verification; importable n8n workflows with a structural validator |
-| **7. Independent project: CALVYRN.COM** | [Case study](calvyrn) | Live studio site and invite-only Firebase client portal; AI voice agents, integrations and deployments |
-| **8. Microsoft Certifications** | [see below](#certifications) | Azure DevOps Engineer Expert · Azure Administrator Associate |
+| [RAG knowledge assistant](ai-engineering/rag-knowledge-assistant) | Staff ask questions about company documents and get answers that cite the exact passage | FastAPI, pgvector, hybrid BM25 + vector search, OpenAI / Anthropic / Ollama |
+| [AI agent orchestrator](ai-engineering/ai-agent-orchestrator) | Tool-calling agent with approval gates for risky actions and a full trace of every step | Python, JSON-schema tools, OpenAI-compatible APIs |
+| [MCP business tools server](ai-engineering/mcp-business-tools) | Lets an AI assistant check availability, book and cancel jobs without direct database access | Model Context Protocol, Python |
+
+### Automation & n8n
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [n8n workflows](integrations/n8n-workflows) | Importable workflows: new lead to CRM to text and AI call, with no per-task fees | n8n (self-hosted), webhooks, validator |
+| [Zapier & Make recipes](integrations/no-code-recipes) | Same automations for clients already on Zapier or Make, rebuildable in minutes | Zapier, Make, Facebook Lead Ads |
+
+### Chatbots & voice AI
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [AI front desk suite](voice-automation/ai-front-desk-suite) | AI receptionist backend: missed-call text-back, speed-to-lead calls, live booking, follow-ups that stop on reply | FastAPI, Retell AI, Twilio |
+
+### Integrations & CRM
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [GoHighLevel API v2 sync](integrations/gohighlevel-sync) | Writes AI-call results back into the CRM: contacts, tags, notes and pipeline opportunities | Python, GoHighLevel API v2, retry/backoff |
+
+### Web apps & websites
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [Clinic booking platform](full-stack/clinic-booking-platform) | Patients book online, front desk runs the day from a dashboard; double-booking blocked by the database | FastAPI, PostgreSQL, Next.js, JWT |
+| [Django inventory API](full-stack/django-inventory-api) | Multi-warehouse stock control with an audit trail that can't be rewritten | Django 5, DRF, MySQL |
+| [Node.js orders API](full-stack/node-orders-api) | Checkout that can't oversell or double-charge on retry | Express 5, MongoDB, Firebase Auth |
+| [Websites & web applications](web-apps) | 46 live site builds across 32 industries, with booking, carts, quote builders and 360° scroll views | three.js, GSAP, Next.js |
+| [Calvyrn studio case study](calvyrn) | Live studio site and invite-only client portal I run end to end | Firebase, Node.js, Hostinger |
+
+### DevOps & cloud
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [Azure AKS platform](devops-cloud/azure-aks-terraform) | Production-style Kubernetes on Azure with private networking and password-free registry access | Terraform, AKS, Entra ID, Key Vault, ACR |
+| [Hardened Helm chart](devops-cloud/k8s-helm-platform) | Secure, repeatable deploys of a web API to Kubernetes with automatic TLS | Helm, ingress-nginx, cert-manager |
+| [CI/CD pipelines](devops-cloud/cicd-pipelines) | Test, scan and deploy on every push, with no stored cloud secrets | GitHub Actions, Azure DevOps, Trivy, OIDC |
+| [Ansible server baseline](devops-cloud/ansible-server-baseline) | Fresh Ubuntu VPS to hardened web server with free SSL in one run | Ansible, nginx, Docker, Let's Encrypt |
+| [Linux & networking toolkit](devops-cloud/linux-networking-toolkit) | Server bootstrap, SSL-expiry and DNS checks that run from cron or CI | Bash, ufw, fail2ban |
+
+**Need one of these for your business? [Hire me on Upwork](https://www.upwork.com/freelancers/~012f2063994fca9537).**
 
 ## How the pieces fit
 
