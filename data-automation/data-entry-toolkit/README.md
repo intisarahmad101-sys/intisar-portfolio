@@ -109,10 +109,11 @@ The parser is driven by a small set of CSS selectors, so a new site means a new 
 
 **Input:** [`samples/input/client_export.csv`](samples/input/client_export.csv) (an export from a signup form) and [`samples/input/mapping.yaml`](samples/input/mapping.yaml), which says, for each target column, which source column feeds it, its type (text, name, email, phone, date, number, yes/no, choice) and whether it is required.
 
-**Output:** [`import_ready.csv`](samples/output/import_ready.csv) (7 rows ready) and [`import_errors.csv`](samples/output/import_errors.csv) (8 problems: 5 rows held back because a required value is missing or invalid, 3 warnings where an optional cell was left blank).
+**Output:** [`import_ready.csv`](samples/output/import_ready.csv) (7 rows ready) and [`import_errors.csv`](samples/output/import_errors.csv) (8 problems: 5 rows held back because a required value is missing or invalid, plus 3 warnings: a date that could be read two ways, and two optional cells left blank because their values were not valid).
 
 ```bash
-python -m dataentry import samples/input/client_export.csv --mapping samples/input/mapping.yaml -o output/import_ready.csv
+python -m dataentry import samples/input/client_export.csv --mapping samples/input/mapping.yaml \
+  -o output/import_ready.csv --errors output/import_errors.csv
 # [Mapped import (Google Sheets-ready)] rows in: 12 | rows out: 7 | fixed: 41 | flagged for review: 8 | checks passed: 5/5
 ```
 
@@ -172,7 +173,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 scripts/run_samples.sh            # run all four jobs on the samples into samples/output/
 python -m dataentry --help        # every command and option
 
-pytest -q                         # 124 tests
+pytest -q                         # 125 tests
 pytest -q --cov                   # coverage: 97% of dataentry/
 ruff check . && ruff format --check . && mypy
 ```

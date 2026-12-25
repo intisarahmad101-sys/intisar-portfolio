@@ -9,3 +9,5 @@ credentials*.json
 .mypy_cache/
 .coverage
 htmlcov/
+# output of the README example commands
+/output/
