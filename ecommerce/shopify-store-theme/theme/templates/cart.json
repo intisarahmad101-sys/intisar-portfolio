@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": { "type": "main-cart", "settings": { "show_note": true } },
+    "upsell": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Before you go",
+        "heading": "Complete your setup",
+        "collection": "brewing-gear",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "color_scheme": "surface"
+      }
+    }
+  },
+  "order": ["main", "upsell"]
+}

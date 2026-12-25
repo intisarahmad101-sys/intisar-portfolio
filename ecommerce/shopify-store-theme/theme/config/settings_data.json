@@ -1,0 +1,25 @@
+{
+  "current": {
+    "logo": "shopify://shop_images/velloro-logo.svg",
+    "logo_width": 168,
+    "color_background": "#FAF6F0",
+    "color_surface": "#F1E9DD",
+    "color_foreground": "#231A15",
+    "color_accent": "#2F2520",
+    "color_accent_text": "#FAF6F0",
+    "color_highlight": "#9C4421",
+    "color_sale": "#A3401F",
+    "type_heading_font": "playfair_display_n7",
+    "type_body_font": "work_sans_n4",
+    "heading_scale": 100,
+    "page_width": 1320,
+    "corner_radius": 12,
+    "card_show_secondary_image": true,
+    "card_show_vendor": false,
+    "card_show_quick_add": true,
+    "card_image_ratio": "portrait",
+    "cart_type": "drawer",
+    "show_free_shipping_bar": true,
+    "free_shipping_threshold": 50
+  }
+}

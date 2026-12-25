@@ -1,0 +1,37 @@
+{% doc %}
+  Progress toward free shipping. Updated live by cart.js after every cart change.
+{% enddoc %}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign progress = 100
+  if threshold > 0
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+  endif
+  if progress > 100
+    assign progress = 100
+  endif
+  assign remaining_money = remaining | money
+-%}
+{%- if settings.show_free_shipping_bar and threshold > 0 -%}
+  <div class="shipping-bar" data-free-shipping data-threshold="{{ threshold }}">
+    <p class="shipping-bar__message" data-free-shipping-message>
+      {%- if remaining > 0 -%}
+        {{ 'cart.free_shipping.remaining' | t: amount: remaining_money }}
+      {%- else -%}
+        {{ 'cart.free_shipping.reached' | t }}
+      {%- endif -%}
+    </p>
+    <div
+      class="shipping-bar__track"
+      role="progressbar"
+      aria-label="{{ 'cart.free_shipping.label' | t }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ progress }}"
+      data-free-shipping-track
+    >
+      <span class="shipping-bar__fill" style="width: {{ progress }}%" data-free-shipping-fill></span>
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,99 @@
+{%- liquid
+  assign upsell = section.settings.upsell_product
+  assign upsell_in_cart = false
+  for item in cart.items
+    if item.product_id == upsell.id
+      assign upsell_in_cart = true
+    endif
+  endfor
+-%}
+<cart-drawer id="CartDrawer" class="cart-drawer" data-upsell-product-id="{{ upsell.id }}" inert>
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title" id="CartDrawerTitle">
+        {{ 'cart.general.title' | t }}
+        <span class="cart-drawer__count" data-cart-drawer-count>({{ cart.item_count }})</span>
+      </h2>
+      <button type="button" class="header__icon" data-cart-close aria-label="{{ 'cart.general.close' | t }}">
+        {%- render 'icon', icon: 'close' -%}
+      </button>
+    </div>
+
+    {% render 'free-shipping-bar' %}
+
+    <div class="cart-drawer__body">
+      <div class="cart-drawer__empty" data-cart-empty{% if cart.item_count > 0 %} hidden{% endif %}>
+        <p class="cart-drawer__empty-text">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.general.continue_shopping' | t }}</a>
+      </div>
+
+      <ul class="cart-drawer__items" role="list" data-cart-items aria-label="{{ 'cart.general.items' | t }}">
+        {%- for item in cart.items -%}
+          {% render 'cart-item', item: item, line: forloop.index %}
+        {%- endfor -%}
+      </ul>
+
+      {%- if upsell != blank and upsell.available -%}
+        {%- assign upsell_variant = upsell.selected_or_first_available_variant -%}
+        <div class="upsell" data-upsell{% if upsell_in_cart or cart.item_count == 0 %} hidden{% endif %}>
+          <p class="upsell__heading">{{ section.settings.upsell_heading | escape }}</p>
+          <div class="upsell__card">
+            {%- if upsell.featured_image -%}
+              {{ upsell.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', class: 'upsell__image', alt: '' }}
+            {%- endif -%}
+            <div class="upsell__info">
+              <a href="{{ upsell.url }}" class="upsell__title">{{ upsell.title | escape }}</a>
+              <span class="upsell__price">{{ upsell_variant.price | money }}</span>
+            </div>
+            <product-form data-upsell-form>
+              {%- form 'product', upsell, class: 'upsell__form', novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ upsell_variant.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="button button--small button--secondary">
+                  <span class="button__label">{{ 'cart.upsell.add' | t }}</span>
+                  <span class="visually-hidden">{{ upsell.title | escape }}</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+                <p class="form-error" role="alert" hidden data-form-error></p>
+              {%- endform -%}
+            </product-form>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cart-drawer__footer" data-cart-footer{% if cart.item_count == 0 %} hidden{% endif %}>
+      <div class="cart-drawer__subtotal">
+        <span>{{ 'cart.general.subtotal' | t }}</span>
+        <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      <p class="cart-drawer__note">{{ 'cart.general.taxes_at_checkout' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__checkout">
+        <button type="submit" name="checkout" class="button button--full button--large">{{ 'cart.general.checkout' | t }}</button>
+      </form>
+      <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart">{{ 'cart.general.view_cart' | t }}</a>
+    </div>
+    <p class="form-error cart-drawer__error" role="alert" hidden data-cart-error></p>
+  </div>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "class": "section-cart-drawer",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Used when Theme settings > Cart > Cart type is set to Drawer."
+    },
+    {
+      "type": "product",
+      "id": "upsell_product",
+      "label": "Upsell product",
+      "info": "Suggested in the drawer when it is not already in the cart. Use a single-variant product."
+    },
+    { "type": "text", "id": "upsell_heading", "label": "Upsell heading", "default": "Pairs well with" }
+  ]
+}
+{% endschema %}

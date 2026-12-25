@@ -1,0 +1,66 @@
+{%- assign form_id = 'Newsletter-' | append: section.id -%}
+<div class="section newsletter">
+  <div class="page-width">
+    <div class="newsletter__inner">
+      <div class="newsletter__copy">
+        <h2 class="newsletter__heading">{{ section.settings.heading | escape }}</h2>
+        <div class="newsletter__text rte">{{ section.settings.text }}</div>
+      </div>
+      {%- form 'customer', id: form_id, class: 'newsletter__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="newsletter__message newsletter__message--success" role="status" tabindex="-1" autofocus>
+            {% render 'icon', icon: 'check' %}
+            {{ 'sections.newsletter.success' | t }}
+          </p>
+        {%- else -%}
+          <div class="newsletter__field">
+            <label for="{{ form_id }}-email" class="visually-hidden">{{ 'sections.newsletter.label' | t }}</label>
+            <input
+              id="{{ form_id }}-email"
+              type="email"
+              name="contact[email]"
+              class="field newsletter__input"
+              value="{{ form.email }}"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              placeholder="{{ 'sections.newsletter.label' | t }}"
+              required
+              {% if form.errors %}
+                aria-invalid="true" aria-describedby="{{ form_id }}-error"
+              {% endif %}
+            >
+            <button type="submit" class="button button--light">{{ 'sections.newsletter.button' | t }}</button>
+          </div>
+          {%- if form.errors -%}
+            <p class="newsletter__message newsletter__message--error" id="{{ form_id }}-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+          <p class="newsletter__fineprint">{{ 'sections.newsletter.fineprint' | t }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "section-newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the roast list" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>New lots, brew tips and early access to limited releases.</p>"
+    },
+    {
+      "type": "paragraph",
+      "content": "Subscribers are added to Customers with the \"newsletter\" tag and accept marketing emails."
+    }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

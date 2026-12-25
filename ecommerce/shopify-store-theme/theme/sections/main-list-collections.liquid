@@ -1,0 +1,36 @@
+<div class="section">
+  <div class="page-width">
+    <h1 class="page-title">{{ section.settings.title | escape }}</h1>
+    <ul class="grid grid--3-desktop grid--2-mobile" role="list">
+      {%- for collection in collections -%}
+        {%- if collection.products_count > 0 -%}
+          <li class="grid__item">
+            <a href="{{ collection.url }}" class="collection-card">
+              <span class="collection-card__media">
+                {%- assign collection_image = collection.featured_image | default: collection.products.first.featured_media.preview_image -%}
+                {%- if collection_image -%}
+                  {{ collection_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 600, 900', sizes: '(min-width: 990px) 33vw, 50vw', class: 'collection-card__image', alt: '' }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'collection-card__image placeholder' }}
+                {%- endif -%}
+              </span>
+              <span class="collection-card__title">{{ collection.title | escape }} {% render 'icon', icon: 'arrow-right' %}</span>
+              <span class="collection-card__count">{{ 'collections.general.product_count' | t: count: collection.products_count }}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "tag": "section",
+  "class": "section-main-list-collections",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Collections" }
+  ]
+}
+{% endschema %}

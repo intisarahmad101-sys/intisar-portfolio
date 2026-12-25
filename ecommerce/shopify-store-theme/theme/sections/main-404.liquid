@@ -1,0 +1,21 @@
+<div class="section">
+  <div class="page-width page-width--narrow not-found">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1 class="page-title">{{ 'templates.404.title' | t }}</h1>
+    <p class="not-found__text">{{ 'templates.404.subtext' | t }}</p>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <label for="NotFoundSearch" class="visually-hidden">{{ 'general.search.search' | t }}</label>
+      <input type="search" id="NotFoundSearch" name="q" class="field search-form__input" placeholder="{{ 'general.search.placeholder' | t }}">
+      <button type="submit" class="button">{{ 'general.search.submit' | t }}</button>
+    </form>
+    <a href="{{ routes.all_products_collection_url }}" class="link-arrow">{{ 'templates.404.link' | t }} {% render 'icon', icon: 'arrow-right' %}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "404 page",
+  "tag": "section",
+  "class": "section-main-404"
+}
+{% endschema %}

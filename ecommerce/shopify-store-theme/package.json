@@ -1,0 +1,29 @@
+{
+  "name": "velloro-shopify-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shopify Online Store 2.0 theme for a fictional specialty coffee roaster, with an AJAX cart drawer and a static preview build.",
+  "type": "module",
+  "scripts": {
+    "theme-check": "node scripts/theme-check.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview:build": "node preview/build.mjs",
+    "preview:serve": "node preview/serve.mjs",
+    "screenshots": "node preview/screenshots.mjs",
+    "lint": "npm run theme-check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/work-sans": "^5.3.1",
+    "@shopify/theme-check-node": "^4.2.0",
+    "jsdom": "^31.3.0",
+    "liquidjs": "^10.31.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vitest": "^5.1.2"
+  }
+}

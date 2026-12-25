@@ -1,0 +1,87 @@
+<script src="{{ 'facets.js' | asset_url }}" type="module" defer></script>
+
+<div class="section section--collection">
+  <div class="page-width">
+    <header class="collection-hero">
+      <nav class="breadcrumbs" aria-label="{{ 'general.breadcrumbs.label' | t }}">
+        <ol role="list">
+          <li><a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a></li>
+          <li><a href="{{ routes.collections_url }}">{{ 'general.breadcrumbs.collections' | t }}</a></li>
+          <li aria-current="page">{{ collection.title | escape }}</li>
+        </ol>
+      </nav>
+      <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="collection-hero__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <div class="collection{% if section.settings.enable_filtering %} collection--filtering{% endif %}">
+        {%- if section.settings.enable_filtering -%}
+          {% render 'facets', results: collection, section_id: section.id %}
+        {%- endif -%}
+
+        <div class="collection__results" id="ProductGridContainer" data-facet-results>
+          {%- if collection.products.size == 0 -%}
+            <div class="empty-state">
+              <h2 class="empty-state__title">{{ 'collections.general.no_matches' | t }}</h2>
+              <a href="{{ collection.url }}" class="button button--secondary">{{ 'collections.filters.clear_all' | t }}</a>
+            </div>
+          {%- else -%}
+            <ul class="grid grid--{{ section.settings.columns_desktop }}-desktop grid--2-mobile" role="list">
+              {%- for product in collection.products -%}
+                {%- liquid
+                  assign loading = 'lazy'
+                  if forloop.index <= 3
+                    assign loading = 'eager'
+                  endif
+                -%}
+                <li class="grid__item">
+                  {% render 'product-card', product: product, loading: loading, heading_tag: 'h2' %}
+                </li>
+              {%- endfor -%}
+            </ul>
+            {% render 'pagination', paginate: paginate %}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering and sorting",
+      "info": "Choose filters in the Shopify Search & Discovery app.",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -67,6 +67,12 @@ Every project below is working code with its own README and tests, and CI runs t
 | [Websites & web applications](web-apps) | 46 live site builds across 32 industries, with booking, carts, quote builders and 360° scroll views | three.js, GSAP, Next.js |
 | [Calvyrn studio case study](calvyrn) | Live studio site and invite-only client portal I run end to end | Firebase, Node.js, Hostinger |
 
+### E-commerce & Shopify
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [Shopify Online Store 2.0 theme](ecommerce/shopify-store-theme) | Complete store theme with mega menu, storefront filters, variant picker and an AJAX cart drawer with free-shipping progress and upsell; every section editable in the theme editor; Theme Check clean, Lighthouse 99-100 | Shopify Liquid, JSON templates, Cart API, Section Rendering API, vanilla JS, Vitest, Theme Check |
+
 ### DevOps & cloud
 
 | Project | Outcome | Stack |

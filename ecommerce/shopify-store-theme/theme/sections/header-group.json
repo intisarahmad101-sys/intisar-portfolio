@@ -1,0 +1,60 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping on orders over $50",
+            "link": ""
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Roasted every Tuesday and Friday, shipped within 48 hours",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-1",
+        "announcement-2"
+      ],
+      "settings": {
+        "background": "#2F2520",
+        "text_color": "#FAF6F0",
+        "interval": 6
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "promo-shop": {
+          "type": "mega_promo",
+          "settings": {
+            "menu_item": "Shop",
+            "image": "shopify://shop_images/gift-box.svg",
+            "heading": "The Roaster's Gift Box",
+            "link_label": "Shop gifts",
+            "link": "shopify://collections/gifts"
+          }
+        }
+      },
+      "block_order": [
+        "promo-shop"
+      ],
+      "settings": {
+        "menu": "main-menu",
+        "sticky": true
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

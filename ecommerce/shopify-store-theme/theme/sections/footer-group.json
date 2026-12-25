@@ -1,0 +1,29 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": {
+          "type": "brand",
+          "settings": {
+            "text": "<p>Small-batch specialty coffee, roasted twice a week and shipped fresh. Traceable lots, fair prices to growers.</p>"
+          }
+        },
+        "menu-shop": { "type": "menu", "settings": { "heading": "Shop", "menu": "footer" } },
+        "menu-help": { "type": "menu", "settings": { "heading": "Help", "menu": "help" } },
+        "visit": {
+          "type": "text",
+          "settings": {
+            "heading": "Roastery",
+            "text": "<p>Open for pickup Tue to Sat, 9am to 4pm.</p><p>hello@example.com</p>"
+          }
+        }
+      },
+      "block_order": ["brand", "menu-shop", "menu-help", "visit"],
+      "settings": { "show_payment_icons": true }
+    }
+  },
+  "order": ["footer"]
+}

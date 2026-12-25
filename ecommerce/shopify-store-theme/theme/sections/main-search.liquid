@@ -1,0 +1,69 @@
+<script src="{{ 'facets.js' | asset_url }}" type="module" defer></script>
+
+<div class="section">
+  <div class="page-width">
+    <h1 class="page-title">{{ 'general.search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form search-form--page">
+      <label for="SearchPageInput" class="visually-hidden">{{ 'general.search.search' | t }}</label>
+      <input type="search" id="SearchPageInput" name="q" class="field search-form__input" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="button">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by section.settings.results_per_page -%}
+        <p class="search__summary" role="status">
+          {{ 'general.search.results_for' | t: count: search.results_count, terms: search.terms }}
+        </p>
+        <div class="collection{% if search.filters != empty %} collection--filtering{% endif %}">
+          {%- if search.filters != empty -%}
+            {% render 'facets', results: search, section_id: section.id, terms: search.terms %}
+          {%- endif -%}
+          <div class="collection__results" id="ProductGridContainer" data-facet-results>
+            {%- if search.results_count == 0 -%}
+              <div class="empty-state">
+                <p class="empty-state__title">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+                <a href="{{ routes.all_products_collection_url }}" class="button button--secondary">{{ 'cart.general.continue_shopping' | t }}</a>
+              </div>
+            {%- else -%}
+              <ul class="grid grid--4-desktop grid--2-mobile" role="list">
+                {%- for item in search.results -%}
+                  <li class="grid__item">
+                    {%- if item.object_type == 'product' -%}
+                      {% render 'product-card', product: item, heading_tag: 'h2' %}
+                    {%- else -%}
+                      <a href="{{ item.url }}" class="search-result">
+                        <span class="search-result__type">{{ item.object_type | capitalize }}</span>
+                        <span class="search-result__title">{{ item.title | escape }}</span>
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {% render 'pagination', paginate: paginate %}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": [
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "label": "Results per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    }
+  ]
+}
+{% endschema %}

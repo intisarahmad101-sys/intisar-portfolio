@@ -1,0 +1,122 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero-roastery.svg",
+            "eyebrow": "Winter harvest, roasted this week",
+            "heading": "Coffee with a story in every cup",
+            "text": "<p>Traceable single origins and house blends, roasted in small batches and shipped within 48 hours of roasting.</p>",
+            "button_label": "Shop coffee",
+            "button_link": "shopify://collections/coffee",
+            "button_label_2": "Brewing gear",
+            "button_link_2": "shopify://collections/brewing-gear",
+            "alignment": "left",
+            "overlay_opacity": 10
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero-pourover.svg",
+            "eyebrow": "Slow mornings",
+            "heading": "Brew it like the roastery does",
+            "text": "<p>Ceramic drippers, burr grinders and filters chosen to bring out the best in every bag.</p>",
+            "button_label": "Shop brewing gear",
+            "button_link": "shopify://collections/brewing-gear",
+            "button_label_2": "",
+            "button_link_2": "",
+            "alignment": "left",
+            "overlay_opacity": 10
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2"],
+      "settings": {
+        "height": "large",
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "accessibility_label": "Featured coffees and brewing gear"
+      }
+    },
+    "features": {
+      "type": "feature-columns",
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "icon": "flame",
+            "title": "Roasted to order",
+            "text": "<p>Roast days every Tuesday and Friday. Your bag ships within 48 hours.</p>"
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Traceable lots",
+            "text": "<p>Every bag names the farm or washing station and the harvest season.</p>"
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping over $50",
+            "text": "<p>Tracked delivery on every order, packed in recyclable bags.</p>"
+          }
+        }
+      },
+      "block_order": ["feature-1", "feature-2", "feature-3"],
+      "settings": { "heading": "", "color_scheme": "surface" }
+    },
+    "best-sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Customer favourites",
+        "heading": "Best-selling roasts",
+        "collection": "best-sellers",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "color_scheme": "default"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/story-cupping.svg",
+        "image_position": "left",
+        "eyebrow": "The roastery",
+        "heading": "Small batches, long relationships",
+        "text": "<p>We buy green coffee from the same growers season after season and roast it in 12 kg batches, so every profile is tuned to the lot in front of us.</p><p>Each bag lists the producer, the process and the roast date, so you always know what you are brewing.</p>",
+        "button_label": "Shop single origins",
+        "button_link": "shopify://collections/single-origin",
+        "color_scheme": "default"
+      }
+    },
+    "gear": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "At home",
+        "heading": "Brewing gear",
+        "collection": "brewing-gear",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "color_scheme": "surface"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the roast list",
+        "text": "<p>New harvests, brew guides and early access to limited lots. One email a fortnight.</p>"
+      }
+    }
+  },
+  "order": ["hero", "features", "best-sellers", "story", "gear", "newsletter"]
+}

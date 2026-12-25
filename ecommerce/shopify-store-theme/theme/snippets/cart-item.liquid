@@ -1,0 +1,41 @@
+{% doc %}
+  One line in the cart drawer. cart.js renders the same markup after AJAX updates (renderCartItem).
+
+  @param {object} item - The line item
+  @param {number} line - 1-based line number
+{% enddoc %}
+<li class="cart-item" data-key="{{ item.key }}" data-line="{{ line }}">
+  <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', class: 'cart-item__image', alt: '' }}
+    {%- endif -%}
+  </a>
+  <div class="cart-item__details">
+    <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+    {%- unless item.product.has_only_default_variant -%}
+      <p class="cart-item__variant">{{ item.variant.title | escape }}</p>
+    {%- endunless -%}
+    <div class="cart-item__row">
+      <div class="quantity quantity--small">
+        <button type="button" class="quantity__button" data-cart-quantity="minus" aria-label="{{ 'cart.general.decrease' | t: product: item.product.title }}">{% render 'icon', icon: 'minus' %}</button>
+        <input
+          type="number"
+          class="quantity__input"
+          value="{{ item.quantity }}"
+          min="0"
+          inputmode="numeric"
+          aria-label="{{ 'cart.general.quantity_for' | t: product: item.product.title }}"
+          data-cart-quantity-input
+        >
+        <button type="button" class="quantity__button" data-cart-quantity="plus" aria-label="{{ 'cart.general.increase' | t: product: item.product.title }}">{% render 'icon', icon: 'plus' %}</button>
+      </div>
+      <button type="button" class="cart-item__remove" data-cart-remove>{{ 'cart.general.remove' | t }}</button>
+    </div>
+  </div>
+  <div class="cart-item__price">
+    {%- if item.original_line_price > item.final_line_price -%}
+      <s class="cart-item__original">{{ item.original_line_price | money }}</s>
+    {%- endif -%}
+    <span>{{ item.final_line_price | money }}</span>
+  </div>
+</li>

@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": { "type": "main-404", "settings": {} },
+    "best-sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Popular right now",
+        "heading": "Start with a favourite",
+        "collection": "best-sellers",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "color_scheme": "surface"
+      }
+    }
+  },
+  "order": ["main", "best-sellers"]
+}

@@ -106,6 +106,29 @@ jobs:
       - name: Docker image builds
         run: docker build -t support-agent-dashboard .
 
+  shopify-theme:
+    name: shopify / store-theme
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ecommerce/shopify-store-theme
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ecommerce/shopify-store-theme/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - name: Shopify Theme Check (fails on any error or warning)
+        run: npm run theme-check
+      - name: Vitest unit tests (cart drawer, variant picker, helpers)
+        run: npm test
+      - name: Render every template into the static preview
+        run: npm run preview:build
+
   infrastructure:
     runs-on: ubuntu-24.04
     steps:

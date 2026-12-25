@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": { "type": "text", "settings": { "text": "Velloro Coffee Roasters", "style": "eyebrow" } },
+        "title": { "type": "title", "settings": {} },
+        "price": { "type": "price", "settings": {} },
+        "variant_picker": { "type": "variant_picker", "settings": {} },
+        "quantity": { "type": "quantity_selector", "settings": {} },
+        "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": true } },
+        "description": { "type": "description", "settings": {} },
+        "brewing": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Brewing guide",
+            "icon": "flame",
+            "content": "<p>Filter: 15 g coffee to 250 g water at 94 &deg;C, total time 3:00.</p><p>Espresso: 18 g in, 38 g out in 28 to 32 seconds.</p>",
+            "page": ""
+          }
+        },
+        "shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping and freshness",
+            "icon": "truck",
+            "content": "<p>Roasted every Tuesday and Friday and shipped within 48 hours. Free tracked shipping on orders over $50.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": ["vendor", "title", "price", "variant_picker", "quantity", "buy_buttons", "description", "brewing", "shipping"],
+      "settings": {}
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Keep exploring",
+        "heading": "You may also like",
+        "collection": "best-sellers",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_view_all": false,
+        "color_scheme": "surface"
+      }
+    }
+  },
+  "order": ["main", "related"]
+}
