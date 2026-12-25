@@ -354,6 +354,8 @@ def make_invoices() -> None:
         c = canvas.Canvas(str(out / inv["file"]), pagesize=size, invariant=1)
         c.setTitle(f"{inv['vendor']} {inv['number']}")
         c.setAuthor(inv["vendor"])
+        c.setSubject("Fictional sample invoice for the data entry toolkit")
+        c.setCreator("scripts/make_samples.py")
         {"classic": _classic, "modern": _modern, "receipt": _receipt}[inv["layout"]](c, inv)
         c.showPage()
         c.save()
