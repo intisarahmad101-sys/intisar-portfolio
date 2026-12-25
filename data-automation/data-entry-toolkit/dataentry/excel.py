@@ -42,6 +42,7 @@ def print_setup(ws: Worksheet, landscape: bool = True) -> None:
 def new_workbook() -> tuple[Workbook, Worksheet]:
     """A new workbook and its first (summary) sheet."""
     wb = Workbook()
+    wb.properties.creator = "Data Entry Toolkit"
     ws = wb.active
     if not isinstance(ws, Worksheet):  # pragma: no cover - a new workbook always has one worksheet
         raise TypeError("new workbook has no worksheet")
@@ -159,15 +160,16 @@ def write_qa_sheet(ws: Worksheet, report: QAReport) -> None:
     ]:
         ws.append([label, value])
     ws.append([])
-    start = ws.max_row + 1
     ws.append(["Check", "Result", "Detail"])
-    for cell in ws[start]:
+    for cell in ws[ws.max_row]:  # style the header row just written, not the blank row above it
         cell.fill = HEADER_FILL
         cell.font = HEADER_FONT
     for c in report.checks:
         ws.append([c.name, "PASS" if c.passed else "REVIEW", c.detail])
         ws.cell(row=ws.max_row, column=2).fill = OK_FILL if c.passed else REVIEW_FILL
-    ws.column_dimensions["A"].width = 42
+    # Wide enough that no check name is cut off by the Result column.
+    longest = max([len("Values fixed automatically")] + [len(c.name) for c in report.checks])
+    ws.column_dimensions["A"].width = min(longest + 2, 90)
     ws.column_dimensions["B"].width = 12
     ws.column_dimensions["C"].width = 80
     print_setup(ws)

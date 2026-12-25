@@ -54,3 +54,13 @@ def test_committed_workbooks_open_and_start_with_summary():
         assert wb.sheetnames[-1] == "QA"
         for ws in wb.worksheets[1:-1]:
             assert ws.freeze_panes == "A2", f"{name}:{ws.title}"
+
+
+def test_qa_sheet_header_row_is_styled_and_check_names_fit():
+    for name in ("invoices.xlsx", "contacts_clean.xlsx", "listings.xlsx"):
+        ws = load_workbook(SAMPLES_OUT / name)["QA"]
+        header = next(r for r in range(1, ws.max_row + 1) if ws.cell(row=r, column=1).value == "Check")
+        assert ws.cell(row=header, column=1).font.bold, f"{name}: QA header not styled"
+        assert ws.cell(row=header - 1, column=1).fill.fill_type is None, f"{name}: blank row styled"
+        longest = max(len(str(ws.cell(row=r, column=1).value or "")) for r in range(header, ws.max_row + 1))
+        assert (ws.column_dimensions["A"].width or 0) >= longest, f"{name}: check names cut off"
