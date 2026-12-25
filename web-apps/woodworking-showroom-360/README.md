@@ -32,7 +32,7 @@ A five-page website for a custom woodworking company that only has a logo: Home,
 - **Secure defaults**: Helmet headers with a Content Security Policy, body and upload limits, escaped output, safe attachment names.
 - **Static export** (`npm run build:static`) for GitHub Pages or any static host.
 
-Lighthouse (mobile, static demo served locally without compression): Home: Performance 84, Accessibility 100, Best Practices 100, SEO 100. Other pages: Performance 91 to 98, 100 for the rest.
+Lighthouse (mobile, live demo on GitHub Pages): Home: Performance 99, Accessibility 100, Best Practices 100, SEO 100. Portfolio: 100 on all four.
 
 ## Quick start
 
