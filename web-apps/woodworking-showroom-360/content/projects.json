@@ -1,0 +1,401 @@
+[
+  {
+    "slug": "farmhouse-kitchen",
+    "title": "Farmhouse kitchen",
+    "category": "kitchens",
+    "wood": "Maple and white oak",
+    "finish": "Sprayed paint, oiled worktops",
+    "place": "Shelburne",
+    "time": "14 weeks",
+    "summary": "Painted shaker cabinets with a solid oak worktop, a plate rail that runs the length of the room and a pantry door matched to the old trim.",
+    "story": [
+      "The owners wanted a kitchen that looked as if it had always belonged to their 1890s farmhouse, with room for a big range and a lot of everyday pottery on show.",
+      "We built inset shaker cabinets in hard maple, painted them a warm white and topped them with a single oak worktop scribed to the plaster. A peg rail and plate shelf follow the wall above."
+    ],
+    "image": "/projects/farmhouse-kitchen",
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Bright farmhouse kitchen with white shaker cabinets, a wooden worktop and a long plate shelf",
+    "featured": true
+  },
+  {
+    "slug": "oak-library-wall",
+    "title": "Oak library wall",
+    "category": "built-ins",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Burlington",
+    "time": "8 weeks",
+    "summary": "Floor-to-ceiling bookcases in solid oak, with a deep red back panel and a reading window left free.",
+    "story": [
+      "Two readers, about three thousand books, one wall.",
+      "The uprights run to the ceiling in one piece and the shelves are thick enough not to sag under hardbacks. Every bay is a slightly different height, matched to the books that live there."
+    ],
+    "image": "/projects/oak-library-wall",
+    "size": [
+      1440,
+      997
+    ],
+    "alt": "Floor-to-ceiling oak bookcase wall beside a bright window",
+    "featured": true
+  },
+  {
+    "slug": "cherry-dining-table",
+    "title": "Extending dining table",
+    "category": "furniture",
+    "wood": "Cherry",
+    "finish": "Hardwax oil",
+    "place": "Hinesburg",
+    "time": "8 weeks",
+    "summary": "A cherry table that seats six every day and ten at the holidays, with six matching ladder-back chairs.",
+    "story": [
+      "The family needed one table for weeknight dinners and the whole family at Thanksgiving.",
+      "The top extends on wooden runners with two leaves stored inside. The chairs are cherry with upholstered seats that can be recovered."
+    ],
+    "image": "/projects/cherry-dining-table",
+    "size": [
+      1260,
+      1613
+    ],
+    "alt": "Warm cherry dining table with six ladder-back chairs with grey seats",
+    "featured": false
+  },
+  {
+    "slug": "oak-cantilever-stair",
+    "title": "Cantilevered oak stair",
+    "category": "stairs",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Charlotte",
+    "time": "11 weeks",
+    "summary": "Three-inch oak treads that seem to grow out of the wall, fixed on steel set into the masonry.",
+    "story": [
+      "A new house with a white stair wall and an architect who wanted nothing else on it.",
+      "Each tread is solid oak, bored to take a steel bar anchored in the wall. Edges are softened by hand so the stair feels as good underfoot as it looks."
+    ],
+    "image": "/projects/oak-cantilever-stair",
+    "size": [
+      1296,
+      1620
+    ],
+    "alt": "Thick oak stair treads rising along a white wall",
+    "featured": true
+  },
+  {
+    "slug": "oak-island-kitchen",
+    "title": "Rift oak kitchen with island",
+    "category": "kitchens",
+    "wood": "Rift-sawn white oak",
+    "finish": "Matte waterborne lacquer",
+    "place": "South Burlington",
+    "time": "16 weeks",
+    "summary": "Flat-panel rift oak from floor to ceiling, an island with a stone top and a wall of tall pantry and appliance cabinets.",
+    "story": [
+      "A young family asked for a calm, modern kitchen that would stand up to three children and a dog.",
+      "Every door is cut from the same batch of rift-sawn oak so the grain runs straight and even across the whole wall. Recessed pulls keep the fronts clean, and the island hides a bin drawer and a charging cabinet."
+    ],
+    "image": "/projects/oak-island-kitchen",
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Kitchen with white oak cabinets, a white stone island and leather bar stools",
+    "featured": true
+  },
+  {
+    "slug": "landing-library",
+    "title": "Landing library",
+    "category": "built-ins",
+    "wood": "Hard maple",
+    "finish": "Painted",
+    "place": "Charlotte",
+    "time": "7 weeks",
+    "summary": "Painted shelving along a sloped-ceiling landing, turning a hallway into the brightest reading room in the house.",
+    "story": [
+      "The upstairs landing was wide, bright and empty. The owners wanted their books out of boxes.",
+      "We scribed painted shelving to the slope of the ceiling and the line of the balustrade, and left the window bay open for a chair."
+    ],
+    "image": "/projects/landing-library",
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Bright upstairs landing with white built-in bookshelves under a sloped ceiling",
+    "featured": false
+  },
+  {
+    "slug": "ash-writing-desk",
+    "title": "Ash writing desk",
+    "category": "furniture",
+    "wood": "Ash",
+    "finish": "White-tinted oil",
+    "place": "Montpelier",
+    "time": "5 weeks",
+    "summary": "A light writing desk on splayed legs, with one shallow drawer and a fold-down side leaf.",
+    "story": [
+      "A writer wanted a desk small enough for a sunny corner and big enough for a notebook and a laptop side by side.",
+      "The legs are splayed and tenoned into the top rails; the side leaf drops down when it is not needed."
+    ],
+    "image": "/projects/ash-writing-desk",
+    "size": [
+      1296,
+      1618
+    ],
+    "alt": "Light ash writing desk with a desk lamp in a sunlit white room",
+    "featured": true
+  },
+  {
+    "slug": "floating-stair",
+    "title": "Open-tread stair",
+    "category": "stairs",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Essex",
+    "time": "10 weeks",
+    "summary": "Folded oak treads on a steel stringer with a slim steel balustrade, rising over an oak parquet floor.",
+    "story": [
+      "The stair was in the middle of an open plan and had to let light through.",
+      "We worked with a steel fabricator on the stringer and balustrade, then fitted folded oak treads and matched them to the floor below."
+    ],
+    "image": "/projects/floating-stair",
+    "size": [
+      1080,
+      1620
+    ],
+    "alt": "Open-tread oak stair with a slim steel balustrade over a parquet floor",
+    "featured": false
+  },
+  {
+    "slug": "walnut-run-kitchen",
+    "title": "Walnut and white kitchen",
+    "category": "kitchens",
+    "wood": "Black walnut",
+    "finish": "Hardwax oil",
+    "place": "Winooski",
+    "time": "12 weeks",
+    "summary": "A single run of walnut base cabinets under white uppers, in an apartment kitchen with a herringbone floor.",
+    "story": [
+      "The brief was simple: one wall, plenty of drawers and something warmer than the white kitchen that came with the apartment.",
+      "We made full-width walnut drawers with book-matched fronts and long, slim pulls, and painted wall cabinets that run right up to the ceiling."
+    ],
+    "image": "/projects/walnut-run-kitchen",
+    "size": [
+      1296,
+      1620
+    ],
+    "alt": "Kitchen with walnut base drawers, white wall cabinets and a pale herringbone floor",
+    "featured": false
+  },
+  {
+    "slug": "panelled-den",
+    "title": "Panelled den with bookcase",
+    "category": "built-ins",
+    "wood": "Pine",
+    "finish": "Amber oil",
+    "place": "Waterbury",
+    "time": "9 weeks",
+    "summary": "A den lined in pine boards, with a full-height bookcase set into the wall between the windows.",
+    "story": [
+      "The owners loved the old pine boarding in the den and wanted more of it, not less.",
+      "We matched the profile of the existing boards, extended them around the room and recessed a bookcase into the end wall so it sits flush with the panelling."
+    ],
+    "image": "/projects/panelled-den",
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Cozy den lined in warm pine boards with a built-in bookcase and a grey sofa",
+    "featured": true
+  },
+  {
+    "slug": "fluted-breakfast-nook",
+    "title": "Breakfast nook and dresser",
+    "category": "furniture",
+    "wood": "Ash",
+    "finish": "Natural oil",
+    "place": "Vergennes",
+    "time": "9 weeks",
+    "summary": "A round fluted pedestal table, four chairs and a tall dresser with rounded ends, all in ash.",
+    "story": [
+      "A corner of a kitchen that caught the morning sun and was wasted on a pile of mail.",
+      "The table's fluted base is coopered from narrow staves; the dresser behind it has rounded ends so nobody catches a hip on the way past."
+    ],
+    "image": "/projects/fluted-breakfast-nook",
+    "size": [
+      1080,
+      1620
+    ],
+    "alt": "Morning sun across a fluted round table, wooden chairs and a tall open dresser",
+    "featured": false
+  },
+  {
+    "slug": "spiral-stair",
+    "title": "Spiral stair, oak treads",
+    "category": "stairs",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Burlington",
+    "time": "14 weeks",
+    "summary": "Slatted oak treads around a white central column, rising three stories.",
+    "story": [
+      "A tight stairwell in a converted mill building, three stories high.",
+      "Every tread is built from narrow oak slats on a curved frame and fitted to the column on site. From the top landing the stair reads as one continuous ribbon."
+    ],
+    "image": "/projects/spiral-stair",
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Looking down a spiral stair with slatted oak treads around a white column",
+    "featured": true
+  },
+  {
+    "slug": "oak-galley-kitchen",
+    "title": "Oak and white galley kitchen",
+    "category": "kitchens",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Essex",
+    "time": "13 weeks",
+    "summary": "A bright galley kitchen with oak tall units, white base cabinets and a cookbook shelf built into the end of the run.",
+    "story": [
+      "The kitchen had good light and a long, narrow plan. The owners wanted more storage without closing it in.",
+      "Oak tall units hold the fridge and pantry on one side; low white cabinets keep the window side open. The open shelf at the end of the run is sized to their cookbooks."
+    ],
+    "image": "/projects/oak-galley-kitchen",
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Long kitchen with oak tall cabinets, white base cabinets and an open cookbook shelf",
+    "featured": false
+  },
+  {
+    "slug": "pale-oak-wardrobes",
+    "title": "Pale oak wardrobe wall",
+    "category": "built-ins",
+    "wood": "White oak",
+    "finish": "White-tinted oil",
+    "place": "Middlebury",
+    "time": "6 weeks",
+    "summary": "A wall of handle-less oak wardrobes with long black bar pulls, fitted floor to ceiling in a main bedroom.",
+    "story": [
+      "The bedroom had one long wall and nowhere to hang coats, suits or bedding.",
+      "Inside are rails at two heights, deep drawers and a shoe rack. Outside, five tall doors in pale oak with slim black pulls."
+    ],
+    "image": "/projects/pale-oak-wardrobes",
+    "size": [
+      1080,
+      1620
+    ],
+    "alt": "Floor-to-ceiling pale oak wardrobes with long black bar handles",
+    "featured": false
+  },
+  {
+    "slug": "long-oak-table",
+    "title": "Ten-seat oak dining table",
+    "category": "furniture",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Richmond",
+    "time": "10 weeks",
+    "summary": "A ten-foot slatted oak table with ten matching armchairs under a timber ceiling.",
+    "story": [
+      "A dining room built around a long table for a family that eats together every night.",
+      "The top is made of narrow slats joined with splines, which keeps a table this long flat through Vermont's dry winters and humid summers."
+    ],
+    "image": "/projects/long-oak-table",
+    "size": [
+      1080,
+      1620
+    ],
+    "alt": "Long oak dining table with oak chairs under a wood ceiling",
+    "featured": true
+  },
+  {
+    "slug": "rift-oak-kitchen",
+    "title": "Oak and black kitchen",
+    "category": "kitchens",
+    "wood": "White oak",
+    "finish": "Matte waterborne lacquer",
+    "place": "Stowe",
+    "time": "15 weeks",
+    "summary": "Oak cabinets with black worktops, a tall oven wall and a small island that seats two.",
+    "story": [
+      "A ski house kitchen that needed to look good with all its lights on at six in the evening.",
+      "We wrapped the island in grain-matched oak, set the ovens into a tall oak wall and kept the worktops and backsplash a single black stone."
+    ],
+    "image": "/projects/rift-oak-kitchen",
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Modern kitchen with tall oak cabinets, black worktops and a small oak island",
+    "featured": false
+  },
+  {
+    "slug": "floating-desk",
+    "title": "Floating desk and shelf",
+    "category": "built-ins",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Burlington",
+    "time": "3 weeks",
+    "summary": "A wall-hung oak desk and a matching shelf, fixed on hidden steel so nothing touches the floor.",
+    "story": [
+      "A small guest room needed to work as an office without feeling like one.",
+      "The desk and shelf are solid oak, hung on concealed steel brackets, and sized so the room still takes a bed."
+    ],
+    "image": "/projects/floating-desk",
+    "size": [
+      1212,
+      1616
+    ],
+    "alt": "Wall-mounted oak desk and shelf with an oak chair in a pale room",
+    "featured": false
+  },
+  {
+    "slug": "walnut-trestle-table",
+    "title": "Walnut table and bench",
+    "category": "furniture",
+    "wood": "Black walnut",
+    "finish": "Hardwax oil",
+    "place": "Jericho",
+    "time": "7 weeks",
+    "summary": "A thick walnut table on blackened steel legs, with a matching bench, on an old parquet floor.",
+    "story": [
+      "The dining room had a beautiful parquet floor and an arched brick alcove. The owners wanted a table that could hold its own.",
+      "The top is two-inch walnut with a live edge planed back to a soft line, set on blackened steel trestles made by a local blacksmith."
+    ],
+    "image": "/projects/walnut-trestle-table",
+    "size": [
+      1080,
+      1620
+    ],
+    "alt": "Walnut dining table and bench on black steel legs on a parquet floor",
+    "featured": false
+  },
+  {
+    "slug": "walnut-wardrobe",
+    "title": "Walnut wardrobe",
+    "category": "furniture",
+    "wood": "Black walnut",
+    "finish": "Hardwax oil",
+    "place": "Shelburne",
+    "time": "8 weeks",
+    "summary": "A freestanding two-door wardrobe with a deep drawer below, in quarter-sawn walnut.",
+    "story": [
+      "A guest room in an old house with no closet and no room to build one.",
+      "We made a freestanding wardrobe that comes apart into three pieces to get up a narrow stair, then bolts together in the room."
+    ],
+    "image": "/projects/walnut-wardrobe",
+    "size": [
+      1080,
+      1620
+    ],
+    "alt": "Tall walnut two-door wardrobe on a herringbone floor in a white room",
+    "featured": false
+  }
+]

@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<section class="end-page">
+  <div class="wrap">
+    <img class="end-mark" src="<%= asset(brand.logo) %>" alt="" width="64" height="64">
+    <h1 class="h1"><%= site.quote.thanks.heading %></h1>
+    <p class="lede"><%= site.quote.thanks.text %></p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="<%= href('/work') %>">Look through our work</a>
+      <a class="btn btn-line btn-lg" href="<%= href('/') %>">Back to the home page</a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

@@ -1,0 +1,97 @@
+<%- include('../partials/head') %>
+<% var t = site.tour; %>
+<%- include('../partials/page-head', { kicker: 'Portfolio', heading: 'Finished rooms, and the stories behind them.', lead: 'Kitchens, built-ins, stairs and furniture from our shop. Look around three rooms in 360°, then filter the projects and open any one for the full story.', facts: [['Projects', String(projects.length)], ['360° rooms', String(Object.keys(t.rooms).length)], ['Made in', 'Our own shop']] }) %>
+
+<section class="tour" id="tour" aria-labelledby="tour-h">
+  <div class="wrap">
+    <div class="tour-head">
+      <div>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span><%= t.kicker %></p>
+        <h2 class="h2" id="tour-h"><%= t.heading %></h2>
+      </div>
+      <p class="lede"><%= t.text %></p>
+    </div>
+    <div class="tour-rooms" data-rooms role="group" aria-label="Choose a room">
+      <% Object.keys(t.rooms).forEach(function (id, i) { %><button type="button" data-r="<%= id %>" aria-pressed="<%= i === 0 %>"><span class="tr-num">0<%= i + 1 %></span><%= site.walk.scenes[id].label %></button><% }) %>
+    </div>
+    <div class="viewer" data-viewer>
+      <img class="viewer-poster" src="<%= asset('/img/walk-poster-1024.webp') %>" alt="" loading="lazy" width="1024" height="640">
+      <div data-pano></div>
+      <div data-spots></div>
+      <div data-load class="viewer-load"><span>Opening the room…</span></div>
+      <p class="viewer-name" data-name aria-live="polite"><%= site.walk.scenes[Object.keys(t.rooms)[0]].label %></p>
+      <div class="viewer-ctl">
+        <button type="button" data-zin aria-label="Zoom in"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button type="button" data-zout aria-label="Zoom out"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <button type="button" data-fs aria-label="Full screen"><svg class="ico" aria-hidden="true"><use href="#i-full"/></svg></button>
+      </div>
+      <aside class="spot-card" data-spot-card hidden aria-live="polite" aria-labelledby="spot-title">
+        <button type="button" class="spot-close" data-spot-close aria-label="Close details"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <p class="spot-room" data-spot-room></p>
+        <h3 class="spot-title" id="spot-title" data-spot-title></h3>
+        <p class="spot-text" data-spot-text></p>
+        <dl class="spot-facts">
+          <div><dt>Wood</dt><dd data-spot-wood></dd></div>
+          <div><dt>Finish</dt><dd data-spot-finish></dd></div>
+        </dl>
+        <a class="btn btn-primary btn-sm" href="<%= href('/contact') %>" data-spot-quote>Ask about something similar<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </aside>
+    </div>
+    <p class="tour-note">Drag or use the arrow keys to look around. On a phone, swipe sideways. Tap a circle for details.</p>
+  </div>
+  <script type="application/json" id="tour-data"><%- JSON.stringify({ scenes: panos, names: Object.fromEntries(Object.entries(site.walk.scenes).map(function (e) { return [e[0], e[1].label]; })), rooms: t.rooms, quote: href('/contact') }).replace(/</g, '\\u003c') %></script>
+</section>
+
+<section class="section section-tight gallery-sec" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="gallery-head">
+      <h2 class="h2" id="gal-h">All projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects by type" data-filters>
+        <button type="button" data-filter="all" aria-pressed="true">All <span class="count"><%= projects.length %></span></button>
+        <% categories.forEach(function (c) { var n = projects.filter(function (p) { return p.category === c.slug; }).length; %>
+        <button type="button" data-filter="<%= c.slug %>" aria-pressed="false"><%= c.name %> <span class="count"><%= n %></span></button>
+        <% }) %>
+      </div>
+    </div>
+    <p class="sr-only" role="status" data-filter-status></p>
+    <ul class="gallery plain" data-gallery>
+      <% projects.forEach(function (p, i) { var im = img(p.image, p.size, '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw'); var cat = categories.find(function (c) { return c.slug === p.category; }); %>
+      <li class="g-item" data-category="<%= p.category %>" data-slug="<%= p.slug %>">
+        <button type="button" class="g-btn" data-lightbox="<%= i %>">
+          <span class="g-img" style="--ar:<%= (p.size[0] / p.size[1]).toFixed(3) %>"><img src="<%= im.src %>" srcset="<%= im.srcset %>" sizes="<%= im.sizes %>" alt="" loading="<%= i < 3 ? 'eager' : 'lazy' %>" width="<%= p.size[0] %>" height="<%= p.size[1] %>"></span>
+          <span class="g-cap"><span class="g-title"><%= p.title %><span class="sr-only">: open the project story</span></span><span class="g-meta"><%= cat.name %> · <%= p.wood %> · <%= p.place %></span></span>
+        </button>
+      </li>
+      <% }) %>
+    </ul>
+    <p class="gallery-note">Project photos on this sample site are stand-ins from Unsplash; names, places and stories are fictional.</p>
+  </div>
+</section>
+
+<dialog class="lightbox" aria-labelledby="lb-title" data-lightbox-dialog>
+  <div class="lb-inner">
+    <figure class="lb-figure"><img alt="" data-lb-img></figure>
+    <div class="lb-info">
+      <p class="lb-count" data-lb-count></p>
+      <h2 class="lb-title" id="lb-title" data-lb-title></h2>
+      <p class="lb-summary" data-lb-summary></p>
+      <div class="lb-story" data-lb-story></div>
+      <dl class="lb-facts">
+        <div><dt>Wood</dt><dd data-lb-wood></dd></div>
+        <div><dt>Finish</dt><dd data-lb-finish></dd></div>
+        <div><dt>Where</dt><dd data-lb-place></dd></div>
+        <div><dt>Shop time</dt><dd data-lb-time></dd></div>
+      </dl>
+      <a class="btn btn-primary" href="<%= href('/contact') %>" data-lb-quote>Ask about something similar<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="lb-nav">
+      <button type="button" class="lb-btn" data-lb-prev aria-label="Previous project"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button type="button" class="lb-btn" data-lb-next aria-label="Next project"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+    <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <script type="application/json" id="projects-data"><%- JSON.stringify(projects.map(function (p) { var cat = categories.find(function (c) { return c.slug === p.category; }); return { slug: p.slug, title: p.title, category: p.category, categoryName: cat.name, wood: p.wood, finish: p.finish || '', place: p.place || '', time: p.time || '', summary: p.summary, story: p.story || [], alt: p.alt, src: img(p.image, p.size).large, service: p.category }; })).replace(/</g, '\\u003c') %></script>
+</dialog>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

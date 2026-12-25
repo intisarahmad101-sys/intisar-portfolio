@@ -1,0 +1,45 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="<%= href('/') %>"><img src="<%= asset(brand.logo) %>" alt="" width="52" height="52" loading="lazy"><span><%= brand.legalName %></span></a>
+      <p class="foot-line">Drawn, built, finished and fitted by one small team in <%= site.contact.address[site.contact.address.length - 1] %>.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h2 class="foot-h">Visit</h2>
+        <ul class="plain">
+          <% site.contact.address.forEach(function (line) { %><li><%= line %></li><% }) %>
+          <li><%= site.contact.hours %></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Contact</h2>
+        <ul class="plain">
+          <li><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a></li>
+          <li><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></li>
+          <li><a href="<%= href('/contact') %>">Request a quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Pages</h2>
+        <ul class="plain">
+          <% pages.forEach(function (p) { %><li><a href="<%= href(p.path) %>"><%= p.nav %></a></li><% }) %>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Services</h2>
+        <ul class="plain">
+          <% site.services.forEach(function (s) { %><li><a href="<%= href('/services#' + s.slug) %>"><%= s.short %> <span class="foot-from">from <%= money(s.from) %></span></a></li><% }) %>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p>&copy; <%= year %> <%= brand.legalName %>. Serving <%= site.contact.area %>.</p>
+      <p><%= site.credits %> <%= site.photoCredits %></p>
+    </div>
+  </div>
+</footer>
+<%- include('icons') %>
+</body>
+</html>

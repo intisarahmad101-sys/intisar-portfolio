@@ -1,0 +1,73 @@
+<%- include('../partials/head') %>
+<% var a = site.about; %>
+<section class="about-hero" aria-labelledby="about-h">
+  <div class="wrap about-hero-grid">
+    <div class="about-hero-copy">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span><%= a.kicker %></p>
+      <h1 class="h1" id="about-h"><%= a.heading %></h1>
+      <p class="lede"><%= a.lead %></p>
+    </div>
+    <div class="about-hero-media">
+      <figure class="ah1"><img src="<%= asset('/projects/landing-library-960.webp') %>" srcset="<%= asset('/projects/landing-library-960.webp') %> 960w, <%= asset('/projects/landing-library-1440.webp') %> 1440w" sizes="(min-width: 900px) 40vw, 100vw" alt="Bright upstairs landing with white built-in bookshelves under a sloped ceiling" width="1440" height="960" fetchpriority="high"></figure>
+      <figure class="ah2"><img src="<%= asset('/img/finishing-808.webp') %>" srcset="<%= asset('/img/finishing-808.webp') %> 808w, <%= asset('/img/finishing-1212.webp') %> 1212w" sizes="(min-width: 900px) 16vw, 40vw" alt="A hand wiping finish onto a wide wooden tabletop" width="1212" height="1616"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap story-grid">
+    <div class="story-copy">
+      <h2 class="h2">The story</h2>
+      <% a.story.forEach(function (para, i) { %><p class="<%= i === 0 ? 'story-first' : '' %>"><%= para %></p><% }) %>
+    </div>
+    <ol class="values plain">
+      <% a.values.forEach(function (v, i) { %>
+      <li class="value"><span class="value-num">0<%= i + 1 %></span><h3><%= v.title %></h3><p><%= v.text %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="section team-sec" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="section-head split">
+      <h2 class="h2" id="team-h"><%= a.team.heading %></h2>
+      <p class="lede">No sales team and no subcontracted factory. Four jobs, one small shop.</p>
+    </div>
+    <ol class="team-grid plain">
+      <% a.team.items.forEach(function (t, i) { %>
+      <li><span class="value-num">0<%= i + 1 %></span><h3><%= t.role %></h3><p><%= t.text %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="section promises" aria-labelledby="prom-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span><%= site.home.promisesIntro.kicker %></p>
+      <h2 class="h2" id="prom-h"><%= site.home.promisesIntro.heading %></h2>
+    </div>
+    <ul class="promise-grid plain">
+      <% var picons = ['i-shield', 'i-doc', 'i-grain', 'i-broom']; site.home.promises.forEach(function (p, i) { %>
+      <li class="promise"><svg class="ico promise-ico" aria-hidden="true"><use href="#<%= picons[i % picons.length] %>"/></svg><h3><%= p.title %></h3><p><%= p.text %></p></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section area-sec" aria-labelledby="area-h">
+  <div class="wrap area-grid">
+    <figure class="area-photo"><img src="<%= asset('/projects/fluted-breakfast-nook-720.webp') %>" srcset="<%= asset('/projects/fluted-breakfast-nook-720.webp') %> 720w, <%= asset('/projects/fluted-breakfast-nook-1080.webp') %> 1080w" sizes="(min-width: 900px) 34vw, 100vw" alt="Morning sun across a fluted round table, wooden chairs and a tall open dresser" loading="lazy" width="1080" height="1620"></figure>
+    <div>
+      <h2 class="h2" id="area-h"><%= a.area.heading %></h2>
+      <p class="lede"><%= a.area.text %></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="<%= href('/work#tour') %>">Look around three finished rooms<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

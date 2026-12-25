@@ -1,0 +1,662 @@
+{
+  "contact": {
+    "phone": "(802) 555-0164",
+    "phoneHref": "+18025550164",
+    "email": "hello@example.com",
+    "address": [
+      "Showroom and workshop visits by appointment",
+      "Burlington, Vermont"
+    ],
+    "city": "Burlington",
+    "region": "VT",
+    "hours": "Mon to Fri, 8 am to 5 pm",
+    "area": "Burlington, the Champlain Valley and northern Vermont"
+  },
+  "home": {
+    "title": "Custom kitchens, built-ins, stairs and furniture",
+    "kicker": "Custom joinery in Burlington, Vermont",
+    "heading": "Walk through rooms we've finished.",
+    "lead": "Kitchens, built-ins, stairs and furniture, drawn for your house and made by hand in our shop.",
+    "scrollHint": "Scroll to step inside. These are real 360° photos.",
+    "primaryCta": "Request a quote",
+    "secondaryCta": "See the portfolio",
+    "walkEnd": {
+      "heading": "Three rooms. Yours could be the next one.",
+      "text": "Tell us about your space. We reply within two business days.",
+      "tourLink": "Look around the rooms yourself"
+    },
+    "statement": "We are a small joinery shop. The person who measures your room draws it, builds it and fits it, so nothing gets lost between a salesperson, a factory and an installer.",
+    "promisesIntro": {
+      "kicker": "What we promise",
+      "heading": "Craft you can hold us to."
+    },
+    "promises": [
+      {
+        "title": "Two-year guarantee",
+        "text": "Joinery, finish and hardware are guaranteed for two years. If a door drifts or a drawer sticks, we come back and fix it at no charge."
+      },
+      {
+        "title": "One fixed, written price",
+        "text": "You get a quote from approved drawings, not an estimate. Any change is priced in writing before we make it."
+      },
+      {
+        "title": "Solid wood where it counts",
+        "text": "Face frames, doors, drawer fronts and stair parts are solid hardwood. Where plywood is the better material, we tell you where and why."
+      },
+      {
+        "title": "A clean, careful install",
+        "text": "Floors covered, dust extracted at the saw and the room swept every evening. We are working in your home and treat it that way."
+      }
+    ],
+    "servicesIntro": {
+      "kicker": "What we make",
+      "heading": "Four kinds of work, each made to measure.",
+      "text": "Every price is a starting point. After a visit you get drawings and one fixed, written quote."
+    },
+    "workIntro": {
+      "kicker": "Recent work",
+      "heading": "Finished rooms, photographed in daylight.",
+      "link": "See all projects"
+    },
+    "processIntro": {
+      "kicker": "How a project runs",
+      "heading": "From first visit to final fit.",
+      "text": "A typical built-in or furniture project takes ten to twelve weeks. Kitchens and stairs take a little longer."
+    },
+    "process": [
+      {
+        "when": "Week 1",
+        "title": "Visit and measure",
+        "text": "We come to you, measure the room and talk through how it is used, what you love and what has to change."
+      },
+      {
+        "when": "Weeks 2 to 3",
+        "title": "Drawings and one price",
+        "text": "Scaled drawings, wood and finish samples, and a written quote. Nothing is cut until you approve the drawings."
+      },
+      {
+        "when": "Weeks 4 to 9",
+        "title": "Made in our shop",
+        "text": "Boards are chosen, milled and joined at the bench. You get progress photos and are welcome to visit."
+      },
+      {
+        "when": "Week 10",
+        "title": "Finished by hand",
+        "text": "Hardwax oil, a waterborne lacquer or paint, applied in a dust-free room and checked in daylight."
+      },
+      {
+        "when": "Weeks 11 to 12",
+        "title": "Fitted and adjusted",
+        "text": "The people who built it install it, adjust every door and drawer and show you how to care for it."
+      }
+    ],
+    "woodsIntro": {
+      "kicker": "The woods we use",
+      "heading": "Four hardwoods, chosen board by board.",
+      "text": "Real grain, photographed close. We bring samples to your house so you can see them in your own light."
+    },
+    "ctaBand": {
+      "heading": "Have a room in mind?",
+      "text": "Send a few details, a rough budget and a photo of the space. We reply within two business days with next steps and a time to visit."
+    }
+  },
+  "walk": {
+    "scenes": {
+      "kitchen": {
+        "file": "kitchen",
+        "label": "Sunlit kitchen"
+      },
+      "attic": {
+        "file": "attic",
+        "label": "Pine attic room"
+      },
+      "stair": {
+        "file": "stair",
+        "label": "Stair hall"
+      }
+    },
+    "segments": [
+      {
+        "scene": "kitchen",
+        "until": 0.36,
+        "keys": [
+          [
+            0,
+            4,
+            -3,
+            72
+          ],
+          [
+            0.07,
+            6,
+            -3,
+            68
+          ],
+          [
+            0.17,
+            4,
+            0,
+            50
+          ],
+          [
+            0.27,
+            30,
+            -8,
+            56
+          ],
+          [
+            0.36,
+            62,
+            -5,
+            62
+          ]
+        ]
+      },
+      {
+        "scene": "attic",
+        "until": 0.68,
+        "keys": [
+          [
+            0.36,
+            -2,
+            5,
+            72
+          ],
+          [
+            0.46,
+            -6,
+            9,
+            58
+          ],
+          [
+            0.57,
+            120,
+            3,
+            66
+          ],
+          [
+            0.68,
+            178,
+            2,
+            66
+          ]
+        ]
+      },
+      {
+        "scene": "stair",
+        "keys": [
+          [
+            0.68,
+            30,
+            4,
+            70
+          ],
+          [
+            0.8,
+            122,
+            4,
+            70
+          ],
+          [
+            0.9,
+            150,
+            4,
+            62
+          ],
+          [
+            1,
+            196,
+            7,
+            66
+          ]
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "from": 0.07,
+        "to": 0.34,
+        "num": "01",
+        "label": "The kitchen",
+        "title": "Painted cabinets, oak where you touch it.",
+        "text": "A long run of painted plank-door cabinets under a solid oak worktop, with oak shelves on hidden brackets and louvered shutters made to match.",
+        "details": [
+          "Painted plank-door base cabinets",
+          "Solid oak worktop and open shelves",
+          "Louvered window shutters"
+        ],
+        "category": "kitchens"
+      },
+      {
+        "from": 0.38,
+        "to": 0.66,
+        "num": "02",
+        "label": "The attic room",
+        "title": "Lined in pine, board by board.",
+        "text": "Tongue-and-groove pine follows the curve of the roof. Under the eaves, a built-in nook; at each end, ledged-and-braced doors on forged strap hinges.",
+        "details": [
+          "Tongue-and-groove pine lining",
+          "Built-in nook under the eaves",
+          "Ledged-and-braced doors"
+        ],
+        "category": "built-ins"
+      },
+      {
+        "from": 0.7,
+        "to": 0.95,
+        "num": "03",
+        "label": "The stair hall",
+        "title": "One rail, shaped to follow the curve.",
+        "text": "A curved stair with turned balusters and a continuous handrail that winds up to the gallery, where the same balustrade runs around the landing.",
+        "details": [
+          "Continuous curved handrail",
+          "Turned balusters, painted",
+          "Matching gallery balustrade"
+        ],
+        "category": "stairs"
+      }
+    ]
+  },
+  "tour": {
+    "kicker": "Look around",
+    "heading": "Step inside three finished rooms.",
+    "text": "Real 360° photos. Drag to look around, choose a room, and tap a circle to see what was made.",
+    "rooms": {
+      "kitchen": {
+        "yaw": 8,
+        "pitch": -4,
+        "hotspots": [
+          {
+            "yaw": 9,
+            "pitch": 9,
+            "label": "Oak shelves",
+            "title": "Floating oak shelves",
+            "text": "Solid white oak, 1¾ inches thick, on steel rods drilled deep into the wall so they hold a full stack of plates without a visible bracket.",
+            "wood": "White oak",
+            "finish": "Hardwax oil",
+            "service": "kitchens"
+          },
+          {
+            "yaw": 3,
+            "pitch": -12,
+            "label": "Base cabinets",
+            "title": "Painted plank-door cabinets",
+            "text": "Frame-and-plank doors in poplar, primed and sprayed in a soft white, with a solid oak worktop scribed to the wall.",
+            "wood": "Poplar and white oak",
+            "finish": "Sprayed paint, oiled top",
+            "service": "kitchens"
+          },
+          {
+            "yaw": 36,
+            "pitch": -15,
+            "label": "Farmhouse table",
+            "title": "Oak farmhouse table",
+            "text": "Turned legs, a deep apron and breadboard ends that let the top move with the seasons without cracking.",
+            "wood": "White oak",
+            "finish": "Limed oil",
+            "service": "furniture"
+          },
+          {
+            "yaw": 26,
+            "pitch": 4,
+            "label": "Shutters",
+            "title": "Louvered shutters",
+            "text": "Fixed louvers in solid oak, made to the window and hung on brass butt hinges so they fold flat against the wall.",
+            "wood": "White oak",
+            "finish": "Hardwax oil",
+            "service": "built-ins"
+          }
+        ]
+      },
+      "attic": {
+        "yaw": -4,
+        "pitch": -2,
+        "hotspots": [
+          {
+            "yaw": -4,
+            "pitch": -12,
+            "label": "Eaves nook",
+            "title": "Built-in nook under the eaves",
+            "text": "A raised platform and divided bays fitted under the slope of the roof, turning dead space into a reading corner.",
+            "wood": "Pine",
+            "finish": "Clear waterborne lacquer",
+            "service": "built-ins"
+          },
+          {
+            "yaw": 4,
+            "pitch": 26,
+            "label": "Pine lining",
+            "title": "Tongue-and-groove lining",
+            "text": "Narrow pine boards bent to follow the curved ceiling, with every joint staggered and every knot facing the same way.",
+            "wood": "Knotty pine",
+            "finish": "Clear waterborne lacquer",
+            "service": "built-ins"
+          },
+          {
+            "yaw": 160,
+            "pitch": -4,
+            "label": "Ledged doors",
+            "title": "Ledged-and-braced doors",
+            "text": "Doors built the traditional way, with ledges and braces on the back and hand-forged strap hinges.",
+            "wood": "Pine",
+            "finish": "Hardwax oil",
+            "service": "built-ins"
+          },
+          {
+            "yaw": -118,
+            "pitch": -12,
+            "label": "Bookcase",
+            "title": "Chimney-breast bookcase",
+            "text": "Adjustable shelves fitted beside the brick chimney, scribed to the sloping ceiling.",
+            "wood": "Pine",
+            "finish": "Clear waterborne lacquer",
+            "service": "built-ins"
+          }
+        ]
+      },
+      "stair": {
+        "yaw": 132,
+        "pitch": 2,
+        "hotspots": [
+          {
+            "yaw": 146,
+            "pitch": -6,
+            "label": "Handrail",
+            "title": "Continuous curved handrail",
+            "text": "One rail, laminated and shaped to follow the turn of the stair with no break at the corners.",
+            "wood": "Mahogany",
+            "finish": "Hand-rubbed oil varnish",
+            "service": "stairs"
+          },
+          {
+            "yaw": 160,
+            "pitch": 6,
+            "label": "Balusters",
+            "title": "Turned balusters",
+            "text": "Each baluster is turned to the same profile, tenoned into the rail and the string, and painted before fitting.",
+            "wood": "Poplar",
+            "finish": "Sprayed paint",
+            "service": "stairs"
+          },
+          {
+            "yaw": -160,
+            "pitch": 10,
+            "label": "Gallery",
+            "title": "Gallery balustrade",
+            "text": "The landing balustrade uses the same turned balusters and rail profile as the stair, so the hall reads as one piece.",
+            "wood": "Poplar and mahogany",
+            "finish": "Painted balusters, oiled rail",
+            "service": "stairs"
+          }
+        ]
+      }
+    }
+  },
+  "about": {
+    "title": "About Alder Row",
+    "kicker": "About us",
+    "heading": "A small shop that builds the whole room.",
+    "lead": "Alder Row Joinery designs and builds kitchens, built-ins, stairs and furniture. We take on a limited number of projects at a time so each one gets the attention it needs.",
+    "story": [
+      "The shop started with one bench and a simple idea: build the kind of woodwork you cannot buy off the shelf. Cabinets that fit crooked walls, stairs that feel right underfoot, tables sized for a real family.",
+      "Most of our work comes from homeowners, designers and builders who want one team to own the job from first sketch to final fit. We keep the shop small on purpose, so the person who measures your room is also at the bench building it."
+    ],
+    "team": {
+      "heading": "Who you will work with",
+      "items": [
+        {
+          "role": "Design and measuring",
+          "text": "Visits your home, listens, measures and draws every piece to scale."
+        },
+        {
+          "role": "Cabinetmaking",
+          "text": "Two cabinetmakers choose the boards, cut the joints and assemble everything at the bench."
+        },
+        {
+          "role": "Finishing",
+          "text": "Oil, lacquer and paint applied by hand in a separate, dust-free room."
+        },
+        {
+          "role": "Fitting",
+          "text": "The same people who built it install it, scribe it to your walls and adjust it."
+        }
+      ]
+    },
+    "values": [
+      {
+        "title": "Solid wood, honest joinery",
+        "text": "Dovetailed drawers, mortise-and-tenon frames and housed stair treads where they matter."
+      },
+      {
+        "title": "Drawn before it is built",
+        "text": "You approve scaled drawings and samples before we cut a single board."
+      },
+      {
+        "title": "Finished in daylight",
+        "text": "Every surface is checked under natural light before it leaves the shop."
+      }
+    ],
+    "area": {
+      "heading": "Where we work",
+      "text": "Homes in Burlington, the Champlain Valley and northern Vermont, usually within about 90 minutes of the shop. For furniture, we deliver farther."
+    }
+  },
+  "services": [
+    {
+      "slug": "kitchens",
+      "name": "Kitchens and cabinetry",
+      "short": "Kitchens",
+      "quoteType": "Kitchen or cabinetry",
+      "image": "/projects/oak-galley-kitchen",
+      "imageSize": [
+        1440,
+        960
+      ],
+      "alt": "Long kitchen with oak tall cabinets, white base cabinets and an open cookbook shelf",
+      "from": 24000,
+      "range": "Most kitchens $32,000 to $75,000",
+      "summary": "Inset, shaker or flat-panel cabinetry, made to the inch for your room.",
+      "detail": "Full kitchens or a single run of cabinets. We work around windows, uneven floors and out-of-square walls, and coordinate with your countertop and appliance suppliers.",
+      "includes": [
+        "Site measure and layout drawings",
+        "Solid-wood doors and face frames",
+        "Dovetailed drawer boxes on soft-close runners",
+        "Islands, pantries and appliance panels",
+        "Installation and final adjustment"
+      ],
+      "timeline": "12 to 16 weeks from approved drawings"
+    },
+    {
+      "slug": "built-ins",
+      "name": "Built-ins, libraries and wardrobes",
+      "short": "Built-ins",
+      "quoteType": "Built-ins or wardrobes",
+      "image": "/projects/landing-library",
+      "imageSize": [
+        1440,
+        960
+      ],
+      "alt": "Bright upstairs landing with white built-in bookshelves under a sloped ceiling",
+      "from": 5500,
+      "range": "Typical rooms $8,000 to $24,000",
+      "summary": "Bookcases, wardrobes, window seats and panelling that look original to the house.",
+      "detail": "Built-ins scribed to your walls and trimmed to match existing mouldings, so they look as if they were always there. Lighting and power are planned in from the start.",
+      "includes": [
+        "Measure, drawings and trim matching",
+        "Paint-grade or stain-grade construction",
+        "Integrated lighting and outlet cut-outs",
+        "Adjustable shelves and hidden storage",
+        "Installation and a finished, ready-to-use room"
+      ],
+      "timeline": "6 to 10 weeks"
+    },
+    {
+      "slug": "stairs",
+      "name": "Staircases and railings",
+      "short": "Stairs",
+      "quoteType": "Staircase or railing",
+      "image": "/projects/floating-stair",
+      "imageSize": [
+        1080,
+        1620
+      ],
+      "alt": "Open-tread oak stair with a slim steel balustrade over a parquet floor",
+      "from": 9800,
+      "range": "Most staircases $14,000 to $38,000",
+      "summary": "New stairs, curved rails, and oak treads over an existing structure.",
+      "detail": "Straight, winder and curved stairs, open-tread and floating designs, or new treads, balusters and rails on the stair you already have. Every stair is drawn to code before we build it.",
+      "includes": [
+        "Survey, drawings and code check",
+        "Solid hardwood treads and risers",
+        "Turned, square or steel balusters",
+        "Continuous or curved handrails",
+        "Installation with minimal disruption"
+      ],
+      "timeline": "8 to 14 weeks"
+    },
+    {
+      "slug": "furniture",
+      "name": "Furniture",
+      "short": "Furniture",
+      "quoteType": "Furniture",
+      "image": "/projects/walnut-trestle-table",
+      "imageSize": [
+        1080,
+        1620
+      ],
+      "alt": "Walnut dining table and bench on black steel legs on a parquet floor",
+      "from": 2400,
+      "range": "Dining tables usually $4,800 to $12,000",
+      "summary": "Dining tables, desks, beds and cabinets sized to your space.",
+      "detail": "One-off pieces and small sets designed around how you live. Choose the wood, the size and the details, and we draw it before we build it.",
+      "includes": [
+        "Sketches and a scaled drawing",
+        "Boards chosen by hand from local mills",
+        "Traditional joinery for strength",
+        "Hand-rubbed oil or waterborne lacquer",
+        "Delivery and placement"
+      ],
+      "timeline": "6 to 10 weeks"
+    }
+  ],
+  "pricing": {
+    "heading": "What moves the price",
+    "items": [
+      {
+        "title": "Wood",
+        "text": "Walnut and white oak cost more than maple or paint-grade poplar. We show you samples and the difference in dollars."
+      },
+      {
+        "title": "Size and detail",
+        "text": "Inset doors, curved parts and turned balusters take more bench time than flat panels."
+      },
+      {
+        "title": "Finish",
+        "text": "Oil is quick to apply and easy to repair. A sprayed lacquer takes longer and resists water better."
+      },
+      {
+        "title": "Fitting",
+        "text": "Old houses with crooked walls need more scribing. We look before we price, so there are no surprises."
+      }
+    ],
+    "note": "Prices on this page are example figures for this sample site."
+  },
+  "faq": [
+    {
+      "q": "Do you need a deposit?",
+      "a": "Yes: 40% when you approve the drawings, 50% when the work is finished in the shop and 10% after installation."
+    },
+    {
+      "q": "Can I visit the shop while my piece is being built?",
+      "a": "Please do. Book a time and we will show you your boards on the bench."
+    },
+    {
+      "q": "What does the guarantee cover?",
+      "a": "Joinery, finish and hardware for two years from installation. Wood moves with the seasons; if a door or drawer needs adjusting in that time, we come back at no charge."
+    },
+    {
+      "q": "Where does the wood come from?",
+      "a": "Mostly from two family sawmills in Vermont and upstate New York. We can also use timber from your own land if it has been properly dried."
+    }
+  ],
+  "woods": [
+    {
+      "slug": "white-oak",
+      "name": "White oak",
+      "note": "Strong, water-resistant and straight-grained. Our most requested wood for kitchens and stairs.",
+      "use": "Kitchens, stairs, tables",
+      "image": "/img/grain-white-oak-640.webp",
+      "alt": "Close-up of pale oak boards with fine straight grain and small knots"
+    },
+    {
+      "slug": "walnut",
+      "name": "Black walnut",
+      "note": "Deep brown with a fine, even texture. A favorite for tables, desks and cabinet doors.",
+      "use": "Furniture, islands",
+      "image": "/img/grain-walnut-640.webp",
+      "alt": "Close-up of dark brown walnut grain"
+    },
+    {
+      "slug": "maple",
+      "name": "Hard maple",
+      "note": "Pale, dense and very hard-wearing. Takes paint beautifully and stays crisp.",
+      "use": "Painted cabinets, worktops",
+      "image": "/img/grain-maple-640.webp",
+      "alt": "Close-up of pale, even maple grain"
+    },
+    {
+      "slug": "cherry",
+      "name": "Cherry",
+      "note": "Warm and smooth. Darkens to a rich red-brown over the first year in daylight.",
+      "use": "Furniture, libraries",
+      "image": "/img/grain-cherry-640.webp",
+      "alt": "Close-up of warm golden-brown wood grain lit by sunlight"
+    }
+  ],
+  "quote": {
+    "title": "Request a quote",
+    "kicker": "Request a quote",
+    "heading": "Tell us about your project.",
+    "lead": "A few details help us give you a realistic price range on the first call. Fields marked required are needed to reply.",
+    "projectTypes": [
+      "Kitchen or cabinetry",
+      "Built-ins or wardrobes",
+      "Staircase or railing",
+      "Furniture",
+      "Something else"
+    ],
+    "rooms": [
+      "Kitchen",
+      "Living room",
+      "Dining room",
+      "Bedroom",
+      "Home office",
+      "Hall or stair",
+      "Other"
+    ],
+    "budgets": [
+      "Under $5,000",
+      "$5,000 to $15,000",
+      "$15,000 to $40,000",
+      "Over $40,000",
+      "Not sure yet"
+    ],
+    "timelines": [
+      "As soon as possible",
+      "In 1 to 3 months",
+      "In 3 to 6 months",
+      "Just planning for now"
+    ],
+    "photos": {
+      "label": "Photos of the room or ideas",
+      "hint": "Up to 4 images (JPG, PNG, WebP or HEIC), 8 MB each."
+    },
+    "thanks": {
+      "heading": "Thanks, your request is in.",
+      "text": "We read every request ourselves. Expect a reply within two business days with a few questions and a time for a visit."
+    }
+  },
+  "credits": "360° photos: Poly Haven (CC0), real photographs; signs and brand marks were painted out. Other photos: Unsplash photographers, listed in the README.",
+  "photoCredits": "Photos on Unsplash by Clay Banks, Brad Chapman, Prydumano Design, Callum Hill, Frames For Your Heart, Pickawood, McFollis, Jeffery Ho, Costa Live, Denys Striyeshyn, Tim Schmidbauer, Jonathan Borba, Julia, Rumman Amin, Alex Shu, r t, Junar Eliang, Craft Kitties, Paulina Herpel, Orgalux, simon, The Cleveland Museum of Art, Compagnons and Florian Schindler.",
+  "demoNote": "Sample site by <a href=\"https://calvyrn.com\">Calvyrn</a> for a fictional business. Projects, prices and 555 numbers are placeholders; the 360° photos are real. The quote form does not send."
+}

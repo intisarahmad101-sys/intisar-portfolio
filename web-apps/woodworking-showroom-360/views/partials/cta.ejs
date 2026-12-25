@@ -1,0 +1,17 @@
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap">
+  <div class="cta-inner">
+    <figure class="cta-photo" aria-hidden="true">
+      <img src="<%= asset('/projects/panelled-den-960.webp') %>" srcset="<%= asset('/projects/panelled-den-960.webp') %> 960w, <%= asset('/projects/panelled-den-1440.webp') %> 1440w" sizes="(min-width: 900px) 44vw, 100vw" alt="" loading="lazy" width="1440" height="960">
+    </figure>
+    <div class="cta-copy">
+      <h2 class="cta-h" id="cta-h"><%= site.home.ctaBand.heading %></h2>
+      <p class="cta-text"><%= site.home.ctaBand.text %></p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="<%= href('/contact') %>">Request a quote<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line btn-lg" href="tel:<%= site.contact.phoneHref %>">Call <%= site.contact.phone %></a>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
