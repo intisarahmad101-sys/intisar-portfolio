@@ -1,0 +1,43 @@
+{
+  "job": "Web listings to spreadsheet",
+  "source": "samples/input/listings/page-1.html",
+  "rows_in": 13,
+  "rows_out": 12,
+  "fixed": 11,
+  "flagged": 5,
+  "checks": [
+    {
+      "name": "Followed pagination to the last page",
+      "passed": true,
+      "detail": "3 pages: page-1.html (5), page-2.html (5), page-3.html (3)"
+    },
+    {
+      "name": "Every listing has a name",
+      "passed": true,
+      "detail": "12 listings"
+    },
+    {
+      "name": "Listings repeated across pages removed",
+      "passed": true,
+      "detail": "1 repeated: Bridgeport Handyman Co."
+    },
+    {
+      "name": "No duplicate rows in the output",
+      "passed": true,
+      "detail": "12 unique"
+    },
+    {
+      "name": "Ratings are between 0 and 5",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "notes": [
+    "5 listings are missing at least one field; the page did not show it, so the cell is left blank and highlighted rather than guessed."
+  ],
+  "outputs": [
+    "listings.xlsx",
+    "listings.csv"
+  ],
+  "checks_passed": 5
+}

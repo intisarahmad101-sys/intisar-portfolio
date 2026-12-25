@@ -51,6 +51,12 @@ Every project below is working code with its own README and tests, and CI runs t
 |---|---|---|
 | [GoHighLevel API v2 sync](integrations/gohighlevel-sync) | Writes AI-call results back into the CRM: contacts, tags, notes and pipeline opportunities | Python, GoHighLevel API v2, retry/backoff |
 
+### Data entry & data automation
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [Data entry toolkit](data-automation/data-entry-toolkit) | PDF invoices to Excel, messy contact lists cleaned and de-duplicated, web listings to spreadsheets, and client exports mapped into Google Sheets; every run writes a QA report and lists anything doubtful for review | Python, pdfplumber, openpyxl, phonenumbers, RapidFuzz, Beautiful Soup, PyYAML, pytest, mypy |
+
 ### Web apps & websites
 
 | Project | Outcome | Stack |

@@ -50,6 +50,9 @@ jobs:
           - project: integrations/n8n-workflow-pack
             install: pip install -r requirements-dev.txt
             test: pytest -q && python validate.py
+          - project: data-automation/data-entry-toolkit
+            install: pip install -r requirements.txt -r requirements-dev.txt
+            test: pytest -q && ruff check . && ruff format --check . && mypy
     defaults:
       run:
         working-directory: ${{ matrix.project }}

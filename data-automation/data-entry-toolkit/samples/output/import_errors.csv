@@ -1,0 +1,9 @@
+Source row,Column,Value,Problem,Severity
+2,signup_date,01/12/2026,'01/12/2026' could be day/month or month/day; read as MM/DD (2026-01-12),warning
+5,email,caleb.reed@example,'caleb.reed@example' is not a valid email address,rejected
+6,full_name,,required value is missing,rejected
+7,plan,Enterprise,"'Enterprise' is not one of: Starter, Growth, Pro",rejected
+8,phone,not given,'not given' is not a phone number,warning
+8,monthly_fee_usd,forty-nine,'forty-nine' is not a number,warning
+10,signup_date,2026-02-31,'2026-02-31' is not a valid date,rejected
+13,email,,required value is missing,rejected

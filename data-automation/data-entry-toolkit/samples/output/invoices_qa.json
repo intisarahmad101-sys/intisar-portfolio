@@ -1,0 +1,53 @@
+{
+  "job": "PDF invoices to Excel",
+  "source": "samples/input/invoices",
+  "rows_in": 10,
+  "rows_out": 10,
+  "fixed": 1,
+  "flagged": 4,
+  "checks": [
+    {
+      "name": "Every file produced a row",
+      "passed": true,
+      "detail": "10 files"
+    },
+    {
+      "name": "Invoice number found",
+      "passed": true,
+      "detail": "10/10"
+    },
+    {
+      "name": "Invoice date found",
+      "passed": false,
+      "detail": "9/10"
+    },
+    {
+      "name": "Each line item: qty x price = amount",
+      "passed": true,
+      "detail": "31 lines checked"
+    },
+    {
+      "name": "Line items add up to the subtotal",
+      "passed": false,
+      "detail": "mismatch: summit_it_SIT-4410.pdf"
+    },
+    {
+      "name": "Subtotal + tax = total",
+      "passed": true,
+      "detail": "all match"
+    },
+    {
+      "name": "No duplicate invoices",
+      "passed": false,
+      "detail": "duplicate: brightline_resend_march.pdf"
+    }
+  ],
+  "notes": [
+    "quickfix_QF-1177.pdf: subtotal not printed on the document; calculated from the line items",
+    "4 of 10 invoices need a quick look; see the 'Needs review' sheet. The rest passed every check."
+  ],
+  "outputs": [
+    "invoices.xlsx"
+  ],
+  "checks_passed": 4
+}

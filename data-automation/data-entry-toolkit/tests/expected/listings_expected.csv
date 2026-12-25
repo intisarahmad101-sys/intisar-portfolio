@@ -1,0 +1,13 @@
+name,category,rating,reviews,price_level,phone,address,website
+Harbor Lights Plumbing,Plumber,4.8,212,2,+15035550141,"120 SE Water Ave, Portland, OR",https://harborlights.example.com
+Rose City Electric,Electrician,4.6,98,3,+15035550152,"77 NW 23rd Ave, Portland, OR",https://rosecityelectric.example.com
+Pioneer Drain & Sewer,Plumber,4.1,41,1,,"3400 N Interstate Ave, Portland, OR",
+Willamette HVAC Pros,HVAC,4.9,305,2,+15035550110,"15 SW Naito Pkwy, Portland, OR",https://willamettehvac.example.com
+Bridgeport Handyman Co.,Handyman,,,1,+15035550187,"910 NE Alberta St, Portland, OR",https://bridgeport.example.com
+Cascade Roofing Group,Roofer,4.4,1024,3,+15035550164,"2700 SE Powell Blvd, Portland, OR",https://cascaderoofing.example.com
+Hawthorne Glass & Window,Glazier,4.7,63,,+15035550133,,https://hawthorneglass.example.com
+Forest Park Locksmiths,Locksmith,3.9,18,2,+15035550129,"4100 NW St Helens Rd, Portland, OR",
+Mt Tabor Painting,Painter,4.5,77,2,+15035550171,"6000 SE Belmont St, Portland, OR",https://mttaborpainting.example.com
+Sellwood Garage Doors,Garage doors,4.2,54,2,+15035550105,"8300 SE 13th Ave, Portland, OR",https://sellwooddoors.example.com
+Laurelhurst Landscaping,Landscaper,4.8,140,3,+15035550193,,https://laurelhurstland.example.com
+Burnside Appliance Repair,Appliance repair,4.3,89,1,+15035550148,"500 E Burnside St, Portland, OR",https://burnsiderepair.example.com

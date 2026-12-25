@@ -1,0 +1,6 @@
+{
+  "_about": "Hand-made answer key for the sample contact list. 'same_person' groups are true duplicates that should be merged. 'not_same_person' pairs share a phone or company but are different people and must never be merged. 'unsure' pairs should be left for a person to decide.",
+  "same_person": [[2, 4], [12, 13], [18, 19], [23, 24], [28, 29]],
+  "not_same_person": [[21, 22], [14, 15], [16, 17], [3, 34]],
+  "unsure": [[30, 31]]
+}

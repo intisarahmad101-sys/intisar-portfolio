@@ -1,0 +1,44 @@
+{
+  "job": "Contact list cleanup",
+  "source": "samples/input/contacts_messy.csv",
+  "rows_in": 36,
+  "rows_out": 31,
+  "fixed": 102,
+  "flagged": 8,
+  "checks": [
+    {
+      "name": "Row accounting: rows in = rows out + merged duplicates",
+      "passed": true,
+      "detail": "36 = 31 + 5"
+    },
+    {
+      "name": "No two output rows share an email",
+      "passed": true,
+      "detail": "31 emails"
+    },
+    {
+      "name": "Every email is valid or flagged",
+      "passed": true,
+      "detail": "2 invalid, all on the Needs review sheet"
+    },
+    {
+      "name": "Every valid phone is in E.164 format",
+      "passed": true,
+      "detail": "28 phones"
+    },
+    {
+      "name": "Every changed email, phone, company, city and country is in the change log",
+      "passed": true,
+      "detail": "102 changes logged, none missing"
+    }
+  ],
+  "notes": [
+    "5 duplicate rows merged (same email, or same phone and same name).",
+    "2 near matches left unmerged on 'Possible duplicates' for a person to decide."
+  ],
+  "outputs": [
+    "contacts_clean.xlsx",
+    "contacts_clean.csv"
+  ],
+  "checks_passed": 5
+}

@@ -1,0 +1,11 @@
+{
+  "_about": "Hand-made answer key for client_export.csv + mapping.yaml: which source rows can be imported and which must be held back.",
+  "ready_rows": [2, 3, 4, 8, 9, 11, 12],
+  "rejected_rows": [5, 6, 7, 10, 13],
+  "ready_values": {
+    "2": {"full_name": "Harper James", "email": "harper.james@example.com", "signup_date": "2026-01-12", "plan": "Growth", "monthly_fee_usd": "49.00", "marketing_opt_in": "TRUE"},
+    "4": {"full_name": "Nora Ellis", "plan": "Pro", "signup_date": "2026-01-18", "marketing_opt_in": "TRUE"},
+    "9": {"full_name": "Julian Cole", "email": "julian.cole@example.com", "signup_date": "2026-02-05", "plan": "Pro"},
+    "12": {"full_name": "Aurora Hughes", "signup_date": "2026-02-10", "marketing_opt_in": "FALSE", "phone": "+1 509-555-0163"}
+  }
+}

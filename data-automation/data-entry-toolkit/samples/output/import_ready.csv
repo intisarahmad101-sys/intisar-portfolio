@@ -1,0 +1,8 @@
+full_name,email,phone,signup_date,plan,monthly_fee_usd,marketing_opt_in,notes,import_batch
+Harper James,harper.james@example.com,+1 206-555-0119,2026-01-12,Growth,49.00,TRUE,,2026-02 web signups
+Leo Bennett,leo.bennett@example.org,+1 206-555-0183,2026-01-15,Starter,19.00,FALSE,referred,2026-02 web signups
+Nora Ellis,nora.ellis@example.net,+1 206-555-0102,2026-01-18,Pro,99.00,TRUE,,2026-02 web signups
+Stella Price,stella.price@example.org,,2026-02-03,Growth,,FALSE,,2026-02 web signups
+Julian Cole,julian.cole@example.com,+1 360-555-0124,2026-02-05,Pro,99.00,TRUE,,2026-02 web signups
+Wyatt Gray,wyatt.gray@example.com,+1 360-555-0115,2026-02-09,Growth,49.00,TRUE,,2026-02 web signups
+Aurora Hughes,aurora.hughes@example.org,+1 509-555-0163,2026-02-10,Starter,19.00,FALSE,,2026-02 web signups

@@ -1,0 +1,37 @@
+row,first,last,email,email_ok,phone
+2,John,Carter,john.carter@example.com,yes,+14155550132
+3,Maria,Lopez,maria.lopez@example.org,yes,+14155550147
+4,John,Carter,john.carter@example.com,yes,+14155550132
+5,Priya,Nair,priya.nair@example.net,yes,+12125550198
+6,Ahmed,Raza,ahmed.raza@example,no,+12125550110
+7,Sophie,O'Brien,sophie.obrien@example.co.uk,yes,+442079460958
+8,Liam,McKenzie,liam.mckenzie@example.co.uk,yes,+442079460018
+9,Emma,van der Berg,emma.vdberg@example.org,yes,
+10,Chloe,Nguyen,chloe.nguyen@example.com.au,yes,+61491570156
+11,Jack,Thompson,jack.thompson@example.com.au,yes,+61491570006
+12,Daniel,Kim,daniel.kim@example.com,yes,+16465550123
+13,Daniel,Kim,,missing,+16465550123
+14,Olivia,Brown,olivia.brown@example.com,yes,+15035550161
+15,Noah,Wilson,noah wilson@example.com,no,+15035550175
+16,Ava,Martinez,ava.martinez@example.com,yes,+15125550104
+17,Ethan,Clark,ethan.clark@example.com,yes,+15125550189
+18,Isabella,Rossi,isabella.rossi@example.org,yes,+17205550142
+19,Isabela,Rossi,isabella.rossi@example.org,yes,
+20,Mason,Lee,mason.lee@example.net,yes,
+21,Grace,Patel,grace.patel@example.com,yes,+13035550117
+22,Lucas,Wright,lucas.wright@example.com,yes,+13035550117
+23,Hannah,Scott,hannah.scott@example.co.uk,yes,+441174960544
+24,Hannah,Scott,hannah.scott@example.co.uk,yes,+441174960544
+25,Zoe,Adams,zoe.adams@example.com,yes,+16145550133
+26,Ryan,Murphy-Hayes,ryan.murphyhayes@example.com,yes,+16145550166
+27,,,orders@example.com,yes,+16145550199
+28,Ella,Turner,ella.turner@example.org,yes,+12065550128
+29,Ella,Turner,ella.turner@example.org,yes,+12065550128
+30,Samuel,Green,sam.green@example.net,yes,+19715550108
+31,Sam,Green,samuel.green@example.net,yes,+19715550108
+32,Leah,Fischer,leah.fischer@example.org,yes,+61491570110
+33,Owen,Price,owen.price@example.co.uk,yes,+442079460345
+34,Mia,Hall,mia.hall@example.com,yes,+14155550170
+35,Henry,Young,henry.young@example.com,yes,
+36,Aria,Khan,aria.khan@example.net,yes,+12125550156
+37,Ben,Foster,ben.foster@example.org,yes,+17205550177

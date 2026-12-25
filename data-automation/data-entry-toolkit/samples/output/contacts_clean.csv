@@ -1,0 +1,32 @@
+First name,Last name,Full name,Email,Email status,Phone (E.164),Phone status,Company,City,Country,Source rows
+John,Carter,John Carter,john.carter@example.com,Valid,+14155550132,Valid,Harbor Analytics,San Francisco,United States,"2, 4"
+Maria,Lopez,Maria Lopez,maria.lopez@example.org,Valid,+14155550147,Valid,Harbor Analytics,San Francisco,United States,3
+Priya,Nair,Priya Nair,priya.nair@example.net,Valid,+12125550198,Valid,Lumen Legal,New York,United States,5
+Ahmed,Raza,Ahmed Raza,ahmed.raza@example,Invalid,+12125550110,Valid,Lumen Legal,New York,United States,6
+Sophie,O'Brien,Sophie O'Brien,sophie.obrien@example.co.uk,Valid,+442079460958,Valid,Thistle & Co,London,United Kingdom,7
+Liam,McKenzie,Liam McKenzie,liam.mckenzie@example.co.uk,Valid,+442079460018,Valid,Thistle & Co,London,United Kingdom,8
+Emma,van der Berg,Emma van der Berg,emma.vdberg@example.org,Valid,07700 900123,Invalid,Northwind Studio,Manchester,United Kingdom,9
+Chloe,Nguyen,Chloe Nguyen,chloe.nguyen@example.com.au,Valid,+61491570156,Valid,Kookaburra Media,Sydney,Australia,10
+Jack,Thompson,Jack Thompson,jack.thompson@example.com.au,Valid,+61491570006,Valid,Kookaburra Media,Sydney,Australia,11
+Daniel,Kim,Daniel Kim,daniel.kim@example.com,Valid,+16465550123,Valid,Bright Path Tutoring,Brooklyn,United States,"12, 13"
+Olivia,Brown,Olivia Brown,olivia.brown@example.com,Fixed,+15035550161,Valid,Fernhill Dental Studio,Portland,United States,14
+Noah,Wilson,Noah Wilson,noah wilson@example.com,Invalid,+15035550175,Valid,Fernhill Dental,Portland,United States,15
+Ava,Martinez,Ava Martinez,ava.martinez@example.com,Fixed,+15125550104,Valid,Morning Ritual Coffee,Austin,United States,16
+Ethan,Clark,Ethan Clark,ethan.clark@example.com,Fixed,+15125550189,Valid,Morning Ritual Coffee,Austin,United States,17
+Isabella,Rossi,Isabella Rossi,isabella.rossi@example.org,Valid,+17205550142,Valid,Cedar & Pine Web Studio,Boulder,United States,"18, 19"
+Mason,Lee,Mason Lee,mason.lee@example.net,Valid,ext 204,Invalid,Summit IT Hardware,Denver,United States,20
+Grace,Patel,Grace Patel,grace.patel@example.com,Valid,+13035550117,Valid,Summit IT Hardware,Denver,United States,21
+Lucas,Wright,Lucas Wright,lucas.wright@example.com,Valid,+13035550117,Valid,Summit IT Hardware,Denver,United States,22
+Hannah,Scott,Hannah Scott,hannah.scott@example.co.uk,Valid,+441174960544,Valid,Maple Court Lettings,Bristol,United Kingdom,"23, 24"
+Zoe,Adams,Zoe Adams,zoe.adams@example.com,Valid,+16145550133,Valid,Quickfix Hardware,Columbus,United States,25
+Ryan,Murphy-Hayes,Ryan Murphy-Hayes,ryan.murphyhayes@example.com,Valid,+16145550166,Valid,Quickfix Hardware,Columbus,United States,26
+,,,orders@example.com,Valid,+16145550199,Valid,Quickfix Hardware,Columbus,United States,27
+Ella,Turner,Ella Turner,ella.turner@example.org,Valid,+12065550128,Valid,Bluewater Logistics,Tacoma,United States,"28, 29"
+Samuel,Green,Samuel Green,sam.green@example.net,Valid,+19715550108,Valid,Oakline Physiotherapy,Portland,United States,30
+Sam,Green,Sam Green,samuel.green@example.net,Valid,+19715550108,Valid,Oakline Physiotherapy,Portland,United States,31
+Leah,Fischer,Leah Fischer,leah.fischer@example.org,Valid,+61491570110,Valid,Wattle & Gum Design,Melbourne,Australia,32
+Owen,Price,Owen Price,owen.price@example.co.uk,Valid,+442079460345,Valid,Northwind Studio,Manchester,United Kingdom,33
+Mia,Hall,Mia Hall,mia.hall@example.com,Valid,+14155550170,Valid,Harbor Analytics,San Francisco,United States,34
+Henry,Young,Henry Young,henry.young@example.com,Valid,555-0100,Invalid,Lumen Legal,New York,United States,35
+Aria,Khan,Aria Khan,aria.khan@example.net,Valid,+12125550156,Valid,Lumen Legal,New York,United States,36
+Ben,Foster,Ben Foster,ben.foster@example.org,Valid,+17205550177,Valid,Cedar & Pine Web Studio,Boulder,United States,37

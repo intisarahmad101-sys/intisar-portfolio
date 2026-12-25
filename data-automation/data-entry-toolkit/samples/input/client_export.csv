@@ -1,0 +1,13 @@
+Customer Name,E-mail Address,Phone #,Signup Date,Plan,Monthly Fee,Opt In,Notes
+harper james,harper.james@example.com,(206) 555-0119,01/12/2026,growth,$49.00,Yes,
+Leo Bennett,leo.bennett@example.org,206.555.0183,2026-01-15,Starter,19,no,referred
+NORA ELLIS,nora.ellis@example.net,+1 206 555 0102,"Jan 18, 2026",PRO,99.00,Y,
+Caleb Reed,caleb.reed@example,(425) 555-0136,19/01/2026,Growth,49,1,
+,lily.ward@example.com,425-555-0172,2026-01-22,Starter,19.00,,name missing on form
+Isaac Morgan,isaac.morgan@example.com,425 555 0158,02/02/2026,Enterprise,250,yes,
+Stella Price,stella.price@example.org,not given,2026-02-03,Growth,forty-nine,no,
+Julian Cole,JULIAN.COLE@EXAMPLE.COM,(360) 555-0124,Feb 5 2026,pro,$99,TRUE,
+Hazel Brooks,hazel.brooks@example.net,360-555-0190,2026-02-31,Starter,19,No,bad date
+Wyatt Gray,wyatt.gray@example.com,(360) 555-0115,2026-02-09,Growth,49.00,opted in,
+Aurora Hughes,aurora.hughes@example.org,+1 (509) 555-0163,10 Feb 2026,Starter,19,n,
+Miles Foster,,(509) 555-0145,2026-02-11,Pro,99,yes,email missing
