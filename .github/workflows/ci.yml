@@ -129,6 +129,50 @@ jobs:
       - name: Render every template into the static preview
         run: npm run preview:build
 
+  mobile-react-native:
+    name: mobile / react-native-booking-app
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mobile/react-native-booking-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/react-native-booking-app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Type-check (strict)
+        run: npm run typecheck
+      - name: Lint (zero warnings)
+        run: npm run lint
+      - name: Jest + React Native Testing Library, with coverage thresholds
+        run: npm run test:coverage -- --ci
+      - name: Web export builds
+        run: npx expo export --platform web --output-dir dist
+
+  mobile-flutter:
+    name: mobile / flutter-order-tracker-app
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mobile/flutter-order-tracker-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get
+      - name: Format check
+        run: dart format -l 120 --set-exit-if-changed lib test
+      - name: Analyze (strict)
+        run: flutter analyze
+      - name: Unit and widget tests
+        run: flutter test --coverage
+
   infrastructure:
     runs-on: ubuntu-24.04
     steps:

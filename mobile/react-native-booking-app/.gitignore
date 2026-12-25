@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+expo-env.d.ts
+*.log
+# native folders are created by `npx expo prebuild` or EAS Build
+/ios
+/android

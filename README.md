@@ -73,6 +73,13 @@ Every project below is working code with its own README and tests, and CI runs t
 |---|---|---|
 | [Shopify Online Store 2.0 theme](ecommerce/shopify-store-theme) | Complete store theme with mega menu, storefront filters, variant picker and an AJAX cart drawer with free-shipping progress and upsell; every section editable in the theme editor; Theme Check clean, Lighthouse 99-100 | Shopify Liquid, JSON templates, Cart API, Section Rendering API, vanilla JS, Vitest, Theme Check |
 
+### Mobile apps
+
+| Project | Outcome | Stack |
+|---|---|---|
+| [Salon & spa booking app](mobile/react-native-booking-app) | Customers see real free times, book in two steps, get a reminder the day before and cancel or reschedule within policy; works offline and in dark mode, with an FAQ assistant that needs no API key | React Native, Expo SDK 58, Expo Router, TypeScript (strict), AsyncStorage, expo-notifications, Jest + RNTL, EAS Build |
+| [Order tracker app](mobile/flutter-order-tracker-app) | Customers follow each order through a live status timeline with arrival time and totals, and can cancel before the kitchen starts | Flutter 3.50, Dart 3, Material 3, ChangeNotifier, widget tests |
+
 ### DevOps & cloud
 
 | Project | Outcome | Stack |
