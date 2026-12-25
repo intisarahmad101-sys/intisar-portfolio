@@ -132,6 +132,30 @@ export async function createDemoStore(opts: SeedOptions = {}): Promise<SupportSt
     }
   }
 
+  // The first customer is kept for the live "Try the agent" demo: make sure they always have a
+  // recently delivered order that is still inside the refund window, whatever today's date is.
+  const demoCustomer = customers[0];
+  const demoOrders = orders.filter((o) => o.customerEmail === demoCustomer.email);
+  // Older deliveries would sit outside the 30-day window, so the demo customer only has recent ones.
+  for (const o of demoOrders) {
+    if (o.status === 'delivered' && o.deliveredAt && nowMs - Date.parse(o.deliveredAt) >= 20 * DAY) {
+      const placed = nowMs - between(8, 18) * DAY;
+      Object.assign(o, { placedAt: iso(placed), shippedAt: iso(placed + DAY), deliveredAt: iso(placed + 3 * DAY) });
+    }
+  }
+  if (!demoOrders.some((o) => o.status === 'delivered' && o.deliveredAt && nowMs - Date.parse(o.deliveredAt) < 20 * DAY)) {
+    const o = demoOrders[0];
+    const placed = nowMs - 9 * DAY;
+    Object.assign(o, {
+      status: 'delivered' as const,
+      placedAt: iso(placed),
+      shippedAt: iso(placed + DAY),
+      deliveredAt: iso(placed + 4 * DAY),
+      carrier: o.carrier ?? pick(CARRIERS),
+      trackingNumber: o.trackingNumber ?? `1Z${Math.floor(rand() * 1e10).toString().padStart(10, '0')}`,
+    });
+  }
+
   const store = new SupportStore({ customers, orders, faqs: FAQS, conversations: [], refunds: [] });
   const provider = new OfflineProvider();
   const supervisor = DEMO_USERS[1];
@@ -161,7 +185,7 @@ export async function createDemoStore(opts: SeedOptions = {}): Promise<SupportSt
       const advance = (minS: number, maxS: number) => {
         t = Math.min(t + between(minS, maxS) * 1000, nowMs - 1000);
       };
-      const customer = pick(customers);
+      const customer = pick(customers.slice(1));
       const theirs = store.ordersFor(customer.email).filter((o) => Date.parse(o.placedAt) < t);
       const kind = scenario();
       const conv = store.createConversation(customer, channel(), '', clock());
@@ -213,6 +237,36 @@ export async function createDemoStore(opts: SeedOptions = {}): Promise<SupportSt
 
       finishLifecycle(conv, t);
     }
+  }
+
+  // Keep the approval queue populated on any date: at least two refund requests from the last
+  // day stay pending for a supervisor to decide.
+  const MIN_PENDING = 2;
+  let pending = store.refunds.filter((r) => r.status === 'pending').length;
+  for (const customer of customers.slice(1)) {
+    if (pending >= MIN_PENDING) break;
+    const t0 = nowMs - between(2, 20) * 3_600_000;
+    const candidate = store
+      .ordersFor(customer.email)
+      .find(
+        (o) =>
+          o.status === 'delivered' &&
+          o.deliveredAt &&
+          t0 - Date.parse(o.deliveredAt) < 25 * DAY &&
+          o.refunded === 0 &&
+          !store.refunds.some((r) => r.orderId === o.id),
+      );
+    if (!candidate) continue;
+    let t = t0;
+    const conv = store.createConversation(customer, 'chat', `Refund for ${candidate.id}`, iso(t));
+    await runAgentTurn({
+      store,
+      provider,
+      conversation: conv,
+      text: `Order ${candidate.id} came damaged, can I get my money back?`,
+      clock: () => ((t = Math.min(t + between(1, 4) * 1000, nowMs - 1000)), iso(t)),
+    });
+    pending = store.refunds.filter((r) => r.status === 'pending').length;
   }
 
   function finishLifecycle(conv: Conversation, lastT: number) {
