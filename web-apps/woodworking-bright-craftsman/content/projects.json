@@ -1,0 +1,422 @@
+[
+  {
+    "slug": "walnut-island-kitchen",
+    "title": "Walnut island kitchen",
+    "category": "kitchens",
+    "wood": "Black walnut",
+    "finish": "Hardwax oil",
+    "place": "Woodstock, NY",
+    "summary": "A waterfall-edge island and a tall walnut pantry tower in an A-frame with forest views.",
+    "story": "The owners wanted the kitchen to feel like furniture, not cabinets. We book-matched the walnut across the island drawers so the grain runs unbroken from end to end, and kept the perimeter white so the room stays bright under the steep roof.",
+    "image": "/projects/hero-walnut-island",
+    "widths": [
+      800,
+      1600
+    ],
+    "size": [
+      1600,
+      1067
+    ],
+    "alt": "Bright open kitchen with a walnut island, white stone top, pendant lights and a dining table by tall windows",
+    "featured": false
+  },
+  {
+    "slug": "plank-dining-room",
+    "title": "Plank-top dining room",
+    "category": "furniture",
+    "wood": "White oak",
+    "finish": "Matte lacquer",
+    "place": "Accord, NY",
+    "summary": "A ten-foot pedestal table and island stools for a new build with a wall of glass.",
+    "story": "Two wide oak slabs joined with a hidden spline make the top. The pedestal base is built up from the same boards so the color matches exactly. We made the island stools to sit at the same height as the counter lip.",
+    "image": "/projects/hero-dining-hall",
+    "widths": [
+      800,
+      1600
+    ],
+    "size": [
+      1600,
+      1067
+    ],
+    "alt": "Tall, bright great room with a long oak dining table, cream chairs and oak stools at a kitchen island",
+    "featured": false
+  },
+  {
+    "slug": "white-oak-galley",
+    "title": "White oak galley kitchen",
+    "category": "kitchens",
+    "wood": "Rift-sawn white oak",
+    "finish": "Water-based matte lacquer",
+    "place": "Rhinebeck, NY",
+    "summary": "Long runs of rift oak with a black island, toe-kick lighting and integrated appliances.",
+    "story": "Rift-sawn oak gives a quiet, straight grain that suits a long room. Every door is cut from the same flitch so the grain lines up down the run. Warm LED strips under the plinths make the cabinets look like they float.",
+    "image": "/projects/hero-oak-galley",
+    "widths": [
+      800,
+      1600
+    ],
+    "size": [
+      1600,
+      1075
+    ],
+    "alt": "Long galley kitchen with pale white oak cabinets, brass pulls, a black-topped island and lighting under the cabinets",
+    "featured": false
+  },
+  {
+    "slug": "garden-window-kitchen",
+    "title": "Garden window kitchen",
+    "category": "kitchens",
+    "wood": "Quartersawn white oak",
+    "finish": "Hardwax oil",
+    "place": "Hudson, NY",
+    "summary": "Oak drawers under a wide picture window, with a range wall and a black-topped island.",
+    "story": "The window was the reason the owners bought the house, so the base cabinets stay low and the uppers stop short of it. Deep drawers replace every lower cupboard; nothing needs a crouch to reach.",
+    "image": "/projects/kitchen-oak-window",
+    "widths": [
+      800,
+      1600
+    ],
+    "size": [
+      1600,
+      1101
+    ],
+    "alt": "Kitchen with oak drawers under a wide window full of trees, flowers along the sill, and a range on the right",
+    "featured": true
+  },
+  {
+    "slug": "walnut-shaker-island",
+    "title": "Walnut shaker island",
+    "category": "kitchens",
+    "wood": "Black walnut",
+    "finish": "Oil and wax",
+    "place": "Brooklyn, NY",
+    "summary": "A walnut shaker island in a painted kitchen, with a walnut slatted hood band.",
+    "story": "A brownstone kitchen with painted perimeter cabinets and one warm piece in the middle. The island doors are solid walnut frames with quartersawn panels, and the hood band uses offcuts from the same boards.",
+    "image": "/projects/kitchen-walnut-shaker",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Walnut shaker island with a white stone top under three globe pendants, grey and white cabinets behind",
+    "featured": false
+  },
+  {
+    "slug": "walnut-and-white-kitchen",
+    "title": "Walnut and white kitchen",
+    "category": "kitchens",
+    "wood": "Walnut veneer",
+    "finish": "Matte lacquer",
+    "place": "New Paltz, NY",
+    "summary": "A tall walnut wall with hidden fridge and pantry, opposite a fluted white island.",
+    "story": "Sequence-matched walnut veneer lets the tall doors read as one surface. The island front is fluted solid poplar, painted in the shop. Brass pulls are recessed into the walnut so nothing sticks out.",
+    "image": "/projects/kitchen-walnut-white",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Kitchen with a tall walnut cabinet wall, white upper cabinets, a brass faucet and a fluted white island",
+    "featured": false
+  },
+  {
+    "slug": "walnut-wall-kitchen",
+    "title": "Walnut wall kitchen",
+    "category": "kitchens",
+    "wood": "Walnut veneer, oak stools",
+    "finish": "Hardwax oil",
+    "place": "Kingston, NY",
+    "summary": "A single walnut wall that hides the fridge, pantry and ovens, with four oak stools.",
+    "story": "A small house where the kitchen is part of the living room. One continuous walnut wall hides almost everything; the island is the only thing that looks like a kitchen. The stools are ours too.",
+    "image": "/projects/kitchen-walnut-cottage",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Kitchen with a full-height walnut cabinet wall, a white island and four oak stools, a bowl of oranges in front",
+    "featured": false
+  },
+  {
+    "slug": "oak-island-kitchen",
+    "title": "Oak island and tall wall",
+    "category": "kitchens",
+    "wood": "Natural oak",
+    "finish": "Matte lacquer",
+    "place": "Saugerties, NY",
+    "summary": "Flat-panel oak with black pulls, an open shelf bay and a long stone island.",
+    "story": "Handleless rails and slim black pulls keep the oak calm. The open bay at the top breaks up the tall run and holds the things the owners actually use every day.",
+    "image": "/projects/kitchen-oak-island",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Oak kitchen with a long white stone island, three leather and steel stools and black ovens in a tall wall",
+    "featured": false
+  },
+  {
+    "slug": "family-oak-kitchen",
+    "title": "Oak and white family kitchen",
+    "category": "kitchens",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Beacon, NY",
+    "summary": "White oak tall units and an open cookbook shelf in a bright corner kitchen.",
+    "story": "The cookbook shelf at the end of the run started as a sketch on a napkin during the first visit. Oak talls, painted base cabinets and long black pulls keep it practical for a family of five.",
+    "image": "/projects/kitchen-oak-pantry",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Bright corner kitchen with white base cabinets, oak tall cabinets, an oak cookbook shelf and wide windows",
+    "featured": false
+  },
+  {
+    "slug": "arched-display-niche",
+    "title": "Arched oak display niche",
+    "category": "built-ins",
+    "wood": "White oak, painted poplar",
+    "finish": "Oil inside, paint outside",
+    "place": "Cold Spring, NY",
+    "summary": "An arched niche lined in oak, over painted cupboards, lit from above.",
+    "story": "The arch is laminated from thin oak strips bent over a form, so the grain follows the curve. The cupboards below hold board games and the lit shelves hold the things worth looking at.",
+    "image": "/projects/builtin-arch",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      1627
+    ],
+    "alt": "Arched white oak shelving niche with pottery and framed prints, above painted cupboards with brass knobs",
+    "featured": false
+  },
+  {
+    "slug": "landing-library",
+    "title": "Landing library wall",
+    "category": "built-ins",
+    "wood": "Painted poplar, maple shelves",
+    "finish": "Sprayed paint",
+    "place": "Tivoli, NY",
+    "summary": "Floor-to-ceiling shelving under a sloped roof, scribed to the rafters.",
+    "story": "Each upright is scribed to the slope of the ceiling, so the wall looks built with the house. Maple shelf faces are left natural to stand up to books going in and out.",
+    "image": "/projects/builtin-library",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Bright upstairs landing with a floor-to-ceiling white bookcase full of books and a large window",
+    "featured": false
+  },
+  {
+    "slug": "walnut-media-wall",
+    "title": "Walnut media cabinet and shelves",
+    "category": "built-ins",
+    "wood": "Black walnut, oak",
+    "finish": "Hardwax oil",
+    "place": "Phoenicia, NY",
+    "summary": "A low walnut cabinet with floating shelves beside a brick chimney breast.",
+    "story": "The shelves hang on hidden steel rods set into the wall, so there is not a bracket in sight. The cabinet doors are cut from one walnut board so the grain flows across all three.",
+    "image": "/projects/builtin-media",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      1656
+    ],
+    "alt": "Walnut media cabinet under three dark floating shelves with lamps, plants and books, beside a black brick wall",
+    "featured": true
+  },
+  {
+    "slug": "oak-wardrobe-wall",
+    "title": "Oak wardrobe wall",
+    "category": "built-ins",
+    "wood": "Oak veneer",
+    "finish": "Matte lacquer",
+    "place": "New York, NY",
+    "summary": "Six flush doors with routed finger pulls, floor to ceiling in a city bedroom.",
+    "story": "Brought up nine floors in parts and assembled in the room. The finger pulls are routed straight into the doors, so the wall is completely flat when closed.",
+    "image": "/projects/builtin-wardrobe",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      1084
+    ],
+    "alt": "Floor-to-ceiling pale oak wardrobe with long finger pulls beside a bed",
+    "featured": false
+  },
+  {
+    "slug": "oak-dining-table",
+    "title": "Oak dining table for ten",
+    "category": "furniture",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Millbrook, NY",
+    "summary": "A slatted oak top on a steel base, with ten armchairs to match.",
+    "story": "The top is made of narrow oak boards with small gaps between them, a detail the owners saw on a trip and wanted for their summer kitchen. The armchairs have a steam-bent back rail.",
+    "image": "/projects/furniture-dining-oak",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      1800
+    ],
+    "alt": "Long oak dining table with oak armchairs in a bright room with a wood ceiling and a kitchen behind",
+    "featured": false
+  },
+  {
+    "slug": "live-edge-table",
+    "title": "Live-edge table and bench",
+    "category": "furniture",
+    "wood": "Oak",
+    "finish": "Oil and wax",
+    "place": "Stone Ridge, NY",
+    "summary": "A live-edge oak top and matching bench on blackened steel trapezoid bases.",
+    "story": "Both slabs came from the same tree, milled by a sawyer twenty miles from the shop. A local metal shop made the bases to our drawings, and we finished the steel with wax so it never needs paint.",
+    "image": "/projects/furniture-live-edge",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      1584
+    ],
+    "alt": "Oak live-edge dining table and bench with black steel bases on a parquet floor, two pendant lights above",
+    "featured": true
+  },
+  {
+    "slug": "slatted-sideboard",
+    "title": "Walnut slatted sideboard",
+    "category": "furniture",
+    "wood": "Black walnut",
+    "finish": "Oil",
+    "place": "Beacon, NY",
+    "summary": "A low sideboard with a slatted walnut front that slides open on hidden runners.",
+    "story": "Every slat is shaped by hand and spaced with a jig, and the doors slide on concealed runners so the front stays one rhythm. It sits on thin steel legs to keep the floor visible underneath.",
+    "image": "/projects/furniture-cabinet",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      1800
+    ],
+    "alt": "Walnut sideboard with vertical slats in raking afternoon sunlight beside a window",
+    "featured": false
+  },
+  {
+    "slug": "ash-staircase",
+    "title": "Ash staircase with fluted newels",
+    "category": "doors-stairs",
+    "wood": "Ash",
+    "finish": "Satin varnish",
+    "place": "Poughkeepsie, NY",
+    "summary": "A two-turn ash stair with fluted square newel posts and turned balusters.",
+    "story": "The newels are fluted by hand and capped with a moulded block. Ash was chosen for its bold grain, which you can see in the treads, and for its strength in the handrail.",
+    "image": "/projects/stairs-oak-newel",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Ash staircase with a fluted square newel post, turned balusters and a moulded handrail",
+    "featured": false
+  },
+  {
+    "slug": "curved-oak-stair",
+    "title": "Curved oak stair",
+    "category": "doors-stairs",
+    "wood": "White oak",
+    "finish": "Hardwax oil",
+    "place": "Garrison, NY",
+    "summary": "New oak treads and risers on a curving stair in an 1890s house.",
+    "story": "The old treads were worn into dips. We replaced every tread and riser in oak, fitting each one to the existing curved stringer, and kept the original painted balusters.",
+    "image": "/projects/stairs-oak-bright",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      1799
+    ],
+    "alt": "Bright curving stair with light oak treads, a white balustrade, and a vase of yellow flowers on a landing",
+    "featured": true
+  },
+  {
+    "slug": "walnut-flush-doors",
+    "title": "Walnut flush doors",
+    "category": "doors-stairs",
+    "wood": "Walnut veneer",
+    "finish": "Matte lacquer",
+    "place": "New York, NY",
+    "summary": "Full-height flush doors with book-matched walnut faces and slim frames.",
+    "story": "Solid-core doors faced with walnut veneer, sequence-matched so the figure moves from one door to the next. The frames are reduced to a thin walnut edge.",
+    "image": "/projects/door-walnut-pair",
+    "widths": [
+      800,
+      1200
+    ],
+    "size": [
+      1200,
+      800
+    ],
+    "alt": "Two full-height walnut doors with steel lever handles set in a pale wall",
+    "featured": false
+  },
+  {
+    "slug": "glazed-garden-door",
+    "title": "Glazed garden door",
+    "category": "doors-stairs",
+    "wood": "Stained Douglas fir",
+    "finish": "Exterior oil",
+    "place": "High Falls, NY",
+    "summary": "A fifteen-light fir door to the deck, and the farm table beside it.",
+    "story": "Douglas fir is stable outdoors and takes a dark stain evenly. True divided lights and a raised bottom panel suit the old farmhouse; double glazing keeps the winter out.",
+    "image": "/projects/door-glazed-dining",
+    "widths": [
+      800,
+      1440
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "alt": "Dark wood glazed door to a deck in a bright dining room with a rustic farm table and bench",
+    "featured": false
+  }
+]

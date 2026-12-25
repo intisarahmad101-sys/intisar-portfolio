@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<section class="end-page">
+  <div class="wrap end-grid">
+    <div>
+      <p class="label"><span class="label-tick" aria-hidden="true"></span>Request received</p>
+      <h1 class="h1"><%= site.quote.thanks.heading %></h1>
+      <p class="lede"><%= site.quote.thanks.text %></p>
+      <div class="btn-row">
+        <a class="btn btn-accent btn-lg" href="<%= href('/work') %>">Look through our work</a>
+        <a class="btn btn-line btn-lg" href="<%= href('/') %>">Back to the home page</a>
+      </div>
+    </div>
+    <span class="frame end-img"><img src="<%= asset('/img/shop-oiling-800.webp') %>" alt="A woodworker rubbing hardwax oil into an oak board" width="800" height="853"></span>
+  </div>
+</section>
+<%- include('../partials/foot') %>

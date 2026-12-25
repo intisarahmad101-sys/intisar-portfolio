@@ -1,0 +1,14 @@
+<% var cb = site.home.ctaBand; var ci = img(cb.image, cb.widths, '100vw'); %>
+<section class="cta-band" aria-labelledby="cta-h">
+  <img class="cta-img" src="<%= ci.src %>" srcset="<%= ci.srcset %>" sizes="100vw" alt="<%= cb.imageAlt %>" loading="lazy" width="1440" height="960">
+  <div class="wrap cta-wrap">
+    <div class="cta-card reveal">
+      <h2 class="h2" id="cta-h"><%= cb.heading %></h2>
+      <p><%= cb.text %></p>
+      <div class="btn-row">
+        <a class="btn btn-accent btn-lg" href="<%= href('/contact') %>">Get a free quote<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line btn-lg" href="tel:<%= site.contact.phoneHref %>">Call <%= site.contact.phone %></a>
+      </div>
+    </div>
+  </div>
+</section>

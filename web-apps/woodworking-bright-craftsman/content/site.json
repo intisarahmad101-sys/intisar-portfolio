@@ -1,0 +1,200 @@
+{
+  "demoNote": "Sample site by <a href=\"https://calvyrn.com\">Calvyrn</a>. Fictional business; real photos, credited in the footer.",
+  "contact": {
+    "phone": "(845) 555-0162",
+    "phoneHref": "+18455550162",
+    "email": "hello@example.com",
+    "address": ["18 Millbrook Lane", "Kingston, NY 12401"],
+    "hours": "Mon to Fri, 8am to 5pm. Shop visits by appointment.",
+    "area": "Hudson Valley, the Catskills and New York City",
+    "mapNote": "Map placeholder. Paste your Google Maps embed link into content/site.json (contact.mapEmbed) to show a live map here."
+  },
+  "home": {
+    "title": "Custom kitchens, built-ins, furniture and stairs",
+    "heading": "Custom woodwork, built in our shop and fitted in your home.",
+    "lead": "Kitchens, built-ins, furniture, doors and stairs in solid hardwood. The same small team draws it, builds it and installs it.",
+    "slides": [
+      { "project": "walnut-island-kitchen", "position": "38% 60%", "mobilePosition": "62% 50%" },
+      { "project": "plank-dining-room", "position": "50% 58%", "mobilePosition": "52% 50%" },
+      { "project": "white-oak-galley", "position": "50% 62%", "mobilePosition": "40% 50%" },
+      { "project": "garden-window-kitchen", "position": "50% 55%", "mobilePosition": "40% 50%" }
+    ],
+    "intro": {
+      "statement": "Every piece starts as a drawing of your room and ends with the person who built it fitting it on site. No catalog, no middlemen, no surprises on the invoice.",
+      "image": "/img/shop-oiling",
+      "widths": [800, 1200],
+      "imageAlt": "A woodworker rubbing hardwax oil into an oak board, the grain darkening where the oil goes on",
+      "caption": "Hand-oiling a white oak worktop in the Kingston shop."
+    },
+    "featured": {
+      "heading": "Recent work",
+      "lead": "Four projects from the last two years. Every one was drawn, built and fitted by us."
+    },
+    "woods": {
+      "heading": "Choose your wood",
+      "lead": "We buy kiln-dried lumber from mills we know and pick every board by hand. These five cover most of what we make. Ask about others.",
+      "species": [
+        { "name": "White oak", "image": "/img/grain-white-oak-540.webp", "note": "Straight grain and a pale honey color that stays light. Hard-wearing, our most requested wood for kitchens and stairs.", "use": "Kitchens, stairs, tables" },
+        { "name": "Black walnut", "image": "/img/grain-walnut-540.webp", "note": "Deep chocolate brown with streaks of purple and gold. Mellows slightly to a warmer brown over the years.", "use": "Islands, furniture, doors" },
+        { "name": "Cherry", "image": "/img/grain-cherry-540.webp", "note": "Starts a pale salmon and darkens to a rich red-brown within a year of daylight. Smooth, close grain.", "use": "Furniture, built-ins" },
+        { "name": "Hard maple", "image": "/img/grain-maple-540.webp", "note": "Pale, fine and very hard. Clean and bright without paint, and the classic choice for worktops and drawers.", "use": "Kitchens, drawers, worktops" },
+        { "name": "Ash", "image": "/img/grain-ash-540.webp", "note": "Bold open grain like oak, a shade lighter and a little springier. Takes stain evenly. Excellent for stair parts and chairs.", "use": "Stairs, chairs, tables" }
+      ]
+    },
+    "refinish": {
+      "heading": "What a proper finish does",
+      "text": "This cherry table came to us dry, faded and ring-marked. We stripped it, repaired the edge, and built up three coats of hardwax oil by hand. It is now ready for another thirty years of dinners.",
+      "price": "Refinishing from $650",
+      "note": "The before photo on this sample site is a digital edit of the after photo.",
+      "before": "/img/refinish-before-1200.webp",
+      "after": "/img/refinish-after-1200.webp",
+      "alt": "Corner of a cherry dining table with a breadboard end and a matching chair"
+    },
+    "process": {
+      "heading": "How a project runs",
+      "lead": "Most kitchens take 16 to 20 weeks from first visit to the last door adjusted. Furniture and built-ins are quicker.",
+      "steps": [
+        { "title": "Consult", "time": "Week 1", "text": "We visit, measure the room and listen: how you cook, what you store, what you love. The visit is free.", "image": "/img/shop-measure-800.webp", "alt": "A maker measuring an oak panel with a steel rule" },
+        { "title": "Design", "time": "Weeks 2 to 4", "text": "You get scaled drawings, wood and finish samples, and one fixed written price. We revise until it is right.", "image": "/img/shop-marking-800.webp", "alt": "Hands marking a cut line on a pale board with a pencil, wood shavings around" },
+        { "title": "Build", "time": "Weeks 5 to 15", "text": "Everything is made in our Kingston shop from solid wood and real veneers. You are welcome to visit and see it on the bench.", "image": "/img/shop-bench-800.webp", "alt": "A sunlit workbench with wooden hand planes, mallets and parts of a chair" },
+        { "title": "Install", "time": "1 to 5 days", "text": "The people who built it fit it, scribe it to your walls and clean up every evening. We come back at three months to adjust.", "image": "/projects/builtin-wardrobe-800.webp", "alt": "A floor-to-ceiling pale oak wardrobe fitted into a bedroom" }
+      ]
+    },
+    "promises": {
+      "heading": "What we promise",
+      "items": [
+        { "title": "One fixed, written price", "text": "The number on your quote is the number on your invoice, unless you change the design.", "icon": "price" },
+        { "title": "Ten-year joinery guarantee", "text": "If a joint, door or drawer we made fails in normal use within ten years, we put it right at no cost.", "icon": "shield" },
+        { "title": "Solid wood, no particleboard", "text": "Cabinet boxes in hardwood plywood and solid edges. Drawers dovetailed. Finishes you can repair.", "icon": "grain" },
+        { "title": "Fitted by the makers", "text": "No subcontractors. Dust sheets down, tools away and the floor swept before we leave each day.", "icon": "hand" }
+      ]
+    },
+    "ctaBand": {
+      "heading": "Tell us about your room.",
+      "text": "Send a few photos and rough sizes. We reply within two business days with next steps and, if it suits, a time for a free visit.",
+      "image": "/projects/kitchen-walnut-cottage",
+      "widths": [800, 1440],
+      "imageAlt": "A calm kitchen with a full-height walnut cabinet wall, a white island and oak stools"
+    }
+  },
+  "about": {
+    "title": "About the shop",
+    "kicker": "About",
+    "heading": "A small shop with a long bench.",
+    "lead": "Halden & Ash is a furniture and joinery workshop in Kingston, New York. We design and build kitchens, built-ins, furniture, doors and stairs for homes across the Hudson Valley and the city.",
+    "story": [
+      "The shop started in a rented barn outside Kingston with two benches, a table saw and a waiting list of friends who wanted kitchens. Today it is a daylit workshop on Millbrook Lane with a separate spray room and a timber store, but the way we work has not changed.",
+      "We draw every project for the room it is going into. We build it ourselves from solid wood and real veneers, with joints that hold without relying on glue alone. And the people who built it are the people who fit it, so nothing gets lost between the shop and your house.",
+      "We would rather make fewer things well than many things quickly. That means a waiting list in spring, and it means we sometimes say no. When we say yes, we see it through to the last hinge."
+    ],
+    "values": [
+      { "title": "Drawn for your room", "text": "We measure twice, draw at scale and show you samples of the actual wood before anything is cut." },
+      { "title": "Built to be repaired", "text": "Traditional joinery, hardware you can replace and oil finishes you can refresh, so a scratch is never the end." },
+      { "title": "Fitted by the makers", "text": "The same people from first cut to last adjustment. You always know who is in your house." }
+    ],
+    "shop": [
+      { "image": "/img/shop-bench", "widths": [800, 1200], "alt": "A sunlit workbench with wooden hand planes, mallets and parts of a chair", "caption": "The hand-tool bench by the north windows." },
+      { "image": "/img/shop-marking", "widths": [800], "alt": "Hands marking a cut line on a pale board with a pencil, wood shavings around", "caption": "Marking out joints by hand." },
+      { "image": "/img/shop-measure", "widths": [800], "alt": "A maker measuring an oak panel with a steel rule", "caption": "Checking a door panel for square." },
+      { "image": "/img/shop-oiling", "widths": [800, 1200], "alt": "A woodworker rubbing hardwax oil into an oak board", "caption": "Oiling a white oak worktop." }
+    ]
+  },
+  "services": [
+    {
+      "slug": "kitchens",
+      "name": "Kitchens",
+      "short": "Kitchens",
+      "quoteType": "Kitchen",
+      "from": 34000,
+      "range": "$45,000 to $95,000",
+      "lead": "14 to 18 weeks",
+      "summary": "Complete kitchens in solid hardwood and real veneer: islands, tall pantry walls, open shelving and the details that make it yours.",
+      "included": ["Site survey and measured drawings", "Hardwood plywood boxes with solid edges", "Dovetailed drawers on soft-close runners", "Finishing in our own spray room", "Fitting by the makers, appliances set in", "An adjustment visit at three months"],
+      "image": "/projects/kitchen-walnut-shaker",
+      "widths": [800, 1440],
+      "alt": "Walnut shaker island with a white quartz top under three globe pendants",
+      "extra": ["/projects/kitchen-walnut-white", "/projects/kitchen-oak-pantry"]
+    },
+    {
+      "slug": "built-ins",
+      "name": "Built-ins and shelving",
+      "short": "Built-ins",
+      "quoteType": "Built-ins or shelving",
+      "from": 6500,
+      "range": "$8,000 to $28,000",
+      "lead": "8 to 10 weeks",
+      "summary": "Bookcases, window seats, media walls, wardrobes and mudrooms, scribed to your walls so they look like they were always there.",
+      "included": ["Design around outlets, vents and radiators", "Paint-grade or hardwood, your choice", "Wiring routes for lights and screens", "Adjustable shelves on brass pins", "Scribed and fitted on site", "Painted or oiled in the shop"],
+      "image": "/projects/builtin-arch",
+      "widths": [800, 1200],
+      "alt": "Arched white oak shelving niche with pottery, above painted cupboards",
+      "extra": ["/projects/builtin-media", "/projects/builtin-wardrobe"]
+    },
+    {
+      "slug": "furniture",
+      "name": "Custom furniture",
+      "short": "Furniture",
+      "quoteType": "Custom furniture",
+      "from": 3800,
+      "range": "$4,500 to $14,000",
+      "lead": "8 to 12 weeks",
+      "summary": "Dining tables, benches, sideboards and desks made to your size, in the wood you choose, with joinery you can see.",
+      "included": ["Sketches and a wood selection visit", "Solid wood, mortise and tenon joints", "Hand-applied oil or hardwax finish", "Chairs and benches to match", "Delivery and placement in the room", "Refinishing of family pieces from $650"],
+      "image": "/projects/furniture-dining-oak",
+      "widths": [800, 1200],
+      "alt": "Long oak dining table with eight oak armchairs in a bright room with a wood ceiling",
+      "extra": ["/projects/furniture-cabinet", "/projects/furniture-live-edge"]
+    },
+    {
+      "slug": "doors-stairs",
+      "name": "Doors and stairs",
+      "short": "Doors and stairs",
+      "quoteType": "Doors or stairs",
+      "from": 4200,
+      "range": "Doors $4,200 to $9,000 each. Stairs $18,000 to $60,000",
+      "lead": "10 to 16 weeks",
+      "summary": "Front and interior doors, staircases, handrails and newels, built to code and to the character of the house.",
+      "included": ["Measured survey and code check", "Solid or engineered cores that stay flat", "Frames, hardware and weatherseals", "Treads, risers, rails and newel posts", "Hung or installed on site", "Finished to match your floors"],
+      "image": "/projects/stairs-oak-newel",
+      "widths": [800, 1440],
+      "alt": "Ash staircase with fluted square newel posts and turned balusters",
+      "extra": ["/projects/stairs-oak-detail", "/projects/door-walnut-pair"]
+    }
+  ],
+  "servicesPage": {
+    "kicker": "Services and prices",
+    "heading": "Four things, done properly.",
+    "lead": "Every quote is fixed and written after a free visit. The prices below are where real projects start and where most of them land, so you can plan before you call.",
+    "factors": [
+      { "title": "Wood and veneer", "text": "Walnut and quartersawn oak cost more than maple or ash. Veneered panels can bring the price down without changing the look." },
+      { "title": "Size and run of cabinets", "text": "Kitchens are priced by the linear foot of cabinets and the number of drawers. Tall pantry units count double." },
+      { "title": "Finish", "text": "Hand-applied oil is the simplest. Sprayed lacquer and painted finishes add shop time." },
+      { "title": "Site conditions", "text": "Out-of-level floors, plaster walls, stairs to the third floor and city parking all add install time. We tell you at the visit." }
+    ],
+    "faq": [
+      { "q": "Do you charge for the first visit?", "a": "No. The first visit, the measuring and the first set of drawings are free within our service area. If you go ahead, the design work is part of the price." },
+      { "q": "How much deposit do you take?", "a": "Forty percent when you approve the drawings, forty percent when we start building, and the last twenty percent when everything is fitted and you are happy." },
+      { "q": "Can you work with my contractor or architect?", "a": "Yes, most of our kitchens are. We work from their drawings or ours and coordinate the install date with their schedule." },
+      { "q": "Do you fit appliances and countertops?", "a": "We set in panel-ready appliances and fit wood worktops. Stone tops are templated and fitted by the stone fabricator of your choice, and we coordinate with them." },
+      { "q": "Can I visit the shop?", "a": "Please do. Book a time and we will show you work on the bench and wood samples, and let you pick boards for your piece." }
+    ]
+  },
+  "quote": {
+    "title": "Get a free quote",
+    "kicker": "Free quote",
+    "heading": "Tell us about your project.",
+    "lead": "A few details, rough sizes and a photo or two are enough for a first conversation. We reply within two business days.",
+    "projectTypes": ["Kitchen", "Built-ins or shelving", "Custom furniture", "Doors or stairs", "Something else"],
+    "rooms": ["Kitchen", "Dining room", "Living room", "Bedroom", "Home office", "Hallway or stairs", "Bathroom", "Outdoors"],
+    "budgets": ["Under $10,000", "$10,000 to $25,000", "$25,000 to $50,000", "$50,000 to $100,000", "Over $100,000", "Not sure yet"],
+    "timelines": ["As soon as possible", "In 1 to 3 months", "In 3 to 6 months", "In 6 months or more", "Just exploring"],
+    "photos": {
+      "label": "Photos of the room",
+      "hint": "Up to 4 photos, 8 MB each. JPG, PNG, WebP or HEIC. A wide shot of the room helps most."
+    },
+    "thanks": {
+      "heading": "Thank you, your request is in.",
+      "text": "We read every request ourselves and reply within two business days. If you sent photos, they arrived with it."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<%- include('../partials/head') %>
+<% var sp = site.servicesPage; %>
+<%- include('../partials/page-head', { kicker: sp.kicker, heading: sp.heading, lead: sp.lead, links: site.services.map(function (s) { return [s.short, '#' + s.slug]; }) }) %>
+<% site.services.forEach(function (s, i) { var si = img(s.image, s.widths, '(min-width: 900px) 56vw, 100vw'); %>
+<section class="svc section<%= i % 2 ? ' svc-flip' : '' %>" id="<%= s.slug %>" aria-labelledby="svc-<%= s.slug %>">
+  <div class="wrap svc-layout">
+    <div class="svc-media">
+      <span class="frame svc-main"><img src="<%= si.src %>" srcset="<%= si.srcset %>" sizes="<%= si.sizes %>" alt="<%= s.alt %>" loading="<%= i === 0 ? 'eager' : 'lazy' %>" width="1440" height="960"></span>
+      <div class="svc-extra">
+        <% s.extra.forEach(function (e) { var p = projects.find(function (x) { return x.image === e; }); var ei = img(e, [800], '(min-width: 900px) 27vw, 50vw'); %>
+        <span class="frame"><img src="<%= ei.src %>" alt="<%= p ? p.alt : '' %>" loading="lazy" width="800" height="600"></span>
+        <% }) %>
+      </div>
+    </div>
+    <div class="svc-body">
+      <span class="svc-num">0<%= i + 1 %></span>
+      <h2 class="h2" id="svc-<%= s.slug %>"><%= s.name %></h2>
+      <p class="svc-summary"><%= s.summary %></p>
+      <dl class="price">
+        <div class="price-from"><dt>From</dt><dd><%= money(s.from) %></dd></div>
+        <div><dt>Typical projects</dt><dd><%= s.range %></dd></div>
+        <div><dt>Lead time</dt><dd><%= s.lead %></dd></div>
+      </dl>
+      <h3 class="small-h">What is included</h3>
+      <ul class="plain checks">
+        <% s.included.forEach(function (x) { %><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><%= x %></li><% }) %>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-accent" href="<%= href('/contact?service=' + s.slug) %>">Get a quote for <%= s.short.toLowerCase() %><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="<%= href('/work?category=' + s.slug) %>">See <%= s.short.toLowerCase() %> projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+<% }) %>
+<section class="section factors-sec" aria-labelledby="factors-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="factors-h">What moves the price</h2>
+      <div class="sec-head-side"><p>We explain every line of the quote. These four things make the biggest difference.</p></div>
+    </div>
+    <ol class="plain factors">
+      <% sp.factors.forEach(function (f, i) { %><li class="reveal"><span class="value-num">0<%= i + 1 %></span><h3 class="h4"><%= f.title %></h3><p><%= f.text %></p></li><% }) %>
+    </ol>
+  </div>
+</section>
+<section class="section section-flush-top faq-sec" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 class="h2" id="faq-h">Questions we are often asked</h2>
+    <div class="faq">
+      <% sp.faq.forEach(function (f) { %>
+      <details>
+        <summary><span><%= f.q %></span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p><%= f.a %></p>
+      </details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

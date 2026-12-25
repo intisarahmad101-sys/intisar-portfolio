@@ -1,0 +1,51 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <img class="foot-logo" src="<%= asset(brand.logo) %>" alt="<%= brand.legalName %>" width="372" height="77" loading="lazy">
+      <p class="foot-line">Drawn, built and fitted by one team, from our workshop in <%= site.contact.address[site.contact.address.length - 1].replace(/ \d+$/, '') %>.</p>
+      <a class="btn btn-accent" href="<%= href('/contact') %>">Get a free quote<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h2 class="foot-h">Workshop</h2>
+        <ul class="plain">
+          <% site.contact.address.forEach(function (line) { %><li><%= line %></li><% }) %>
+          <li><%= site.contact.hours %></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Contact</h2>
+        <ul class="plain">
+          <li><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a></li>
+          <li><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></li>
+          <li><%= site.contact.area %></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Pages</h2>
+        <ul class="plain">
+          <% pages.forEach(function (p) { %><li><a href="<%= href(p.path) %>"><%= p.nav %></a></li><% }) %>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Services</h2>
+        <ul class="plain">
+          <% site.services.forEach(function (s) { %><li><a href="<%= href('/services#' + s.slug) %>"><%= s.short %></a> <span class="foot-from">from <%= money(s.from) %></span></li><% }) %>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-credits">
+      <p><strong>Photo credits.</strong> All photos are real photographs from <a href="https://unsplash.com">Unsplash</a>, used under the Unsplash License:
+        <% var names = []; credits.forEach(function (c) { if (names.indexOf(c.photographer) === -1) names.push(c.photographer); }); names.forEach(function (n, i) { var c = credits.find(function (x) { return x.photographer === n; }); %><a href="<%= c.url %>"><%= n %></a><%= i < names.length - 1 ? ', ' : '.' %><% }) %>
+      </p>
+    </div>
+    <div class="foot-legal">
+      <p>&copy; <%= year %> <%= brand.legalName %>.</p>
+      <p>Concept and build by <a href="https://calvyrn.com">Calvyrn</a>. The business, projects, prices and 555 phone number are fictional.</p>
+    </div>
+  </div>
+</footer>
+<%- include('icons') %>
+</body>
+</html>

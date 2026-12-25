@@ -1,0 +1,215 @@
+<%- include('../partials/head') %>
+<% var h = site.home; var slides = h.slides.map(function (s) { return Object.assign({}, s, { p: project(s.project) }); }); %>
+<section class="hero" aria-label="Recent projects" data-hero>
+  <div class="hero-media" data-hero-media>
+    <% slides.forEach(function (s, i) { var im = img(s.p.image, s.p.widths, '100vw'); %>
+    <figure class="hero-slide<%= i === 0 ? ' is-active' : '' %>" data-slide style="--pos:<%= s.position %>;--pos-m:<%= s.mobilePosition %>">
+      <% var a = i === 0 ? '' : 'data-'; %>
+      <picture>
+        <source media="(max-width: 760px)" <%= a %>srcset="<%= asset(s.p.image + '-portrait.webp') %>" width="1000" height="1600">
+        <img <%= a %>src="<%= im.large %>" <%= a %>srcset="<%= im.srcset %>" sizes="100vw" alt="<%= s.p.alt %>" width="<%= s.p.size[0] %>" height="<%= s.p.size[1] %>"<%- i === 0 ? ' fetchpriority="high"' : '' %>>
+      </picture>
+    </figure>
+    <% }) %>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <h1 class="hero-h" data-hero-h><%= h.heading %></h1>
+    <p class="hero-lead" data-hero-fade><%= h.lead %></p>
+    <div class="btn-row" data-hero-fade>
+      <a class="btn btn-accent btn-lg" href="<%= href('/contact') %>">Get a free quote<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-glass btn-lg" href="<%= href('/work') %>">See our work</a>
+    </div>
+  </div>
+  <div class="wrap hero-foot" data-hero-fade>
+    <div class="hero-caption" aria-live="polite" data-hero-caption>
+      <span class="hc-num"><span data-hc-num>01</span> / 0<%= slides.length %></span>
+      <a class="hc-title" href="<%= href('/work?project=' + slides[0].p.slug) %>" data-hc-link><span data-hc-title><%= slides[0].p.title %></span><span class="hc-meta" data-hc-meta><%= slides[0].p.wood %> · <%= slides[0].p.place %></span></a>
+    </div>
+    <div class="hero-controls">
+      <div class="hero-dots" role="group" aria-label="Choose a project photo">
+        <% slides.forEach(function (s, i) { %>
+        <button type="button" class="hero-dot" data-dot="<%= i %>" aria-label="Show <%= s.p.title %>"<%- i === 0 ? ' aria-current="true"' : '' %>><span></span></button>
+        <% }) %>
+      </div>
+      <button type="button" class="hero-pause" data-hero-pause aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr-only">Pause slideshow</span></button>
+    </div>
+  </div>
+  <script type="application/json" id="slides-data"><%- JSON.stringify(slides.map(function (s) { return { title: s.p.title, meta: s.p.wood + ' · ' + s.p.place, href: href('/work?project=' + s.p.slug) }; })).replace(/</g, '\\u003c') %></script>
+</section>
+
+<section class="intro section" aria-labelledby="intro-h">
+  <div class="wrap intro-grid">
+    <div class="intro-text">
+      <p class="label"><span class="label-tick" aria-hidden="true"></span>The shop</p>
+      <h2 class="statement" id="intro-h"><%= h.intro.statement %></h2>
+      <ul class="plain intro-facts">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Free visit and measured drawings</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>One fixed, written price</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ten-year joinery guarantee</li>
+      </ul>
+      <a class="link-arrow" href="<%= href('/about') %>">Read our story<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <% var ii = img(h.intro.image, h.intro.widths, '(min-width: 900px) 34vw, 90vw'); %>
+    <figure class="intro-fig reveal">
+      <div class="frame"><img src="<%= ii.src %>" srcset="<%= ii.srcset %>" sizes="<%= ii.sizes %>" alt="<%= h.intro.imageAlt %>" loading="lazy" width="1200" height="1280" data-parallax="0.06"></div>
+      <figcaption><%= h.intro.caption %></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="services-home section section-flush-top" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="svc-h">What we make</h2>
+      <div class="sec-head-side">
+        <p>Four kinds of work, all made in our shop. Prices are where real projects start; your quote is fixed after a free visit.</p>
+        <a class="link-arrow" href="<%= href('/services') %>">Services and prices<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <ul class="plain svc-grid">
+      <% site.services.forEach(function (s, i) { var si = img(s.image, s.widths, '(min-width: 900px) 55vw, 100vw'); %>
+      <li class="svc-tile svc-tile-<%= i + 1 %>">
+        <a href="<%= href('/services#' + s.slug) %>">
+          <span class="frame svc-img"><img src="<%= si.src %>" srcset="<%= si.srcset %>" sizes="<%= si.sizes %>" alt="<%= s.alt %>" loading="lazy" width="1200" height="900"></span>
+          <span class="svc-row">
+            <span class="svc-num">0<%= i + 1 %></span>
+            <span class="svc-name"><%= s.short %></span>
+            <span class="svc-from">From <strong><%= money(s.from) %></strong></span>
+          </span>
+          <span class="svc-sum"><%= s.summary %></span>
+        </a>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<% var feats = projects.filter(function (p) { return p.featured; }).slice(0, 4); %>
+<section class="featured section" aria-labelledby="feat-h" data-featured>
+  <div class="wrap">
+    <div class="feat-grid">
+      <div class="feat-side">
+        <h2 class="h2" id="feat-h"><%= h.featured.heading %></h2>
+        <p class="feat-lead"><%= h.featured.lead %></p>
+        <a class="link-arrow" href="<%= href('/work') %>">See all <%= projects.length %> projects<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <ol class="plain feat-list" aria-hidden="true">
+        <% feats.forEach(function (p, i) { var cat = categories.find(function (c) { return c.slug === p.category; }); %>
+        <li class="feat-item<%= i === 0 ? ' is-current' : '' %>" data-feat-item="<%= i %>">
+          <span class="feat-num">0<%= i + 1 %></span>
+          <span class="feat-title"><%= p.title %></span>
+          <span class="feat-meta"><%= cat.name %> · <%= p.wood %> · <%= p.place %></span>
+          <span class="feat-story"><%= p.story %></span>
+        </li>
+        <% }) %>
+      </ol>
+      </div>
+      <div class="feat-media">
+        <% feats.forEach(function (p, i) { var fi = img(p.image, p.widths, '(min-width: 900px) 52vw, 100vw'); var cat = categories.find(function (c) { return c.slug === p.category; }); %>
+        <article class="feat-card" data-feat="<%= i %>">
+          <a class="frame feat-img<%= p.size[0] < p.size[1] ? ' is-tall' : '' %>" href="<%= href('/work?project=' + p.slug) %>">
+            <img src="<%= fi.src %>" srcset="<%= fi.srcset %>" sizes="<%= fi.sizes %>" alt="<%= p.alt %>" loading="lazy" width="<%= p.size[0] %>" height="<%= p.size[1] %>">
+          </a>
+          <div class="feat-cap">
+            <span class="feat-num">0<%= i + 1 %></span>
+            <h3 class="h3"><a href="<%= href('/work?project=' + p.slug) %>"><%= p.title %></a></h3>
+            <p class="feat-meta"><%= cat.name %> · <%= p.wood %> · <%= p.place %></p>
+            <p class="feat-story-m"><%= p.summary %></p>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="woods-sec section" aria-labelledby="woods-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="woods-h"><%= h.woods.heading %></h2>
+      <div class="sec-head-side"><p><%= h.woods.lead %></p></div>
+    </div>
+    <ul class="plain woods" data-woods>
+      <% h.woods.species.forEach(function (w, i) { %>
+      <li class="wood<%= i === 0 ? ' is-open' : '' %>" data-wood>
+        <button type="button" class="wood-btn" aria-pressed="<%= i === 0 %>" aria-label="<%= w.name %>" aria-describedby="wood-note-<%= i %>">
+          <img src="<%= asset(w.image) %>" alt="" loading="lazy" width="540" height="720">
+          <span class="wood-name"><%= w.name %></span>
+        </button>
+        <div class="wood-info" id="wood-note-<%= i %>">
+          <p class="wood-title"><%= w.name %></p>
+          <p class="wood-note"><%= w.note %></p>
+          <p class="wood-use">Best for: <%= w.use %></p>
+        </div>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="refinish section" aria-labelledby="ref-h">
+  <div class="wrap ref-grid">
+    <div class="ref-text">
+      <p class="label"><span class="label-tick" aria-hidden="true"></span>Before and after</p>
+      <h2 class="h2" id="ref-h"><%= h.refinish.heading %></h2>
+      <p><%= h.refinish.text %></p>
+      <p class="ref-price"><%= h.refinish.price %></p>
+      <a class="link-arrow" href="<%= href('/contact?service=furniture') %>">Ask about a family piece<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <figure class="ref-fig">
+      <div class="ba" data-ba style="--pos:50%">
+        <img src="<%= asset(h.refinish.after) %>" alt="After: <%= h.refinish.alt %>, freshly oiled and glowing" loading="lazy" width="1200" height="800">
+        <div class="ba-before" aria-hidden="true"><img src="<%= asset(h.refinish.before) %>" alt="" loading="lazy" width="1200" height="800"></div>
+        <span class="ba-tag ba-tag-before" aria-hidden="true">Before</span>
+        <span class="ba-tag ba-tag-after" aria-hidden="true">After</span>
+        <span class="ba-handle" aria-hidden="true"><span><svg class="ico" aria-hidden="true"><use href="#i-drag"/></svg></span></span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare before and after: slide left to see more of the finished table" data-ba-range>
+      </div>
+      <figcaption><%= h.refinish.note %></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="process-sec section" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="proc-h"><%= h.process.heading %></h2>
+      <div class="sec-head-side"><p><%= h.process.lead %></p></div>
+    </div>
+    <div class="process-wrap" data-process>
+    <span class="process-line" aria-hidden="true" data-process-line></span>
+    <ol class="plain process">
+      <% h.process.steps.forEach(function (s, i) { %>
+      <li class="step reveal">
+        <span class="frame step-img"><img src="<%= asset(s.image) %>" alt="<%= s.alt %>" loading="lazy" width="800" height="600"></span>
+        <span class="step-num">0<%= i + 1 %></span>
+        <h3 class="h3"><%= s.title %></h3>
+        <p class="step-time"><%= s.time %></p>
+        <p><%= s.text %></p>
+      </li>
+      <% }) %>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<section class="promises section" aria-labelledby="prom-h">
+  <div class="wrap prom-grid">
+    <div class="prom-head">
+      <h2 class="h2" id="prom-h"><%= h.promises.heading %></h2>
+      <p>Plain terms, written into every quote we send.</p>
+    </div>
+    <ul class="plain prom-list">
+      <% h.promises.items.forEach(function (p) { %>
+      <li>
+        <svg class="prom-ico" aria-hidden="true"><use href="#i-<%= p.icon %>"/></svg>
+        <h3 class="h4"><%= p.title %></h3>
+        <p><%= p.text %></p>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

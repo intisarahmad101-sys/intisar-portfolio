@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<% var a = site.about; %>
+<%- include('../partials/page-head', { kicker: a.kicker, heading: a.heading, lead: a.lead, image: { src: '/img/shop-bench', widths: [800, 1200], size: [1200, 900], alt: 'A sunlit workbench in the shop with wooden hand planes, mallets and parts of a chair', position: '50% 62%' } }) %>
+<section class="section story" aria-labelledby="story-h">
+  <div class="wrap story-grid">
+    <div class="story-side">
+      <p class="label"><span class="label-tick" aria-hidden="true"></span>Our story</p>
+      <h2 class="h2" id="story-h">Two benches, one barn, and a waiting list.</h2>
+    </div>
+    <div class="story-body">
+      <% a.story.forEach(function (para, i) { %><p<%- i === 0 ? ' class="story-lead"' : '' %>><%= para %></p><% }) %>
+    </div>
+  </div>
+</section>
+<section class="section section-flush-top" aria-labelledby="shop-h">
+  <div class="wrap">
+    <h2 class="sr-only" id="shop-h">Inside the workshop</h2>
+    <ul class="plain shop-grid">
+      <% a.shop.forEach(function (s, i) { var si = img(s.image, s.widths, i === 0 || i === 3 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 38vw, 100vw'); %>
+      <li class="shop-item shop-item-<%= i + 1 %> reveal">
+        <figure>
+          <span class="frame"><img src="<%= si.src %>" srcset="<%= si.srcset %>" sizes="<%= si.sizes %>" alt="<%= s.alt %>" loading="lazy" width="1200" height="900"></span>
+          <figcaption><%= s.caption %></figcaption>
+        </figure>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+<section class="section values-sec" aria-labelledby="values-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="values-h">How we work</h2>
+      <div class="sec-head-side"><p>Three rules that every project in the shop follows, from a single shelf to a whole house.</p></div>
+    </div>
+    <ol class="plain values">
+      <% a.values.forEach(function (v, i) { %>
+      <li class="reveal"><span class="value-num">0<%= i + 1 %></span><h3 class="h3"><%= v.title %></h3><p><%= v.text %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+<section class="section section-flush-top area-sec" aria-labelledby="area-h">
+  <div class="wrap area-grid">
+    <h2 class="h2" id="area-h">Where we work</h2>
+    <div>
+      <p class="story-lead">From our shop in Kingston we fit work across the <%= site.contact.area %>. Further afield for the right project.</p>
+      <p>Shop visits are by appointment, <%= site.contact.hours.replace('. Shop visits by appointment.', '').toLowerCase() %>. Come and see work on the bench, and pick the boards for your piece.</p>
+      <a class="link-arrow" href="<%= href('/contact') %>">Book a visit or ask for a quote<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

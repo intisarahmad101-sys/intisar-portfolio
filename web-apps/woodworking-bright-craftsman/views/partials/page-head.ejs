@@ -1,0 +1,26 @@
+<section class="page-head">
+  <div class="wrap">
+    <p class="label"><span class="label-tick" aria-hidden="true"></span><%= kicker %></p>
+    <div class="page-head-grid">
+      <h1 class="h1"><%= heading %></h1>
+      <div class="page-head-side">
+        <% if (locals.lead) { %><p class="lede"><%= lead %></p><% } %>
+        <% if (locals.links) { %>
+        <nav class="jump" aria-label="On this page">
+          <% links.forEach(function (l) { %><a href="<%= l[1] %>"><%= l[0] %></a><% }) %>
+        </nav>
+        <% } %>
+      </div>
+    </div>
+    <% if (locals.facts) { %>
+    <dl class="page-facts">
+      <% facts.forEach(function (f) { %><div><dt><%= f[0] %></dt><dd><%= f[1] %></dd></div><% }) %>
+    </dl>
+    <% } %>
+  </div>
+  <% if (locals.image) { var hi = img(image.src, image.widths, '100vw'); %>
+  <figure class="page-head-img">
+    <img src="<%= hi.src %>" srcset="<%= hi.srcset %>" sizes="100vw" alt="<%= image.alt %>" width="<%= image.size[0] %>" height="<%= image.size[1] %>" fetchpriority="high" style="object-position:<%= image.position || '50% 50%' %>" data-parallax-img>
+  </figure>
+  <% } %>
+</section>
