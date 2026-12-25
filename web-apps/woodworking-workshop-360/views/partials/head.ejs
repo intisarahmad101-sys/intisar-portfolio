@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= page.title %></title>
+<meta name="description" content="<%= page.description %>">
+<meta name="theme-color" content="<%= brand.colors.primary %>">
+<meta property="og:title" content="<%= page.title %>">
+<meta property="og:description" content="<%= page.description %>">
+<meta property="og:type" content="website">
+<meta property="og:image" content="<%= asset('/img/walk-poster-1600.jpg') %>">
+<link rel="icon" href="<%= asset(brand.logo) %>" type="image/svg+xml">
+<link rel="preload" href="<%= asset('/fonts/' + brand.fonts.heading.file) %>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<%= asset('/fonts/' + Object.values(brand.fonts.body.files)[0]) %>" as="font" type="font/woff2" crossorigin>
+<% if (page.id === 'home') { %><link rel="preload" as="image" href="<%= asset('/img/walk-poster-720.jpg') %>" imagesrcset="<%= asset('/img/walk-poster-720.jpg') %> 720w, <%= asset('/img/walk-poster-1600.jpg') %> 1600w" imagesizes="100vw" fetchpriority="high"><% } %>
+<link rel="stylesheet" href="<%= asset('/css/brand.css') %>">
+<link rel="stylesheet" href="<%= asset('/css/site.css') %>">
+<script defer src="<%= asset('/vendor/lenis.min.js') %>"></script>
+<script type="module" src="<%= asset('/js/site.js') %>"></script>
+<% if (page.id === 'home') { %><script type="module" src="<%= asset('/js/home.js') %>"></script><% } %>
+<% if (page.id === 'about') { %><script type="module" src="<%= asset('/js/about.js') %>"></script><% } %>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: brand.legalName, description: site.home.lead, telephone: site.contact.phone, email: site.contact.email, areaServed: site.contact.area, address: { '@type': 'PostalAddress', addressLocality: 'Portland', addressRegion: 'OR', addressCountry: 'US' } }).replace(/</g, '\\u003c') %></script>
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; } .walk-poster { opacity: 1 !important; }</style></noscript>
+</head>
+<body class="page-<%= page.id %>">
+<a class="skip" href="#main">Skip to content</a>
+<% if (isStatic && site.demoNote) { %><div class="demo-bar" role="note"><%- site.demoNote %></div><% } %>
+<header class="site-header<%= page.dark ? ' is-over' : '' %>" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="<%= href('/') %>" aria-label="<%= brand.legalName %>, home">
+      <img src="<%= asset(brand.logo) %>" alt="" width="36" height="36">
+      <span class="brand-name"><%= brand.name %></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <% pages.filter(function (p) { return p.id !== 'contact'; }).forEach(function (p) { %>
+        <li><a href="<%= href(p.path) %>"<% if (p.id === page.id) { %> aria-current="page"<% } %>><%= p.nav %></a></li>
+        <% }) %>
+      </ul>
+    </nav>
+    <a class="btn btn-accent header-cta" href="<%= href('/contact') %>"<% if (page.id === 'contact') { %> aria-current="page"<% } %>>Get a quote</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-btn>
+      <span class="menu-lines" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Menu</span>
+    </button>
+  </div>
+</header>
+<div class="menu-panel" id="menu-panel" data-menu-panel hidden>
+  <nav aria-label="Mobile">
+    <ol>
+      <% pages.forEach(function (p, i) { %>
+      <li><a href="<%= href(p.path) %>"<% if (p.id === page.id) { %> aria-current="page"<% } %>><span class="mp-num">0<%= i + 1 %></span><%= p.nav %></a></li>
+      <% }) %>
+    </ol>
+  </nav>
+  <p class="mp-contact"><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a><br><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></p>
+</div>
+<main id="main" tabindex="-1">

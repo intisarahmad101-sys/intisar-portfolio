@@ -1,0 +1,427 @@
+{
+  "contact": {
+    "phone": "(503) 555-0182",
+    "phoneHref": "+15035550182",
+    "email": "shop@example.com",
+    "address": [
+      "Workshop visits by appointment",
+      "Portland, Oregon"
+    ],
+    "hours": "Mon to Fri, 7:30 am to 4:30 pm",
+    "area": "Portland and the Willamette Valley, within about 90 minutes of the shop"
+  },
+  "home": {
+    "title": "Custom furniture, kitchens and doors, made in our own shop",
+    "kicker": "Custom woodwork · Portland, Oregon",
+    "heading": "Made by hand, in the shop you're about to walk through.",
+    "lead": "Kitchens, furniture, built-ins and doors, drawn for your room and built from solid hardwood by one small team.",
+    "scrollHint": "Scroll to walk the workshop. These are real 360° photos.",
+    "primaryCta": "Request a quote",
+    "secondaryCta": "See our work",
+    "walkEnd": {
+      "heading": "That's the shop. Now, your room.",
+      "text": "Tell us what you have in mind. We reply within two business days."
+    },
+    "statement": "We are five people in one workshop. The person who measures your room is the person who builds it, finishes it and fits it, so nothing gets lost between a salesperson and a factory.",
+    "close": {
+      "kicker": "The finish",
+      "heading": "Every surface is finished by hand.",
+      "text": "Hand-planed edges, oil rubbed in over three days, and a final check in daylight before anything leaves the shop."
+    },
+    "servicesIntro": {
+      "kicker": "What we make",
+      "heading": "Four things, done properly.",
+      "text": "Prices start where the work is worth doing well. Every quote is fixed and written after we have seen the room."
+    },
+    "workIntro": {
+      "kicker": "Recent work",
+      "heading": "Pieces that fit one room only.",
+      "link": "See the full portfolio"
+    },
+    "processIntro": {
+      "kicker": "How a project runs",
+      "heading": "From first visit to final fit in about twelve weeks.",
+      "text": "A typical furniture or built-in project. Kitchens take a little longer; a single table, a little less."
+    },
+    "process": [
+      {
+        "when": "Week 1",
+        "title": "Visit and measure",
+        "text": "We come to you, measure the room and talk through how it is used, what you love and what has to change."
+      },
+      {
+        "when": "Weeks 2 to 3",
+        "title": "Drawings and one fixed price",
+        "text": "Scaled drawings, wood and finish samples and a written quote. Any change is priced in writing before we make it."
+      },
+      {
+        "when": "Weeks 4 to 10",
+        "title": "Built in our shop",
+        "text": "Boards are chosen, milled and joined at the bench. You get progress photos and are welcome to visit."
+      },
+      {
+        "when": "Week 11",
+        "title": "Finished by hand",
+        "text": "Oil, wax or a hard-wearing waterborne lacquer, applied in the finishing loft and checked in daylight."
+      },
+      {
+        "when": "Week 12",
+        "title": "Installed and adjusted",
+        "text": "The people who built it fit it, adjust every door and drawer and show you how to look after it."
+      }
+    ],
+    "ctaBand": {
+      "heading": "Have a room or a piece in mind?",
+      "text": "Send a few details, a rough budget and a photo of the space. We reply within two business days with next steps and a time to visit."
+    }
+  },
+  "walk": {
+    "scenes": {
+      "shop": {
+        "file": "workshop",
+        "label": "Machine shop and benches"
+      },
+      "loft": {
+        "file": "industrial_wooden_attic",
+        "label": "Finishing loft"
+      }
+    },
+    "segments": [
+      {
+        "scene": "shop",
+        "until": 0.74,
+        "keys": [
+          [
+            0,
+            -14,
+            -2,
+            78
+          ],
+          [
+            0.1,
+            -18,
+            -3,
+            74
+          ],
+          [
+            0.25,
+            -34,
+            -4,
+            60
+          ],
+          [
+            0.36,
+            -78,
+            -3,
+            70
+          ],
+          [
+            0.48,
+            -112,
+            -5,
+            60
+          ],
+          [
+            0.6,
+            -168,
+            -9,
+            66
+          ],
+          [
+            0.74,
+            -182,
+            -12,
+            56
+          ]
+        ]
+      },
+      {
+        "scene": "loft",
+        "keys": [
+          [
+            0.74,
+            34,
+            -5,
+            74
+          ],
+          [
+            0.88,
+            48,
+            -6,
+            66
+          ],
+          [
+            1,
+            58,
+            -5,
+            62
+          ]
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "from": 0.08,
+        "to": 0.3,
+        "num": "01",
+        "label": "The timber store",
+        "title": "It starts with the board.",
+        "text": "Rough-sawn oak, walnut and cherry rest in the shop for weeks before the first cut, so they move now and not in your house."
+      },
+      {
+        "from": 0.3,
+        "to": 0.52,
+        "num": "02",
+        "label": "The machine room",
+        "title": "Flat, straight and square.",
+        "text": "Every board is jointed, planed and cut to size here. Parts fit before anything is glued."
+      },
+      {
+        "from": 0.52,
+        "to": 0.74,
+        "num": "03",
+        "label": "The bench",
+        "title": "Joints you can see.",
+        "text": "Dovetails and mortise-and-tenon, cut and fitted by hand. Drawers that still slide in August."
+      },
+      {
+        "from": 0.74,
+        "to": 0.95,
+        "num": "04",
+        "label": "The finishing loft",
+        "title": "Finished in daylight.",
+        "text": "Upstairs, away from the dust, oil and lacquer go on by hand and every piece is checked under natural light."
+      }
+    ]
+  },
+  "about": {
+    "title": "About the shop",
+    "kicker": "About us",
+    "heading": "Five people, one workshop, no shortcuts.",
+    "lead": "Kerfwright Woodworks is a small custom shop. We take on a limited number of projects at a time so each one gets the attention it needs.",
+    "story": [
+      "The shop started with one bench and a simple idea: build the kind of woodwork that is hard to find off the shelf. Cabinets that fit crooked walls, tables sized for a real family, doors that close the same way in August as in January.",
+      "Most of our work comes from homeowners, designers and builders who want one team to own the job from first sketch to final fit. We keep the shop small on purpose, so the person who measures your room is also at the bench building it."
+    ],
+    "values": [
+      {
+        "title": "Solid wood, honest joinery",
+        "text": "Hardwood frames, dovetailed drawers and mortise-and-tenon joints where they matter. Plywood only where it is the better material, and we tell you where that is."
+      },
+      {
+        "title": "One written price",
+        "text": "A fixed quote from approved drawings. If something changes, we price it in writing before the work is done."
+      },
+      {
+        "title": "Clean, careful installs",
+        "text": "Floors covered, dust controlled and the site swept every day. We are working in your home and treat it that way."
+      }
+    ],
+    "tour": {
+      "kicker": "The workshop in 360°",
+      "heading": "Have a look around before you visit.",
+      "text": "Real 360° photos of the machine shop and the finishing loft. Drag to look around and tap the circles to move between rooms."
+    },
+    "shop": {
+      "heading": "What's in the shop",
+      "items": [
+        "Jointer, planer and wide-belt sander for flat, true stock",
+        "Sliding table saw and bandsaws for clean, square parts",
+        "Hollow-chisel mortiser and a wall of sharp hand tools",
+        "A separate finishing loft, so dust never meets a wet finish"
+      ]
+    }
+  },
+  "services": [
+    {
+      "slug": "kitchens",
+      "name": "Kitchens and cabinetry",
+      "short": "Kitchens",
+      "quoteType": "Kitchen or cabinetry",
+      "image": "/projects/kitchen-walnut",
+      "imageSize": [
+        1000,
+        667
+      ],
+      "alt": "Open kitchen with a long island faced in walnut under glass pendant lights",
+      "from": 18000,
+      "range": "Most kitchens $28,000 to $65,000",
+      "summary": "Inset, frameless or shaker cabinetry made to the inch for your room.",
+      "detail": "Full kitchens or a single run of cabinets. We work around windows, uneven floors and out-of-square walls, and coordinate with your countertop and appliance suppliers.",
+      "includes": [
+        "Site measure and layout drawings",
+        "Solid-wood face frames and doors",
+        "Dovetailed drawer boxes on soft-close slides",
+        "Islands, pantries and appliance panels",
+        "Installation and final adjustment"
+      ],
+      "timeline": "12 to 16 weeks from approved drawings"
+    },
+    {
+      "slug": "furniture",
+      "name": "Furniture",
+      "short": "Furniture",
+      "quoteType": "Furniture",
+      "image": "/projects/oak-desk",
+      "imageSize": [
+        1440,
+        960
+      ],
+      "alt": "Long oak plank desk on white steel legs in a pine-clad attic room",
+      "from": 1800,
+      "range": "Dining tables usually $4,500 to $12,000",
+      "summary": "Dining tables, desks, beds and cabinets sized to your space.",
+      "detail": "One-off pieces and small sets designed around how you live. Choose the wood, the size and the details, and we draw it before we build it.",
+      "includes": [
+        "Concept sketches and a scaled drawing",
+        "Boards chosen by hand from local mills",
+        "Traditional joinery for strength",
+        "Hand-rubbed oil or waterborne lacquer",
+        "Delivery and placement"
+      ],
+      "timeline": "6 to 10 weeks"
+    },
+    {
+      "slug": "built-ins",
+      "name": "Built-ins and shelving",
+      "short": "Built-ins",
+      "quoteType": "Built-ins or shelving",
+      "image": "/projects/attic-room",
+      "imageSize": [
+        1440,
+        960
+      ],
+      "alt": "Attic room lined in pine boards with two ledged doors under skylights",
+      "from": 4500,
+      "range": "Typical rooms $7,000 to $20,000",
+      "summary": "Bookcases, window seats, wall panelling and media walls that look original to the house.",
+      "detail": "Built-ins scribed to your walls and trimmed to match existing mouldings, so they look like they were always there. Lighting and power are planned in from the start.",
+      "includes": [
+        "Measure, drawings and trim matching",
+        "Paint-grade or stain-grade construction",
+        "Integrated lighting and outlet cut-outs",
+        "Adjustable shelves and hidden storage",
+        "Installation and a paint-ready finish"
+      ],
+      "timeline": "6 to 10 weeks"
+    },
+    {
+      "slug": "doors",
+      "name": "Doors",
+      "short": "Doors",
+      "quoteType": "Doors",
+      "image": "/projects/door-gothic",
+      "imageSize": [
+        1152,
+        1440
+      ],
+      "alt": "Tall arched plank door with black forged strap hinges",
+      "from": 2400,
+      "range": "Entry doors usually $6,000 to $14,000",
+      "summary": "Entry, interior and garden doors built from stable, properly dried hardwood.",
+      "detail": "Doors with engineered cores and solid-wood faces so they stay flat through the seasons. Matched to your existing trim and hardware, or designed new.",
+      "includes": [
+        "Measure of the opening and existing frame",
+        "Frame-and-panel or ledged plank construction",
+        "Glass, panel and hardware options",
+        "Weather-rated finish for exterior doors",
+        "Hanging and adjustment"
+      ],
+      "timeline": "5 to 8 weeks"
+    }
+  ],
+  "pricing": {
+    "heading": "What moves the price",
+    "items": [
+      {
+        "title": "Wood",
+        "text": "White oak and walnut cost more than maple or paint-grade poplar. We show you samples and the difference in dollars."
+      },
+      {
+        "title": "Size and detail",
+        "text": "Inset doors, curved parts and carving take more bench time than flat panels."
+      },
+      {
+        "title": "Finish",
+        "text": "Oil is quick to apply and easy to repair. A sprayed lacquer takes longer and resists water better."
+      },
+      {
+        "title": "Fitting",
+        "text": "Old houses with crooked walls need more scribing. We look before we price, so there are no surprises."
+      }
+    ],
+    "note": "Prices on this page are example figures for this sample site."
+  },
+  "faq": [
+    {
+      "q": "Do you need a deposit?",
+      "a": "Yes: 40% when you approve the drawings, 40% when the piece is finished in the shop and 10% after installation."
+    },
+    {
+      "q": "Can I visit the shop while my piece is being built?",
+      "a": "Please do. Book a time and we'll show you your boards on the bench."
+    },
+    {
+      "q": "Where does the wood come from?",
+      "a": "Mostly from two family mills within 100 miles of the shop. We can also use timber from your own property if it has been dried properly."
+    },
+    {
+      "q": "What if something goes wrong later?",
+      "a": "Call us. We guarantee our joinery and will come back to adjust doors and drawers in the first year at no charge."
+    }
+  ],
+  "woods": [
+    {
+      "name": "White oak",
+      "note": "Strong, water-resistant, straight grain. Our most requested wood for kitchens."
+    },
+    {
+      "name": "Black walnut",
+      "note": "Deep brown with a fine, even texture. A favorite for tables and furniture."
+    },
+    {
+      "name": "Cherry",
+      "note": "Warm and smooth. Darkens to a rich red-brown over the first year."
+    },
+    {
+      "name": "Hard maple",
+      "note": "Pale, dense and very hard-wearing. Takes paint beautifully."
+    }
+  ],
+  "quote": {
+    "title": "Request a quote",
+    "kicker": "Request a quote",
+    "heading": "Tell us about your project.",
+    "lead": "A few details help us give you a realistic price range on the first call. Fields marked required are needed to reply.",
+    "projectTypes": [
+      "Kitchen or cabinetry",
+      "Furniture",
+      "Built-ins or shelving",
+      "Doors",
+      "Something else"
+    ],
+    "budgets": [
+      "Under $5,000",
+      "$5,000 to $15,000",
+      "$15,000 to $40,000",
+      "Over $40,000",
+      "Not sure yet"
+    ],
+    "timelines": [
+      "As soon as possible",
+      "In 1 to 3 months",
+      "In 3 to 6 months",
+      "Just planning for now"
+    ],
+    "photos": {
+      "label": "Photos of the room or ideas",
+      "hint": "Up to 4 images (JPG, PNG, WebP or HEIC), 8 MB each."
+    },
+    "thanks": {
+      "heading": "Thanks, your request is in.",
+      "text": "We read every request ourselves. Expect a reply within two business days with a few questions and a time for a visit."
+    }
+  },
+  "credits": "360° photos and workshop photos: Poly Haven (CC0), real photographs. Other photos: Unsplash.",
+  "demoNote": "Sample site by <a href=\"https://calvyrn.com\">Calvyrn</a> for a fictional business. Projects, prices and 555 numbers are placeholders; the 360° photos are real. The quote form does not send."
+}

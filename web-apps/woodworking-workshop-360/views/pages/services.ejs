@@ -1,0 +1,69 @@
+<%- include('../partials/head') %>
+<section class="page-head page-head-dark svc-head">
+  <div class="wrap">
+    <p class="kicker kicker-light"><span class="chalk-tick" aria-hidden="true"></span>Services and prices</p>
+    <h1 class="h1">Four things, done properly.</h1>
+    <p class="lede">Every price below is a starting point. After a visit you get drawings and one fixed, written quote.</p>
+    <ul class="svc-jump plain">
+      <% site.services.forEach(function (s) { %>
+      <li><a href="#<%= s.slug %>"><span><%= s.short %></span><strong>from <%= money(s.from) %></strong></a></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<% site.services.forEach(function (s, i) { var im = img(s.image, s.imageSize, '(min-width: 900px) 46vw, 100vw'); %>
+<section class="svc<%= i % 2 ? ' svc-flip' : '' %>" id="<%= s.slug %>" aria-labelledby="<%= s.slug %>-h">
+  <div class="wrap svc-grid">
+    <figure class="svc-media reveal" style="--ar:<%= (s.imageSize[0] / s.imageSize[1]).toFixed(3) %>">
+      <img src="<%= im.src %>" srcset="<%= im.srcset %>" sizes="<%= im.sizes %>" alt="<%= s.alt %>" loading="<%= i === 0 ? 'eager' : 'lazy' %>" width="<%= s.imageSize[0] %>" height="<%= s.imageSize[1] %>" data-parallax="0.05">
+    </figure>
+    <div class="svc-body">
+      <p class="svc-index">0<%= i + 1 %> / 0<%= site.services.length %></p>
+      <h2 class="h2" id="<%= s.slug %>-h"><%= s.name %></h2>
+      <p class="svc-price"><small>from</small> <%= money(s.from) %></p>
+      <p class="svc-range"><%= s.range %></p>
+      <p class="svc-detail"><%= s.detail %></p>
+      <ul class="check-list plain">
+        <% s.includes.forEach(function (item) { %><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><%= item %></li><% }) %>
+      </ul>
+      <p class="svc-lead"><span>Lead time</span><%= s.timeline %></p>
+      <a class="btn btn-accent" href="<%= href('/contact?service=' + s.slug) %>">Get a quote for <%= s.short.toLowerCase() %><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+<% }) %>
+
+<section class="section pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <h2 class="h2" id="price-h"><%= site.pricing.heading %></h2>
+    <ol class="price-grid plain">
+      <% site.pricing.items.forEach(function (p, i) { %>
+      <li><span class="value-num">0<%= i + 1 %></span><h3><%= p.title %></h3><p><%= p.text %></p></li>
+      <% }) %>
+    </ol>
+    <p class="fine"><%= site.pricing.note %></p>
+  </div>
+</section>
+
+<section class="section woods-faq" aria-label="Woods and common questions">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="h2">Woods we use most</h2>
+      <ul class="woods plain">
+        <% site.woods.forEach(function (w, i) { %><li><span class="wood-swatch sw-<%= i %>" aria-hidden="true"></span><div><h3><%= w.name %></h3><p><%= w.note %></p></div></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h2">Questions</h2>
+      <div class="faq">
+        <% site.faq.forEach(function (f) { %>
+        <details><summary><%= f.q %><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><%= f.a %></p></details>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

@@ -1,0 +1,77 @@
+<%- include('../partials/head') %>
+<% var a = site.about; %>
+<section class="about-hero" aria-labelledby="about-h">
+  <div class="about-hero-media">
+    <img src="<%= asset('/img/shop-timber-960.jpg') %>" srcset="<%= asset('/img/shop-timber-960.jpg') %> 960w, <%= asset('/img/shop-timber-1440.jpg') %> 1440w" sizes="100vw" alt="Racks of rough-sawn boards stacked to the roof of a timber-framed shed" width="1440" height="960" fetchpriority="high" data-zoom>
+  </div>
+  <div class="about-hero-copy">
+    <div class="wrap">
+      <p class="kicker kicker-light"><span class="chalk-tick" aria-hidden="true"></span><%= a.kicker %></p>
+      <h1 class="h1" id="about-h"><%= a.heading %></h1>
+      <p class="lede"><%= a.lead %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap story-grid">
+    <figure class="story-photo reveal">
+      <img src="<%= asset('/img/maker-960.jpg') %>" srcset="<%= asset('/img/maker-960.jpg') %> 960w, <%= asset('/img/maker-1440.jpg') %> 1440w" sizes="(min-width: 900px) 34vw, 100vw" alt="A woodworker leaning over a bench, smoothing a curved part with a small hand plane" loading="lazy" width="1440" height="2160">
+    </figure>
+    <div class="story-copy">
+      <h2 class="h2">The story</h2>
+      <% a.story.forEach(function (para, i) { %><p class="<%= i === 0 ? 'story-first' : '' %>"><%= para %></p><% }) %>
+      <ol class="values plain">
+        <% a.values.forEach(function (v, i) { %>
+        <li class="value"><span class="value-num">0<%= i + 1 %></span><h3><%= v.title %></h3><p><%= v.text %></p></li>
+        <% }) %>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="tour" aria-labelledby="tour-h">
+  <div class="wrap">
+    <div class="tour-head">
+      <div>
+        <p class="kicker kicker-light"><span class="chalk-tick" aria-hidden="true"></span><%= a.tour.kicker %></p>
+        <h2 class="h2" id="tour-h"><%= a.tour.heading %></h2>
+      </div>
+      <p class="lede"><%= a.tour.text %></p>
+    </div>
+    <div class="tour-rooms" data-rooms role="group" aria-label="Rooms">
+      <% Object.keys(site.walk.scenes).forEach(function (id, i) { %><button type="button" data-r="<%= id %>" aria-pressed="<%= i === 0 %>"><%= site.walk.scenes[id].label %></button><% }) %>
+    </div>
+    <div class="viewer" data-viewer>
+      <div data-pano></div>
+      <div data-spots></div>
+      <div data-load class="viewer-load"><span>Opening the workshop…</span></div>
+      <p class="viewer-name" data-name aria-live="polite"><%= site.walk.scenes.shop.label %></p>
+      <div class="viewer-ctl">
+        <button type="button" data-zin aria-label="Zoom in"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button type="button" data-zout aria-label="Zoom out"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <button type="button" data-fs aria-label="Full screen"><svg class="ico" aria-hidden="true"><use href="#i-full"/></svg></button>
+      </div>
+    </div>
+    <p class="tour-note">Drag or use the arrow keys to look around. On a phone, swipe sideways.</p>
+  </div>
+  <script type="application/json" id="tour-data"><%- JSON.stringify({ scenes: panos, names: Object.fromEntries(Object.entries(site.walk.scenes).map(function (e) { return [e[0], e[1].label]; })) }).replace(/</g, '\\u003c') %></script>
+</section>
+
+<section class="section">
+  <div class="wrap shop-grid">
+    <div>
+      <h2 class="h2"><%= a.shop.heading %></h2>
+      <ul class="check-list plain">
+        <% a.shop.items.forEach(function (item) { %><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><%= item %></li><% }) %>
+      </ul>
+    </div>
+    <div class="shop-photos">
+      <figure class="reveal"><img src="<%= asset('/img/shop-benches-960.jpg') %>" srcset="<%= asset('/img/shop-benches-960.jpg') %> 960w, <%= asset('/img/shop-benches-1440.jpg') %> 1440w" sizes="(min-width: 900px) 30vw, 100vw" alt="Long workbenches and timber shelves inside a wooden workshop" loading="lazy" width="1440" height="960"><figcaption>Assembly benches</figcaption></figure>
+      <figure class="reveal"><img src="<%= asset('/img/shop-assembly-960.jpg') %>" srcset="<%= asset('/img/shop-assembly-960.jpg') %> 960w, <%= asset('/img/shop-assembly-1440.jpg') %> 1440w" sizes="(min-width: 900px) 30vw, 100vw" alt="Boards leaning against a rack beside a large assembly table" loading="lazy" width="1440" height="960"><figcaption>Boards waiting by the glue-up table</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

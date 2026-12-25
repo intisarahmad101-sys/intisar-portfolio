@@ -1,0 +1,11 @@
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap cta-inner">
+    <span class="chalk-line chalk-wide" aria-hidden="true" data-snap></span>
+    <h2 class="cta-h" id="cta-h"><%= site.home.ctaBand.heading %></h2>
+    <p class="cta-text"><%= site.home.ctaBand.text %></p>
+    <div class="btn-row">
+      <a class="btn btn-accent btn-lg" href="<%= href('/contact') %>">Request a quote<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost-light btn-lg" href="tel:<%= site.contact.phoneHref %>">Call <%= site.contact.phone %></a>
+    </div>
+  </div>
+</section>

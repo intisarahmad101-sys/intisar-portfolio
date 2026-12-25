@@ -1,0 +1,14 @@
+<section class="page-head<%= locals.dark ? ' page-head-dark' : '' %>">
+  <div class="wrap page-head-grid">
+    <div>
+      <p class="kicker<%= locals.dark ? ' kicker-light' : '' %>"><span class="chalk-tick" aria-hidden="true"></span><%= kicker %></p>
+      <h1 class="h1"><%= heading %></h1>
+      <% if (locals.lead) { %><p class="lede"><%= lead %></p><% } %>
+    </div>
+    <% if (locals.facts) { %>
+    <dl class="page-facts">
+      <% facts.forEach(function (f) { %><div><dt><%= f[0] %></dt><dd><%= f[1] %></dd></div><% }) %>
+    </dl>
+    <% } %>
+  </div>
+</section>

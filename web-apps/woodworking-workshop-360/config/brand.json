@@ -1,0 +1,29 @@
+{
+  "name": "Kerfwright",
+  "legalName": "Kerfwright Woodworks",
+  "tagline": "Custom woodwork",
+  "logo": "/img/logo.svg",
+  "colors": {
+    "primary": "#17130F",
+    "accent": "#3F6BDE",
+    "surface": "#EDE5D6",
+    "text": "#1A1612"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Besley",
+      "file": "besley-latin-wght-normal.woff2",
+      "italicFile": "besley-latin-wght-italic.woff2",
+      "weight": "400 900",
+      "fallback": "Georgia, 'Times New Roman', serif"
+    },
+    "body": {
+      "family": "Schibsted Grotesk",
+      "files": {
+        "400 900": "schibsted-grotesk-latin-wght-normal.woff2"
+      },
+      "fallback": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    }
+  },
+  "radius": "4px"
+}
