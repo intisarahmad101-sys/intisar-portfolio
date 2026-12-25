@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= page.title %></title>
+<meta name="description" content="<%= page.description %>">
+<meta name="theme-color" content="<%= brand.colors.text %>">
+<meta property="og:title" content="<%= page.title %>">
+<meta property="og:description" content="<%= page.description %>">
+<meta property="og:type" content="website">
+<link rel="icon" href="<%= asset('/favicon.svg') %>" type="image/svg+xml">
+<% fontPreloads.forEach(function (f) { %><link rel="preload" href="<%= asset('/fonts/' + f) %>" as="font" type="font/woff2" crossorigin>
+<% }) %><% if (typeof preloadImage !== 'undefined') { %><%- preloadImage %>
+<% } %><link rel="stylesheet" href="<%= asset('/css/brand.css') %>">
+<link rel="stylesheet" href="<%= asset('/css/site.css') %>">
+<script type="module" src="<%= asset('/js/site.js') %>"></script>
+<noscript><style>.site-nav { display: flex !important; } .menu-btn { display: none !important; } .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body class="page-<%= page.id %><%= page.id === 'home' ? ' theme-ink' : '' %><%= isStatic ? ' is-static' : '' %>" data-tex-base="<%= asset('/tex/') %>" data-quote-url="<%= href('/contact') %>" data-home-url="<%= href('/') %>">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <% if (isStatic) { %><div class="demo-bar" role="note">Sample site for a fictional furniture maker. Prices are examples and the quote form does not send.</div><% } %>
+  <div class="wrap header-inner">
+    <a class="brand" href="<%= href('/') %>" aria-label="<%= brand.name %>, home">
+      <img src="<%= asset(brand.logo) %>" alt="" width="36" height="36">
+      <span class="brand-name"><%= brand.name %></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+      <ul>
+        <% pages.forEach(function (p) { %>
+        <li><a href="<%= href(p.path) %>"<% if (p.id === 'contact') { %> class="nav-cta"<% } %><% if (p.id === page.id) { %> aria-current="page"<% } %>><%= p.nav %></a></li>
+        <% }) %>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">

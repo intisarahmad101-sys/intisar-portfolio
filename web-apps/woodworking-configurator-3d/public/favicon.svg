@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Alder &amp; Vise mark">
+  <rect width="64" height="64" rx="3" fill="#1d2a2c"/>
+  <!-- vise jaws -->
+  <rect x="9" y="14" width="9" height="36" rx="1" fill="#8fc2b0"/>
+  <rect x="46" y="14" width="9" height="36" rx="1" fill="#8fc2b0"/>
+  <!-- board held in the vise, with a tenon -->
+  <rect x="18" y="26" width="28" height="12" fill="#eeebe5"/>
+  <path d="M22 30.5c5-2 10-2 16 0M22 33.5c6 1.6 12 1.6 18 0" fill="none" stroke="#1d2a2c" stroke-width="1.2" stroke-linecap="round" opacity=".45"/>
+  <!-- screw -->
+  <rect x="2" y="30" width="7" height="4" fill="#8fc2b0"/>
+  <circle cx="4" cy="32" r="3" fill="#8fc2b0"/>
+</svg>

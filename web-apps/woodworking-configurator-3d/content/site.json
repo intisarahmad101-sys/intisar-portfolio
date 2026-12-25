@@ -1,0 +1,158 @@
+{
+  "contact": {
+    "phone": "(207) 555-0163",
+    "phoneHref": "+12075550163",
+    "email": "studio@example.com",
+    "address": ["Workshop visits by appointment", "Portland, Maine"],
+    "hours": "Mon to Fri, 8:00 am to 5:00 pm",
+    "area": "We deliver and install anywhere in New England, and ship crated tables nationwide."
+  },
+  "home": {
+    "title": "Dining tables and furniture, built to order",
+    "lead": "Pick the wood, edge, base and size of your dining table and watch it change in 3D. The price and lead time update as you go, and your design comes with you to the quote.",
+    "beats": [
+      {
+        "id": "table",
+        "kicker": "01  The table",
+        "heading": "See your table in walnut before we cut a single board.",
+        "text": "Pick the wood, edge, base and size. The price and lead time update as you go."
+      },
+      {
+        "id": "edge",
+        "kicker": "02  The edge",
+        "heading": "Square and softly eased, or the tree's own edge.",
+        "text": "A live edge keeps the shape of the trunk, cleaned and sanded smooth. You can come to the yard and pick the slabs with us."
+      },
+      {
+        "id": "joint",
+        "kicker": "03  The joint",
+        "heading": {
+          "legs": "Mortise and tenon at every corner. No metal brackets.",
+          "trestle": "A through tenon, locked with a wedge.",
+          "steel": "Slotted fixings, so the top can breathe."
+        },
+        "text": {
+          "legs": "Each apron ends in a tenon that is glued into a mortise in the leg and pinned with a dowel in a contrasting wood. It is how tables lasted a hundred years before screws.",
+          "trestle": "The stretcher passes right through each trestle and a hardwood wedge draws it tight. Knock the wedges out and the table comes apart for moving day.",
+          "steel": "Solid wood grows and shrinks a little with the seasons. Brass plates with slotted holes hold the top flat while letting it move, so it never cracks."
+        }
+      },
+      {
+        "id": "boards",
+        "kicker": "04  The boards",
+        "heading": "Every top is matched board by board.",
+        "text": "We lay out the boards for your top so the grain flows across the joints, and send you a photo before the glue goes on."
+      }
+    ],
+    "configurator": {
+      "heading": "Build your table",
+      "note": "Prices are a guide for a table built in our shop. We confirm a fixed price after a short call.",
+      "cta": "Get a quote for this design"
+    },
+    "craft": {
+      "heading": "Real wood. Real joints. One small shop.",
+      "text": "Four of us draw, mill, join and finish every piece in a converted boatyard shed. Nothing is outsourced except the steel, which is welded two streets away.",
+      "points": [
+        { "title": "Kiln-dried hardwood", "text": "Bought rough from regional mills and milled flat in our shop, so it stays flat in your home." },
+        { "title": "Joinery you can see", "text": "Mortise and tenons, dovetails and wedged tenons where they carry the load." },
+        { "title": "Finishes you can live with", "text": "Hardwax oil you can touch up yourself, or a waterborne film for busy kitchens." }
+      ]
+    },
+    "ctaBand": {
+      "heading": "Not a table? We build the rest of the room too.",
+      "text": "Benches, desks, sideboards, kitchens and built-ins. Send a sketch, a photo or a rough size and we will reply within two business days."
+    }
+  },
+  "process": [
+    { "when": "Week 0", "title": "Call and sketch", "text": "A 20-minute call about the room, the people around the table and the look you like." },
+    { "when": "Week 1", "title": "Drawings and a fixed price", "text": "Scaled drawings, wood samples and one written price. A 40% deposit books your bench slot." },
+    { "when": "Week 2", "title": "Boards chosen", "text": "We pick and lay out the boards. Visit the yard with us, or approve them from photos." },
+    { "when": "Weeks 3 to 6", "title": "Built at the bench", "text": "Milled, joined and dry-fitted. You get progress photos at each stage." },
+    { "when": "Weeks 6 to 8", "title": "Finished and cured", "text": "Sanded to 180 grit and finished in our spray room, then left to cure properly." },
+    { "when": "Delivery", "title": "Delivered and leveled", "text": "We carry it in, assemble it, level it to your floor and show you how to care for it." }
+  ],
+  "about": {
+    "title": "About the shop",
+    "heading": "Four makers, one shed by the water.",
+    "lead": "Alder & Vise is a small furniture workshop. We build around forty pieces a year, most of them dining tables, each one drawn for a particular room.",
+    "story": [
+      "The shop started with a single commission: a table long enough for a family of eleven that would still fit through a narrow farmhouse door. The answer was a trestle that knocks down with four wedges. We still build that design today.",
+      "We keep the shop small on purpose. The person who answers your call draws your table, picks your boards and is at the bench when it is glued up. No hand-offs, no catalog."
+    ],
+    "values": [
+      { "title": "Solid wood, honest joinery", "text": "Mortise and tenons, dovetails and wedged through tenons where they carry load. Steel only where steel is the better material, and we say so." },
+      { "title": "One written price", "text": "A fixed quote from approved drawings. If you change something, we price it in writing before we do it." },
+      { "title": "Built to be repaired", "text": "Oil finishes you can refresh at home, and joints we can take apart and re-glue in fifty years." }
+    ],
+    "shop": {
+      "heading": "Inside the workshop",
+      "text": "The shop is laid out the way a board travels: rough lumber rack, milling line, bench room, then a separate spray room so dust never reaches a wet finish.",
+      "items": [
+        "Jointer, planer and wide-belt sander for flat, true stock",
+        "Hollow-chisel and chain mortisers for joinery",
+        "Four traditional benches with leg and tail vises",
+        "Ventilated spray room for oil and waterborne finishes"
+      ]
+    }
+  },
+  "services": [
+    {
+      "slug": "dining-tables",
+      "name": "Dining tables",
+      "quoteType": "Dining table",
+      "from": 3500,
+      "summary": "Tables for four to twelve in walnut, white oak, cherry or maple.",
+      "detail": "Design yours in 3D on the home page, or send us a sketch. Square or live edge, legs, trestle or steel sled, and a finish to suit how you live.",
+      "includes": ["Scaled drawing and wood samples", "Boards chosen and matched for your top", "Pinned or wedged joinery", "Hardwax oil or waterborne finish", "Delivery, assembly and leveling in New England"],
+      "timeline": "Typical lead time 6 to 13 weeks"
+    },
+    {
+      "slug": "furniture",
+      "name": "Benches, desks and sideboards",
+      "quoteType": "Other furniture",
+      "from": 1800,
+      "summary": "Pieces to go with your table, or to stand on their own.",
+      "detail": "Dining benches, writing desks, sideboards, beds and coffee tables, drawn to your room and built with the same joinery as our tables.",
+      "includes": ["Concept sketches and a scaled drawing", "Hand-cut dovetailed drawers", "Matched grain from the same boards as your table", "Delivery and placement"],
+      "timeline": "Typical lead time 5 to 9 weeks"
+    },
+    {
+      "slug": "kitchens",
+      "name": "Kitchens and cabinetry",
+      "quoteType": "Kitchen or cabinetry",
+      "from": 18000,
+      "summary": "Solid-wood kitchens, islands and pantries made to the inch.",
+      "detail": "Full kitchens or a single island. We work around uneven floors and old walls, and coordinate with your countertop and appliance suppliers.",
+      "includes": ["Site measure and layout drawings", "Solid-wood face frames and doors", "Dovetailed drawer boxes on soft-close runners", "Installation and final adjustment"],
+      "timeline": "Typical lead time 10 to 14 weeks"
+    },
+    {
+      "slug": "built-ins",
+      "name": "Built-ins and shelving",
+      "quoteType": "Built-ins",
+      "from": 4500,
+      "summary": "Bookcases, window seats and media walls that look original to the house.",
+      "detail": "Scribed to your walls and trimmed to match the existing moldings. Lighting and power planned in from the start.",
+      "includes": ["Measure, drawings and trim matching", "Paint-grade or stain-grade construction", "Integrated lighting and outlet cut-outs", "Installation, ready for paint"],
+      "timeline": "Typical lead time 6 to 10 weeks"
+    }
+  ],
+  "woods": [
+    { "id": "walnut", "name": "Black walnut", "note": "Deep brown with a soft, wavy figure. The classic dining-table wood." },
+    { "id": "oak", "name": "White oak", "note": "Honey-gold with open grain. Strong and water-resistant." },
+    { "id": "cherry", "name": "Cherry", "note": "Warm and smooth. Darkens to a rich red-brown over the first year." },
+    { "id": "maple", "name": "Hard maple", "note": "Pale, dense and very hard-wearing. Brightens a dark room." }
+  ],
+  "quote": {
+    "title": "Request a quote",
+    "heading": "Tell us about your piece.",
+    "lead": "A few details help us give you a realistic price on the first call. Fields marked required are needed to reply.",
+    "projectTypes": ["Dining table", "Other furniture", "Kitchen or cabinetry", "Built-ins", "Something else"],
+    "budgets": ["Under $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "Over $25,000", "Not sure yet"],
+    "timelines": ["As soon as possible", "In 1 to 3 months", "In 3 to 6 months", "Just planning for now"],
+    "thanks": {
+      "heading": "Thanks, your request is in.",
+      "text": "We read every request ourselves. Expect a reply within two business days with a few questions and a time for a call."
+    }
+  }
+}

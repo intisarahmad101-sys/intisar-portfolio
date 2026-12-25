@@ -1,0 +1,52 @@
+<%- include('../partials/head') %>
+<% var photo = function (slug) { return projects.find(function (p) { return p.slug === slug; }); }; %>
+<%- include('../partials/page-head', { eyebrow: site.about.title, heading: site.about.heading, lead: site.about.lead }) %>
+<section class="about-hero-img">
+  <div class="wrap">
+    <figure class="reveal-clip wide-fig">
+      <%- include('../partials/photo', { p: photo('bench-room'), sizes: '100vw', eager: true }) %>
+    </figure>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="prose">
+      <h2>How we work</h2>
+      <% site.about.story.forEach(function (para) { %><p><%= para %></p><% }) %>
+    </div>
+    <figure class="about-media reveal-clip">
+      <%- include('../partials/photo', { p: photo('at-the-bench'), sizes: '(max-width: 760px) 100vw, 40vw' }) %>
+    </figure>
+  </div>
+</section>
+<section class="section section-ink" aria-labelledby="values-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="values-h">Three promises on every piece.</h2></div>
+    <ol class="value-grid">
+      <% site.about.values.forEach(function (v, i) { %><li class="value reveal" style="--i: <%= i %>"><span class="value-n">0<%= i + 1 %></span><h3><%= v.title %></h3><p><%= v.text %></p></li><% }) %>
+    </ol>
+  </div>
+</section>
+<section class="section" aria-labelledby="shop-h">
+  <div class="wrap about-grid">
+    <div>
+      <h2 id="shop-h"><%= site.about.shop.heading %></h2>
+      <p class="lead-sm"><%= site.about.shop.text %></p>
+      <ul class="check-list">
+        <% site.about.shop.items.forEach(function (it) { %><li><%= it %></li><% }) %>
+      </ul>
+    </div>
+    <div class="shop-pair">
+      <figure class="reveal-clip"><%- include('../partials/photo', { p: photo('turning'), sizes: '(max-width: 760px) 100vw, 25vw' }) %></figure>
+      <figure class="reveal-clip"><%- include('../partials/photo', { p: photo('carving'), sizes: '(max-width: 760px) 100vw, 25vw' }) %></figure>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="area-h">
+  <div class="wrap narrow center">
+    <h2 id="area-h">Where we deliver</h2>
+    <p class="lead-sm"><%= site.contact.area %></p>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

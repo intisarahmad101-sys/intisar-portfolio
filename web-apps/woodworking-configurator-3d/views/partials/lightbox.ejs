@@ -1,0 +1,15 @@
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lb-title">
+  <div class="lb-media"><img src="data:," alt="" width="1400" height="1050" data-lb-img></div>
+  <div class="lb-text">
+    <p class="lb-count" data-lb-count></p>
+    <p class="project-meta" data-lb-meta></p>
+    <h2 id="lb-title" data-lb-title></h2>
+    <p data-lb-summary></p>
+    <div class="lb-nav">
+      <button type="button" class="btn btn-ghost-dark" data-lb-prev aria-label="Previous item">&larr; Previous</button>
+      <button type="button" class="btn btn-ghost-dark" data-lb-next aria-label="Next item">Next &rarr;</button>
+    </div>
+    <a class="btn btn-accent" href="<%= href('/contact') %>">Ask about a piece like this</a>
+  </div>
+  <form method="dialog" class="lb-close-form"><button class="lb-close" aria-label="Close">&times;</button></form>
+</dialog>

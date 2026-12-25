@@ -1,0 +1,33 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="<%= href('/') %>">
+        <img src="<%= asset(brand.logo) %>" alt="" width="36" height="36" loading="lazy">
+        <span class="brand-name"><%= brand.name %></span>
+      </a>
+      <p>Dining tables and furniture, drawn for your room and built in our shop in <%= site.contact.address[site.contact.address.length - 1] %>.</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Call or write</h2>
+      <ul class="plain">
+        <li><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a></li>
+        <li><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></li>
+        <% site.contact.address.forEach(function (line) { %><li><%= line %></li><% }) %>
+        <li><%= site.contact.hours %></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Pages</h2>
+      <ul class="plain">
+        <% pages.forEach(function (p) { %><li><a href="<%= href(p.path) %>"><%= p.nav %></a></li><% }) %>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; <%= year %> <%= brand.legalName %>. A sample site for a fictional business: name, prices and contact details are placeholders.</p>
+    <p>Photos: Unsplash. Wood textures: Poly Haven (CC0). Table renders made live in the browser.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -231,6 +231,7 @@
 |---|---|
 | [Woodworking company website](woodworking-site-express) | Express 5 + EJS, logo-driven theming, filterable gallery, quote form with Nodemailer, static export ([live demo](https://calvyrn.github.io/portfolio/sites/woodworking-express/)) |
 | [Woodworking company website, 360° workshop edition](woodworking-workshop-360) | Express 5 + EJS, scroll-driven real 360° workshop walk (Three.js), portfolio filter and lightbox, services with prices, quote form with photo uploads emailed by Nodemailer, static export ([live demo](https://calvyrn.github.io/portfolio/sites/woodworking-workshop-360/)) |
+| [Woodworking company website, 3D configurator edition](woodworking-configurator-3d) | Express 5 + EJS, real-time Three.js dining table configurator (wood, edge, base, finish, size) with live price and lead time, scroll-staged exploded mortise-and-tenon, design carried into the quote form and re-priced on the server, gallery with lightbox, Nodemailer, static export ([live demo](https://calvyrn.github.io/portfolio/sites/woodworking-configurator-3d/)) |
 | [Clinic booking platform](../full-stack/clinic-booking-platform) | Next.js + FastAPI + PostgreSQL, patient booking and front-desk dashboard |
 | [Inventory API](../full-stack/django-inventory-api) | Django REST + MySQL, multi-warehouse stock control |
 | [Orders API](../full-stack/node-orders-api) | Express + MongoDB + Firebase Auth, checkout and order management |

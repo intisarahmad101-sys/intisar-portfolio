@@ -1,0 +1,311 @@
+[
+  {
+    "slug": "walnut-live-edge-trestle",
+    "title": "Walnut live-edge trestle table",
+    "category": "tables",
+    "wood": "Black walnut",
+    "kind": "render",
+    "summary": "A ten-seat table with the tree's own edge, on a trestle base that knocks down with two wedges. Design render from our configurator.",
+    "image": "/renders/walnut-live-edge-trestle.webp",
+    "thumb": "/renders/walnut-live-edge-trestle-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Walnut dining table with wavy live edges on a trestle base",
+    "featured": true,
+    "render": {
+      "design": "walnut-live-trestle-oil-260x100",
+      "view": "hero"
+    }
+  },
+  {
+    "slug": "oak-tapered-leg-table",
+    "title": "White oak table with tapered legs",
+    "category": "tables",
+    "wood": "White oak",
+    "kind": "render",
+    "summary": "Our most requested table: square eased edge, tapered legs and a matte waterborne finish that keeps the oak pale. Design render.",
+    "image": "/renders/oak-tapered-leg-table.webp",
+    "thumb": "/renders/oak-tapered-leg-table-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "White oak dining table with four tapered legs and an apron",
+    "featured": true,
+    "render": {
+      "design": "oak-square-legs-matte-220x95",
+      "view": "hero"
+    }
+  },
+  {
+    "slug": "cherry-trestle-table",
+    "title": "Cherry trestle table for six",
+    "category": "tables",
+    "wood": "Cherry",
+    "kind": "render",
+    "summary": "A compact trestle in cherry with hardwax oil. The color deepens to red-brown over the first year. Design render.",
+    "image": "/renders/cherry-trestle-table.webp",
+    "thumb": "/renders/cherry-trestle-table-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Cherry dining table on a trestle base, seen from the side",
+    "featured": false,
+    "render": {
+      "design": "cherry-square-trestle-oil-200x90",
+      "view": "side"
+    }
+  },
+  {
+    "slug": "maple-steel-sled-table",
+    "title": "Maple table on a steel sled base",
+    "category": "tables",
+    "wood": "Hard maple",
+    "kind": "render",
+    "summary": "Pale maple top in satin lacquer on blackened steel sled frames. Design render.",
+    "image": "/renders/maple-steel-sled-table.webp",
+    "thumb": "/renders/maple-steel-sled-table-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Pale maple dining table on black steel sled legs",
+    "featured": true,
+    "render": {
+      "design": "maple-square-steel-satin-240x100",
+      "view": "hero"
+    }
+  },
+  {
+    "slug": "walnut-steel-table",
+    "title": "Walnut table on blackened steel",
+    "category": "tables",
+    "wood": "Black walnut",
+    "kind": "render",
+    "summary": "A walnut top on a slim steel sled, finished in hardwax oil. Design render.",
+    "image": "/renders/walnut-steel-table.webp",
+    "thumb": "/renders/walnut-steel-table-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Walnut dining table on thin black steel sled frames",
+    "featured": false,
+    "render": {
+      "design": "walnut-square-steel-oil-180x90",
+      "view": "hero"
+    }
+  },
+  {
+    "slug": "oak-dining-bench",
+    "title": "White oak dining bench",
+    "category": "furniture",
+    "wood": "White oak",
+    "kind": "render",
+    "summary": "A bench to match the leg-and-apron table, 160 cm long and 45 cm high. Design render.",
+    "image": "/renders/oak-dining-bench.webp",
+    "thumb": "/renders/oak-dining-bench-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Low white oak bench with tapered legs",
+    "featured": true,
+    "render": {
+      "design": "oak-square-legs-oil-160x80",
+      "view": "hero",
+      "height": 0.45,
+      "size": [
+        160,
+        38
+      ]
+    }
+  },
+  {
+    "slug": "cherry-live-edge-coffee-table",
+    "title": "Cherry live-edge coffee table",
+    "category": "furniture",
+    "wood": "Cherry",
+    "kind": "render",
+    "summary": "A low table with a live edge, 120 by 65 cm. Design render.",
+    "image": "/renders/cherry-live-edge-coffee-table.webp",
+    "thumb": "/renders/cherry-live-edge-coffee-table-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Low cherry coffee table with natural wavy edges",
+    "featured": false,
+    "render": {
+      "design": "cherry-live-legs-oil-160x80",
+      "view": "hero",
+      "height": 0.42,
+      "size": [
+        120,
+        65
+      ]
+    }
+  },
+  {
+    "slug": "walnut-writing-desk",
+    "title": "Walnut writing desk",
+    "category": "furniture",
+    "wood": "Black walnut",
+    "kind": "render",
+    "summary": "A desk on tapered legs, 150 by 70 cm, with the same pinned joinery as our tables. Design render.",
+    "image": "/renders/walnut-writing-desk.webp",
+    "thumb": "/renders/walnut-writing-desk-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Walnut desk with tapered legs",
+    "featured": false,
+    "render": {
+      "design": "walnut-square-legs-oil-160x80",
+      "view": "hero",
+      "height": 0.75,
+      "size": [
+        150,
+        70
+      ]
+    }
+  },
+  {
+    "slug": "mortise-and-tenon-exploded",
+    "title": "Mortise and tenon, pulled apart",
+    "category": "joinery",
+    "wood": "Black walnut",
+    "kind": "render",
+    "summary": "The leg-and-apron corner with its tenons out of their mortises and the drawbore pins removed. Render from the configurator's exploded view.",
+    "image": "/renders/mortise-and-tenon-exploded.webp",
+    "thumb": "/renders/mortise-and-tenon-exploded-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Exploded corner of a walnut table showing tenons, mortises and pins",
+    "featured": true,
+    "render": {
+      "design": "walnut-square-legs-oil-220x95",
+      "view": "joint",
+      "explode": 1
+    }
+  },
+  {
+    "slug": "wedged-through-tenon",
+    "title": "Wedged through tenon",
+    "category": "joinery",
+    "wood": "White oak",
+    "kind": "render",
+    "summary": "The trestle stretcher passes through the post and is locked with a walnut wedge. Render from the exploded view.",
+    "image": "/renders/wedged-through-tenon.webp",
+    "thumb": "/renders/wedged-through-tenon-800.webp",
+    "width": 1400,
+    "height": 1050,
+    "alt": "Oak trestle joint with the stretcher tenon and a dark wedge pulled out",
+    "featured": false,
+    "render": {
+      "design": "oak-square-trestle-oil-220x95",
+      "view": "joint",
+      "explode": 1
+    }
+  },
+  {
+    "slug": "mortise-cutting",
+    "title": "Cutting a mortise",
+    "category": "joinery",
+    "wood": "Softwood practice piece",
+    "kind": "photo",
+    "summary": "A chain mortiser takes out the waste for a mortise in one pass; the walls are pared clean by hand.",
+    "image": "/photos/mortise-1400.webp",
+    "thumb": "/photos/mortise-800.webp",
+    "width": 1440,
+    "height": 960,
+    "alt": "Chain mortiser cutting a slot into a pale wooden beam",
+    "featured": false
+  },
+  {
+    "slug": "dovetail-corner",
+    "title": "Dovetailed corner",
+    "category": "joinery",
+    "wood": "Hardwood",
+    "kind": "photo",
+    "summary": "Hand-cut dovetails hold drawer and carcass corners together without fasteners.",
+    "image": "/photos/joint-1400.webp",
+    "thumb": "/photos/joint-800.webp",
+    "width": 1440,
+    "height": 965,
+    "alt": "Close-up of a dovetailed wooden corner",
+    "featured": false
+  },
+  {
+    "slug": "marking-out",
+    "title": "Marking out",
+    "category": "shop",
+    "wood": "Pine",
+    "kind": "photo",
+    "summary": "Every joint starts with a pencil line and a square.",
+    "image": "/photos/marking-1400.webp",
+    "thumb": "/photos/marking-800.webp",
+    "width": 2560,
+    "height": 1707,
+    "alt": "Hands marking a line on a board with a pencil among wood shavings",
+    "featured": false
+  },
+  {
+    "slug": "carving",
+    "title": "Paring and carving",
+    "category": "shop",
+    "wood": "Pine",
+    "kind": "photo",
+    "summary": "Chisels finish what the machines start.",
+    "image": "/photos/carve-1400.webp",
+    "thumb": "/photos/carve-800.webp",
+    "width": 1440,
+    "height": 727,
+    "alt": "Hands carving a curve into a board with a chisel",
+    "featured": false
+  },
+  {
+    "slug": "shavings",
+    "title": "Plane shavings",
+    "category": "shop",
+    "wood": "Mixed hardwoods",
+    "kind": "photo",
+    "summary": "A bench after an afternoon of hand-planing a tabletop flat.",
+    "image": "/photos/shavings-1400.webp",
+    "thumb": "/photos/shavings-800.webp",
+    "width": 1440,
+    "height": 1899,
+    "alt": "Pile of curly wood shavings on a workbench",
+    "featured": false
+  },
+  {
+    "slug": "turning",
+    "title": "Turning a leg",
+    "category": "shop",
+    "wood": "Beech",
+    "kind": "photo",
+    "summary": "Round legs and pulls are turned on the lathe.",
+    "image": "/photos/lathe-1400.webp",
+    "thumb": "/photos/lathe-800.webp",
+    "width": 2560,
+    "height": 1707,
+    "alt": "A wooden blank spinning on a lathe while a gouge cuts it",
+    "featured": false
+  },
+  {
+    "slug": "bench-room",
+    "title": "The bench room",
+    "category": "shop",
+    "wood": "",
+    "kind": "photo",
+    "summary": "Benches, clamps and good light in a big old building.",
+    "image": "/photos/loft-1400.webp",
+    "thumb": "/photos/loft-800.webp",
+    "width": 2560,
+    "height": 1708,
+    "alt": "Workshop interior with benches, tools and tall windows",
+    "featured": false
+  },
+  {
+    "slug": "at-the-bench",
+    "title": "At the bench",
+    "category": "shop",
+    "wood": "",
+    "kind": "photo",
+    "summary": "Fitting a part by hand before glue-up.",
+    "image": "/photos/maker-1400.webp",
+    "thumb": "/photos/maker-800.webp",
+    "width": 1440,
+    "height": 2160,
+    "alt": "Woodworker bent over a bench working on a small wooden part",
+    "featured": false
+  }
+]

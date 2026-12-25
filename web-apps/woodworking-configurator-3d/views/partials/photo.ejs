@@ -1,0 +1,1 @@
+<img src="<%= asset(p.image) %>" srcset="<%= asset(p.thumb) %> 800w, <%= asset(p.image) %> 1400w" sizes="<%= typeof sizes !== 'undefined' ? sizes : '(max-width: 760px) 100vw, 50vw' %>" alt="<%= p.alt %>" width="<%= p.width %>" height="<%= p.height %>" loading="<%= typeof eager !== 'undefined' && eager ? 'eager' : 'lazy' %>" decoding="async">

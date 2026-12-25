@@ -1,0 +1,34 @@
+<%- include('../partials/head') %>
+<% var media = { 'dining-tables': 'walnut-live-edge-trestle', furniture: 'oak-dining-bench', kitchens: 'bench-room', 'built-ins': 'marking-out' }; %>
+<%- include('../partials/page-head', { eyebrow: 'Services', heading: 'Built to order, priced in writing.', lead: 'Every piece starts with a short call and scaled drawings, and ends with us delivering, assembling and leveling it in your home.' }) %>
+<nav class="wrap svc-jump" aria-label="Services on this page">
+  <% site.services.forEach(function (s) { %><a class="chip" href="#<%= s.slug %>"><%= s.name %> <span class="chip-n">from <%= pricing.money(s.from) %></span></a><% }) %>
+</nav>
+<% site.services.forEach(function (s, i) { var p = projects.find(function (x) { return x.slug === media[s.slug]; }); %>
+<section class="section svc-detail<%= i % 2 ? ' section-alt' : '' %>" id="<%= s.slug %>" aria-labelledby="<%= s.slug %>-h">
+  <div class="wrap svc-detail-grid<%= i % 2 ? ' flip' : '' %>">
+    <div>
+      <p class="svc-n">0<%= i + 1 %></p>
+      <h2 id="<%= s.slug %>-h"><%= s.name %></h2>
+      <p class="svc-price">from <strong><%= pricing.money(s.from) %></strong></p>
+      <p class="lead-sm"><%= s.summary %> <%= s.detail %></p>
+      <h3 class="small-h">What is included</h3>
+      <ul class="check-list"><% s.includes.forEach(function (it) { %><li><%= it %></li><% }) %></ul>
+      <p class="timeline"><%= s.timeline %></p>
+      <div class="svc-actions">
+        <a class="btn btn-primary" href="<%= href('/contact?service=' + s.slug) %>">Get a quote</a>
+        <% if (s.slug === 'dining-tables') { %><a class="btn btn-line" href="<%= href('/#build') %>">Design yours in 3D</a><% } %>
+      </div>
+    </div>
+    <% if (p) { %>
+    <figure class="svc-media reveal-clip">
+      <%- include('../partials/photo', { p: p, sizes: '(max-width: 760px) 100vw, 45vw' }) %>
+      <figcaption><%= p.title %><%= p.kind === 'render' ? ' (design render)' : '' %></figcaption>
+    </figure>
+    <% } %>
+  </div>
+</section>
+<% }) %>
+<%- include('../partials/process') %>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

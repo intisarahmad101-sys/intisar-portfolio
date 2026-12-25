@@ -1,0 +1,31 @@
+{
+  "name": "Alder & Vise",
+  "legalName": "Alder & Vise Furniture Makers",
+  "tagline": "Furniture makers",
+  "logo": "/img/logo.svg",
+  "colors": {
+    "primary": "#1d2a2c",
+    "accent": "#8fc2b0",
+    "surface": "#eeebe5",
+    "text": "#111417"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Cormorant Garamond",
+      "files": {
+        "600": "cormorant-garamond-latin-600-normal.woff2",
+        "500 italic": "cormorant-garamond-latin-500-italic.woff2"
+      },
+      "fallback": "'Iowan Old Style', Georgia, serif"
+    },
+    "body": {
+      "family": "Geist",
+      "files": {
+        "400": "geist-sans-latin-400-normal.woff2",
+        "500": "geist-sans-latin-500-normal.woff2"
+      },
+      "fallback": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    }
+  },
+  "radius": "2px"
+}

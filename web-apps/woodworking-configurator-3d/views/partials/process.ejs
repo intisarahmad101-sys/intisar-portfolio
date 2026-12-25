@@ -1,0 +1,17 @@
+<section class="section process-band" aria-labelledby="process-h">
+  <div class="wrap">
+    <div class="section-head split">
+      <h2 id="process-h">From a call to a table in your room.</h2>
+      <p>Six steps, about eight weeks for most tables. You see drawings, boards and progress photos along the way.</p>
+    </div>
+    <ol class="timeline-list">
+      <% site.process.forEach(function (s, i) { %>
+      <li class="reveal" style="--i: <%= i %>">
+        <span class="t-when"><%= s.when %></span>
+        <h3><%= s.title %></h3>
+        <p><%= s.text %></p>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>

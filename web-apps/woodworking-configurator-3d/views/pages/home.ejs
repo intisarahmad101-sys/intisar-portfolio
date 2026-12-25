@@ -1,0 +1,225 @@
+<%
+  var cat = configurator;
+  var d = pricing.defaultDesign(cat);
+  var q = pricing.quote(d, cat);
+  var beats = site.home.beats;
+  var featured = projects.filter(function (p) { return p.featured; }).slice(0, 6);
+  var photo = function (slug) { return projects.find(function (p) { return p.slug === slug; }); };
+  var ICONS = {
+    square: '<path d="M4 9h40v6H4z"/>',
+    live: '<path d="M4 9c6-2 9 1 14 0s9-2 13 0 9 1 13-1v7c-5 1-8 0-12 1s-9 1-14 0-9 0-14 0z"/>',
+    legs: '<path d="M4 7h40v4H4zM7 11h4v28H8zM37 11h4l-1 28h-3z"/><path d="M11 11h26v4H11z" opacity=".5"/>',
+    trestle: '<path d="M4 7h40v4H4zM9 11h5v26H9zM34 11h5v26h-5zM5 37h13v3H5zM30 37h13v3H30zM14 24h20v4H14z"/>',
+    steel: '<path d="M4 7h40v4H4z"/><path d="M9 11v29h1.8V11zM36 11v29h1.8V11zM7 38.2h6V40H7zM34 38.2h6V40h-6z"/><path d="M9 11h28v1.8H9z" opacity=".55"/>'
+  };
+  var icon = function (id) { return '<svg viewBox="0 0 48 44" aria-hidden="true" fill="currentColor">' + ICONS[id] + '</svg>'; };
+%>
+<%- include('../partials/head', { preloadImage: '<link rel="preload" as="image" href="' + asset('/img/poster-d.webp') + '" media="(min-width: 761px)" fetchpriority="high"><link rel="preload" as="image" href="' + asset('/img/poster-m.webp') + '" media="(max-width: 760px)" fetchpriority="high">' }) %>
+<section class="track" id="top" data-track aria-label="Build your table in 3D">
+  <div class="stage" data-stage>
+    <picture class="poster" data-poster>
+      <source media="(max-width: 760px)" srcset="<%= asset('/img/poster-m.webp') %>" width="780" height="1688">
+      <img src="<%= asset('/img/poster-d.webp') %>" alt="A black walnut dining table with tapered legs, lit in a dark studio" width="1600" height="1008" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="gl" data-gl></div>
+    <div class="labels" data-labels aria-hidden="true"></div>
+    <div class="stage-shade" aria-hidden="true"></div>
+
+    <ol class="chapters" aria-hidden="true" data-chapters>
+      <li data-ch="0">Table</li><li data-ch="1">Edge</li><li data-ch="2">Joint</li><li data-ch="3">Boards</li><li data-ch="4">Yours</li>
+    </ol>
+
+    <div class="beat beat-hero is-on" data-beat data-in="-1" data-out="0.15">
+      <p class="kicker"><%= beats[0].kicker %></p>
+      <h1><%= beats[0].heading %></h1>
+      <p class="beat-text"><%= beats[0].text %></p>
+      <div class="beat-actions">
+        <a class="btn btn-accent" href="#build" data-jump="config">Build your table</a>
+        <a class="btn btn-ghost" href="<%= href('/work') %>">See the gallery</a>
+      </div>
+    </div>
+    <div class="beat" data-beat data-in="0.21" data-out="0.37">
+      <p class="kicker"><%= beats[1].kicker %></p>
+      <h2><%= beats[1].heading %></h2>
+      <p class="beat-text"><%= beats[1].text %></p>
+    </div>
+    <div class="beat beat-joint" data-beat data-in="0.43" data-out="0.63" data-joint>
+      <p class="kicker"><%= beats[2].kicker %></p>
+      <% ['legs', 'trestle', 'steel'].forEach(function (b) { %>
+      <div class="joint-copy" data-base-copy="<%= b %>"<%= b === d.base ? '' : ' hidden' %>>
+        <h2><%= beats[2].heading[b] %></h2>
+        <p class="beat-text"><%= beats[2].text[b] %></p>
+      </div>
+      <% }) %>
+    </div>
+    <div class="beat" data-beat data-in="0.67" data-out="0.81">
+      <p class="kicker"><%= beats[3].kicker %></p>
+      <h2><%= beats[3].heading %></h2>
+      <p class="beat-text"><%= beats[3].text %></p>
+    </div>
+
+    <aside class="config" id="build" aria-labelledby="config-h" data-config>
+      <form class="config-form" data-config-form novalidate>
+        <div class="config-head">
+          <p class="kicker">05  Yours</p>
+          <h2 id="config-h"><%= site.home.configurator.heading %></h2>
+          <p class="config-sum" data-sum><%= cat.species[0].name %> · <%= d.length %> × <%= d.width %> cm · seats <%= q.seats %></p>
+        </div>
+        <div class="config-body" data-lenis-prevent>
+          <fieldset class="opt-group">
+            <legend>Wood</legend>
+            <div class="swatches">
+              <% cat.species.forEach(function (s) { %>
+              <label class="swatch" title="<%= s.note %>">
+                <input type="radio" name="species" value="<%= s.id %>"<%= s.id === d.species ? ' checked' : '' %>>
+                <span class="sw-chip" style="background-image:url('<%= asset('/tex/swatch-' + s.id + '.webp') %>')"></span>
+                <span class="sw-name"><%= s.name %></span>
+              </label>
+              <% }) %>
+            </div>
+            <p class="opt-note" data-note="species"><%= cat.species[0].note %></p>
+          </fieldset>
+          <fieldset class="opt-group">
+            <legend>Edge</legend>
+            <div class="seg seg-2">
+              <% cat.edges.forEach(function (o) { %>
+              <label class="seg-opt"><input type="radio" name="edge" value="<%= o.id %>"<%= o.id === d.edge ? ' checked' : '' %>><span><%- icon(o.id) %><%= o.name %><small><%= o.price ? '+' + pricing.money(o.price) : 'Included' %></small></span></label>
+              <% }) %>
+            </div>
+          </fieldset>
+          <fieldset class="opt-group">
+            <legend>Base</legend>
+            <div class="seg seg-3">
+              <% cat.bases.forEach(function (o) { %>
+              <label class="seg-opt"><input type="radio" name="base" value="<%= o.id %>"<%= o.id === d.base ? ' checked' : '' %>><span><%- icon(o.id) %><%= o.name %><small><%= pricing.money(o.price) %></small></span></label>
+              <% }) %>
+            </div>
+            <p class="opt-note" data-note="base"><%= cat.bases[0].note %></p>
+          </fieldset>
+          <fieldset class="opt-group">
+            <legend>Finish</legend>
+            <div class="seg seg-3">
+              <% cat.finishes.forEach(function (o) { %>
+              <label class="seg-opt seg-finish"><input type="radio" name="finish" value="<%= o.id %>"<%= o.id === d.finish ? ' checked' : '' %>><span><i class="sheen sheen-<%= o.id %>" aria-hidden="true"></i><%= o.name %><small><%= o.price ? '+' + pricing.money(o.price) : 'Included' %></small></span></label>
+              <% }) %>
+            </div>
+          </fieldset>
+          <fieldset class="opt-group">
+            <legend>Size</legend>
+            <div class="range">
+              <label for="cfg-length">Length <output data-out="length"><%= d.length %> cm</output></label>
+              <input id="cfg-length" name="length" type="range" min="<%= cat.length.min %>" max="<%= cat.length.max %>" step="<%= cat.length.step %>" value="<%= d.length %>">
+            </div>
+            <div class="range">
+              <label for="cfg-width">Width <output data-out="width"><%= d.width %> cm</output></label>
+              <input id="cfg-width" name="width" type="range" min="<%= cat.width.min %>" max="<%= cat.width.max %>" step="<%= cat.width.step %>" value="<%= d.width %>">
+            </div>
+            <div class="seats" role="group" aria-label="Seats">
+              <span class="seats-label">Seats</span>
+              <% cat.seatPresets.forEach(function (n) { %><button type="button" class="seat-btn" data-seats="<%= n %>" aria-pressed="<%= n === q.seats ? 'true' : 'false' %>"><%= n %></button><% }) %>
+            </div>
+          </fieldset>
+        </div>
+        <div class="config-foot">
+          <div class="price" aria-live="polite" data-price>
+            <p class="price-range"><span data-low><%= pricing.money(q.low) %></span> to <span data-high><%= pricing.money(q.high) %></span></p>
+            <p class="price-meta"><span data-weeks><%= q.weeksMin %> to <%= q.weeksMax %> weeks</span> · seats <span data-seats-out><%= q.seats %></span></p>
+          </div>
+          <details class="breakdown">
+            <summary>How this price is built</summary>
+            <ul data-lines><% q.lines.forEach(function (l) { %><li><span><%= l.label %></span><span><%= pricing.money(l.amount) %></span></li><% }) %></ul>
+            <p>Range is the total minus 8% to plus 12%, rounded to $50. <%= site.home.configurator.note %></p>
+          </details>
+          <a class="btn btn-accent btn-block" href="<%= href('/contact?design=' + pricing.encodeDesign(d)) %>" data-quote-link><%= site.home.configurator.cta %></a>
+          <p class="config-hint" data-hint>Drag the table to turn it.</p>
+        </div>
+      </form>
+    </aside>
+
+    <a class="scroll-cue" href="#build" data-jump="config" aria-hidden="true" tabindex="-1"><span></span>Scroll to explore</a>
+  </div>
+</section>
+<script type="application/json" id="catalog"><%- json(cat) %></script>
+
+<section class="section craft" aria-labelledby="craft-h">
+  <div class="wrap craft-grid">
+    <div class="craft-copy">
+      <h2 id="craft-h"><%= site.home.craft.heading %></h2>
+      <p class="lead-sm"><%= site.home.craft.text %></p>
+      <ul class="points">
+        <% site.home.craft.points.forEach(function (pt) { %><li><h3><%= pt.title %></h3><p><%= pt.text %></p></li><% }) %>
+      </ul>
+      <a class="link-arrow" href="<%= href('/about') %>">Inside the shop</a>
+    </div>
+    <figure class="craft-main reveal-clip">
+      <%- include('../partials/photo', { p: photo('mortise-cutting'), sizes: '(max-width: 760px) 100vw, 55vw' }) %>
+      <figcaption>Cutting a mortise. Every corner of a leg-and-apron table gets two.</figcaption>
+    </figure>
+    <figure class="craft-side reveal-clip">
+      <%- include('../partials/photo', { p: photo('marking-out'), sizes: '(max-width: 760px) 100vw, 30vw' }) %>
+    </figure>
+  </div>
+</section>
+
+<section class="section work-strip" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section-head split">
+      <h2 id="work-h">Designs from the configurator, and the shop behind them.</h2>
+      <a class="link-arrow" href="<%= href('/work') %>">Open the gallery</a>
+    </div>
+  </div>
+  <ul class="strip" data-strip>
+    <% featured.forEach(function (p) { %>
+    <li>
+      <a href="<%= href('/work?category=' + p.category) %>">
+        <span class="strip-img"><%- include('../partials/photo', { p: p, sizes: '(max-width: 760px) 80vw, 34vw' }) %></span>
+        <span class="strip-meta"><%= p.kind === 'render' ? 'Design render' : 'Shop photo' %> · <%= p.wood %></span>
+        <span class="strip-title"><%= p.title %></span>
+      </a>
+    </li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="section woods" aria-labelledby="woods-h">
+  <div class="wrap">
+    <div class="section-head split">
+      <h2 id="woods-h">Four hardwoods, all from North American forests.</h2>
+      <p>Each one is in the configurator, with the real grain. Ask for a free sample set with your quote.</p>
+    </div>
+    <ul class="wood-grid">
+      <% site.woods.forEach(function (w, i) { var s = cat.species.find(function (x) { return x.id === w.id; }); %>
+      <li class="wood reveal" style="--i: <%= i %>">
+        <span class="wood-chip" style="background-image:url('<%= asset('/tex/swatch-' + w.id + '.webp') %>')"></span>
+        <h3><%= w.name %></h3>
+        <p><%= w.note %></p>
+        <p class="wood-rate">Top from <%= pricing.money(s.ratePerSqM) %> per m²</p>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section services-teaser" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="section-head split">
+      <h2 id="svc-h">What we build</h2>
+      <a class="link-arrow" href="<%= href('/services') %>">All services and lead times</a>
+    </div>
+    <ul class="svc-list">
+      <% site.services.forEach(function (s) { %>
+      <li>
+        <a href="<%= href('/services#' + s.slug) %>">
+          <span class="svc-name"><%= s.name %></span>
+          <span class="svc-sum"><%= s.summary %></span>
+          <span class="svc-from">from <%= pricing.money(s.from) %></span>
+        </a>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/process') %>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

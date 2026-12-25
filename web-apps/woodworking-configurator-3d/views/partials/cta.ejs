@@ -1,0 +1,12 @@
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 id="cta-h"><%= site.home.ctaBand.heading %></h2>
+      <p><%= site.home.ctaBand.text %></p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-accent" href="<%= href('/contact') %>">Request a quote</a>
+      <a class="cta-phone" href="tel:<%= site.contact.phoneHref %>">or call <%= site.contact.phone %></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+{
+  "species": [
+    { "id": "walnut", "name": "Black walnut", "ratePerSqM": 1450, "note": "Deep chocolate brown with a soft figure. Oils to a warm glow.", "swatch": "/tex/walnut-1k.jpg" },
+    { "id": "oak", "name": "White oak", "ratePerSqM": 1150, "note": "Honey-gold, open grain, very hard-wearing. Our everyday favorite.", "swatch": "/tex/oak-1k.jpg" },
+    { "id": "cherry", "name": "Cherry", "ratePerSqM": 1250, "note": "Pale pink when cut, it darkens to a rich red-brown within a year.", "swatch": "/tex/cherry-1k.jpg" },
+    { "id": "maple", "name": "Hard maple", "ratePerSqM": 1000, "note": "Pale, dense and quiet. Brightens a dark room.", "swatch": "/tex/maple-1k.jpg" }
+  ],
+  "edges": [
+    { "id": "square", "name": "Square, eased", "price": 0, "weeks": 0, "note": "Crisp edge with a hand-eased arris." },
+    { "id": "live", "name": "Live edge", "price": 650, "weeks": 2, "note": "The tree's natural edge, cleaned and sanded. We pick the slabs with you." }
+  ],
+  "bases": [
+    { "id": "legs", "name": "Tapered legs", "price": 900, "weeks": 0, "note": "Four legs and an apron, joined with pinned mortise and tenons." },
+    { "id": "trestle", "name": "Trestle", "price": 1400, "weeks": 1, "note": "Two trestle ends and a wedged through-tenon stretcher. Knocks down for moving." },
+    { "id": "steel", "name": "Steel sled", "price": 1100, "weeks": 1, "note": "Blackened steel frames, welded and waxed in a local shop." }
+  ],
+  "finishes": [
+    { "id": "oil", "name": "Hardwax oil", "price": 0, "weeks": 0, "note": "Low sheen, deepens the color, easy to touch up at home." },
+    { "id": "matte", "name": "Matte waterborne", "price": 150, "weeks": 0, "note": "Keeps the wood close to its raw color. Very stain-resistant." },
+    { "id": "satin", "name": "Satin lacquer", "price": 320, "weeks": 1, "note": "A tougher film with a soft glow. Needs a week to cure." }
+  ],
+  "length": { "min": 160, "max": 300, "step": 10, "default": 220 },
+  "width": { "min": 80, "max": 110, "step": 5, "default": 95 },
+  "defaults": { "species": "walnut", "edge": "square", "base": "legs", "finish": "oil" },
+  "seatWidthCm": 65,
+  "endSeatsMinWidthCm": 90,
+  "seatPresets": [4, 6, 8, 10],
+  "shopBase": 1600,
+  "rangeLow": 0.92,
+  "rangeHigh": 1.12,
+  "roundTo": 50,
+  "baseWeeks": 6,
+  "longTableCm": 260,
+  "longTableWeeks": 1,
+  "leadSpreadWeeks": 2
+}

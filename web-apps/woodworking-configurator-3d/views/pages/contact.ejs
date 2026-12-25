@@ -1,0 +1,133 @@
+<%- include('../partials/head') %>
+<%
+  var LABELS = { name: 'Name', email: 'Email', phone: 'Phone', projectType: 'Project type', dimensions: 'Sizes', budget: 'Budget', timeline: 'Timeline', location: 'Project location', message: 'Project details' };
+  var v = function (n) { return values && values[n] ? values[n] : ''; };
+  var has = function (n) { return errors && errors[n]; };
+  var describe = function (n, hint) { var ids = []; if (hint) ids.push(n + '-hint'); if (has(n)) ids.push(n + '-error'); return ids.length ? ' aria-describedby="' + ids.join(' ') + '"' : ''; };
+  var invalid = function (n) { return has(n) ? ' aria-invalid="true"' : ''; };
+  var errorKeys = fieldOrder.filter(function (n) { return errors && errors[n]; });
+  var dq = design ? pricing.quote(design, configurator) : null;
+  var dsp = design ? configurator.species.find(function (s) { return s.id === design.species; }) : null;
+%>
+<%- include('../partials/page-head', { eyebrow: site.quote.title, heading: site.quote.heading, lead: site.quote.lead }) %>
+<section class="section section-tight">
+  <div class="wrap contact-grid">
+    <div class="form-card">
+      <% if (notice) { %>
+      <div class="notice notice-<%= notice.kind %>" role="alert"><%= notice.text %></div>
+      <% } %>
+      <% if (errorKeys.length) { %>
+      <div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+        <h2>Please fix <%= errorKeys.length === 1 ? 'this' : 'these ' + errorKeys.length %> to send your request</h2>
+        <ul><% errorKeys.forEach(function (n) { %><li><a href="#<%= n %>"><%= LABELS[n] %>: <%= errors[n] %></a></li><% }) %></ul>
+      </div>
+      <% } else { %>
+      <div class="error-summary" role="alert" tabindex="-1" data-error-summary hidden></div>
+      <% } %>
+      <div class="design-card" data-design-card<%= design ? '' : ' hidden' %>>
+        <span class="dc-chip" data-dc-chip<% if (design) { %> style="background-image:url('<%= asset('/tex/swatch-' + design.species + '.webp') %>')"<% } %>></span>
+        <div class="dc-body">
+          <p class="dc-kicker">Your 3D design is attached</p>
+          <p class="dc-title" data-dc-title><%= design ? dsp.name + ' dining table, ' + design.length + ' × ' + design.width + ' cm' : '' %></p>
+          <p class="dc-text" data-dc-text><%= design ? pricing.describe(design, configurator) : '' %></p>
+          <p class="dc-price">Estimate <strong data-dc-price><%= dq ? pricing.money(dq.low) + ' to ' + pricing.money(dq.high) : '' %></strong></p>
+          <p class="dc-actions"><a data-dc-edit href="<%= design ? href('/') + '?design=' + pricing.encodeDesign(design) + '#build' : href('/') %>">Change it in 3D</a> <button type="button" class="linkish" data-dc-remove>Remove design</button></p>
+        </div>
+      </div>
+      <form method="post" action="<%= isStatic ? '#' : '/contact' %>" novalidate data-quote-form<% if (isStatic) { %> data-demo<% } %>>
+        <input type="hidden" name="design" value="<%= v('design') %>">
+        <div class="row-2">
+          <div class="field<%= has('name') ? ' has-error' : '' %>">
+            <label for="name">Name <span class="req">required</span></label>
+            <% if (has('name')) { %><p class="field-error" id="name-error"><%= errors.name %></p><% } %>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required value="<%= v('name') %>"<%- invalid('name') %><%- describe('name') %>>
+          </div>
+          <div class="field<%= has('email') ? ' has-error' : '' %>">
+            <label for="email">Email <span class="req">required</span></label>
+            <% if (has('email')) { %><p class="field-error" id="email-error"><%= errors.email %></p><% } %>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required value="<%= v('email') %>"<%- invalid('email') %><%- describe('email') %>>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field<%= has('phone') ? ' has-error' : '' %>">
+            <label for="phone">Phone <span class="opt">optional</span></label>
+            <% if (has('phone')) { %><p class="field-error" id="phone-error"><%= errors.phone %></p><% } %>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" value="<%= v('phone') %>"<%- invalid('phone') %><%- describe('phone') %>>
+          </div>
+          <div class="field<%= has('location') ? ' has-error' : '' %>">
+            <label for="location">Project location <span class="opt">optional</span></label>
+            <p class="hint" id="location-hint">Town or ZIP code</p>
+            <% if (has('location')) { %><p class="field-error" id="location-error"><%= errors.location %></p><% } %>
+            <input id="location" name="location" type="text" autocomplete="postal-code" maxlength="80" value="<%= v('location') %>"<%- invalid('location') %><%- describe('location', true) %>>
+          </div>
+        </div>
+        <fieldset class="field<%= has('projectType') ? ' has-error' : '' %>"<%- describe('projectType') %>>
+          <legend>Project type <span class="req">required</span></legend>
+          <% if (has('projectType')) { %><p class="field-error" id="projectType-error"><%= errors.projectType %></p><% } %>
+          <div class="choice-grid">
+            <% site.quote.projectTypes.forEach(function (t, i) { %>
+            <label class="choice"><input type="radio" name="projectType" value="<%= t %>"<%= v('projectType') === t ? ' checked' : '' %><% if (i === 0) { %> id="projectType" required<% } %>><span><%= t %></span></label>
+            <% }) %>
+          </div>
+        </fieldset>
+        <div class="field<%= has('dimensions') ? ' has-error' : '' %>">
+          <label for="dimensions">Sizes <span class="opt">optional</span></label>
+          <p class="hint" id="dimensions-hint">Rough sizes are fine, for example "about 240 x 100 cm, seats 10" or "wall is 3.2 m wide".</p>
+          <% if (has('dimensions')) { %><p class="field-error" id="dimensions-error"><%= errors.dimensions %></p><% } %>
+          <input id="dimensions" name="dimensions" type="text" maxlength="120" value="<%= v('dimensions') %>"<%- invalid('dimensions') %><%- describe('dimensions', true) %>>
+        </div>
+        <div class="row-2">
+          <div class="field<%= has('budget') ? ' has-error' : '' %>">
+            <label for="budget">Budget <span class="req">required</span></label>
+            <% if (has('budget')) { %><p class="field-error" id="budget-error"><%= errors.budget %></p><% } %>
+            <select id="budget" name="budget" required<%- invalid('budget') %><%- describe('budget') %>>
+              <option value="">Choose a range</option>
+              <% site.quote.budgets.forEach(function (b) { %><option<%= v('budget') === b ? ' selected' : '' %>><%= b %></option><% }) %>
+            </select>
+          </div>
+          <div class="field<%= has('timeline') ? ' has-error' : '' %>">
+            <label for="timeline">Timeline <span class="opt">optional</span></label>
+            <% if (has('timeline')) { %><p class="field-error" id="timeline-error"><%= errors.timeline %></p><% } %>
+            <select id="timeline" name="timeline"<%- invalid('timeline') %><%- describe('timeline') %>>
+              <option value="">Choose one</option>
+              <% site.quote.timelines.forEach(function (t) { %><option<%= v('timeline') === t ? ' selected' : '' %>><%= t %></option><% }) %>
+            </select>
+          </div>
+        </div>
+        <div class="field<%= has('message') ? ' has-error' : '' %>">
+          <label for="message">Project details <span class="req">required</span></label>
+          <p class="hint" id="message-hint">The room, the piece and any woods or finishes you like. Links to photos are welcome.</p>
+          <% if (has('message')) { %><p class="field-error" id="message-error"><%= errors.message %></p><% } %>
+          <textarea id="message" name="message" rows="6" maxlength="2000" required<%- invalid('message') %><%- describe('message', true) %>><%= v('message') %></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Leave this field empty</label>
+          <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-accent btn-lg" type="submit">Send request</button>
+          <p class="form-note">We only use your details to reply about this project.</p>
+        </div>
+        <div class="notice notice-info" role="status" tabindex="-1" data-demo-result hidden></div>
+      </form>
+    </div>
+    <aside class="contact-aside" aria-labelledby="direct-h">
+      <h2 id="direct-h">Prefer to talk?</h2>
+      <p>Call or email and we will talk it through.</p>
+      <ul class="plain contact-list">
+        <li><span>Phone</span><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a></li>
+        <li><span>Email</span><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></li>
+        <li><span>Hours</span><%= site.contact.hours %></li>
+        <li><span>Workshop</span><%= site.contact.address.join(', ') %></li>
+      </ul>
+      <h3 class="small-h">What happens next</h3>
+      <ol class="next-steps">
+        <li>We reply within two business days.</li>
+        <li>A short call about the room and the people around the table.</li>
+        <li>You get drawings, wood samples and one written price.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+<script type="application/json" id="catalog"><%- json(configurator) %></script>
+<%- include('../partials/foot') %>

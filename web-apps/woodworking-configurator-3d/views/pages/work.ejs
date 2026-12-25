@@ -1,0 +1,19 @@
+<%- include('../partials/head') %>
+<%- include('../partials/page-head', { eyebrow: 'Gallery', heading: 'Tables, the joints inside them, and the shop.', lead: 'Design renders come straight from the 3D configurator on our home page, so what you see is what you can order. Filter by category and open any item.' }) %>
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter the gallery by category" data-filters>
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span class="chip-n"><%= projects.length %></span></button>
+      <% categories.forEach(function (c) { %>
+      <button type="button" class="chip" aria-pressed="false" data-filter="<%= c.slug %>"><%= c.name %> <span class="chip-n"><%= projects.filter(function (p) { return p.category === c.slug; }).length %></span></button>
+      <% }) %>
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+    <ul class="project-grid" data-project-grid>
+      <% projects.forEach(function (p, i) { %><%- include('../partials/project-card', { p: p, eager: i < 3 }) %><% }) %>
+    </ul>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/lightbox') %>
+<%- include('../partials/foot') %>
