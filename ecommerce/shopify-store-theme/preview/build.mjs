@@ -166,6 +166,14 @@ const sortOptions = [
   ['created-descending', 'Date, new to old'],
 ].map(([value, name]) => ({ value, name }));
 
+// Value order as a merchant would set it in Search & Discovery: roast levels light to dark,
+// everything else A-Z with blends last.
+const ROAST_ORDER = ['Light', 'Medium', 'Medium-dark', 'Dark'];
+function filterValueOrder(param) {
+  if (param.endsWith('roast_level')) return (a, b) => ROAST_ORDER.indexOf(a) - ROAST_ORDER.indexOf(b);
+  return (a, b) => (a === 'Blend') - (b === 'Blend') || a.localeCompare(b);
+}
+
 function listFilter(label, param, url, items, getValue) {
   const counts = new Map();
   items.forEach((p) => {
@@ -173,7 +181,8 @@ function listFilter(label, param, url, items, getValue) {
     if (v != null) counts.set(v, (counts.get(v) || 0) + 1);
   });
   if (counts.size < 2) return null;
-  const values = [...counts.entries()].map(([value, count]) => ({
+  const order = filterValueOrder(param);
+  const values = [...counts.entries()].sort(([a], [b]) => order(a, b)).map(([value, count]) => ({
     label: value,
     value,
     param_name: param,

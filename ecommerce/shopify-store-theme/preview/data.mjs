@@ -34,7 +34,7 @@ export const coffees = [
     bg: '#f1e2c4',
     soldOut: [['1 kg', 'French press']],
     description:
-      '<p>A floral, tea-like washed coffee from smallholder farms around Yirgacheffe, grown at 1,900 to 2,100 metres. Bright citrus up front, a soft peach sweetness as it cools.</p><p><strong>Producer:</strong> Konga washing station<br><strong>Process:</strong> Washed<br><strong>Harvest:</strong> November to January</p>',
+      '<p>A floral, tea-like washed coffee from smallholder farms around Yirgacheffe, grown at 1,900 to 2,100 meters. Bright citrus up front, a soft peach sweetness as it cools.</p><p><strong>Producer:</strong> Konga washing station<br><strong>Process:</strong> Washed<br><strong>Harvest:</strong> November to January</p>',
   },
   {
     handle: 'midnight-ember-espresso',
@@ -130,7 +130,7 @@ export const coffees = [
     label: '#4a6fa5',
     bg: '#dde5f0',
     coarseOnly: true,
-    description: '<p>Pre-ground coarse for cold brew. Steep 100 g in 1 litre of cold water for 16 hours, then dilute 1:1.</p>',
+    description: '<p>Pre-ground coarse for cold brew. Steep 100 g in 1 liter of cold water for 16 hours, then dilute 1:1.</p>',
   },
 ];
 
@@ -148,7 +148,7 @@ export const gear = [
     ],
     art: 'dripper',
     description:
-      '<p>A ribbed porcelain cone that keeps an even flow for one to two cups. Dishwasher safe.</p><ul><li>Fits size 02 cone filters</li><li>Brews 1 to 4 cups</li><li>Height 9 cm</li></ul>',
+      '<p>A ribbed porcelain cone that keeps an even flow for one to two cups. Dishwasher safe.</p><ul><li>Fits size 02 cone filters</li><li>Brews 1 to 2 cups</li><li>Height 9 cm</li></ul>',
   },
   {
     handle: 'stoneware-mug',
@@ -210,7 +210,7 @@ export const collectionsDef = [
   {
     handle: 'coffee',
     title: 'Coffee',
-    description: '<p>Single origins and blends, roasted every Tuesday and Friday. Choose your grind at checkout or buy whole bean for the freshest cup.</p>',
+    description: '<p>Single origins and blends, roasted every Tuesday and Friday. Pick your grind on the product page, or buy whole bean for the freshest cup.</p>',
     products: coffees.map((c) => c.handle),
   },
   {
