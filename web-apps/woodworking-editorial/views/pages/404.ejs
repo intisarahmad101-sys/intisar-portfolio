@@ -1,0 +1,10 @@
+<%- include('../partials/head') %>
+<%- include('../partials/page-head', { label: 'Error 404', heading: 'We could not find that page.', lead: 'The link may be old or mistyped. Try one of these instead.' }) %>
+<section class="section-tight">
+  <div class="wrap ctas">
+    <a class="btn btn-solid" href="<%= href('/') %>">Home</a>
+    <a class="btn btn-line" href="<%= href('/work') %>">Our work</a>
+    <a class="btn btn-line" href="<%= href('/contact') %>">Start a quote</a>
+  </div>
+</section>
+<%- include('../partials/foot') %>

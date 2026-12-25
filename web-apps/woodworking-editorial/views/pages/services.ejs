@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<% var sp = site.servicesPage; %>
+<%- include('../partials/page-head', { label: 'Services', heading: sp.heading, lead: sp.lead }) %>
+<section class="services-sec">
+  <div class="wrap">
+    <% site.services.forEach(function (s, i) { var im = photo(s.img, '(min-width: 900px) 44vw, 100vw'); %>
+    <article class="service<%= i % 2 ? ' is-flip' : '' %>" id="<%= s.slug %>" aria-labelledby="<%= s.slug %>-h">
+      <figure class="service-fig"><div class="img-frame"><img src="<%= im.src %>" srcset="<%= im.srcset %>" sizes="<%= im.sizes %>" alt="<%= s.imgAlt %>" width="1440" height="960" <%- i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %> decoding="async"></div></figure>
+      <div class="service-copy">
+        <p class="service-no">0<%= i + 1 %></p>
+        <h2 class="h2" id="<%= s.slug %>-h"><%= s.name %></h2>
+        <p class="service-from"><small>from</small> <%= s.from %></p>
+        <p class="service-sum"><%= s.summary %></p>
+        <p><%= s.detail %></p>
+        <ul class="rule-list"><% s.includes.forEach(function (it) { %><li><%= it %></li><% }) %></ul>
+        <p class="service-time"><span>Lead time</span> <%= s.timeline %></p>
+        <a class="btn btn-solid" href="<%= href('/contact?service=' + s.slug) %>">Get a quote for <%= s.name.toLowerCase() %></a>
+      </div>
+    </article>
+    <% }) %>
+    <p class="from-note"><%= sp.fromNote %></p>
+  </div>
+</section>
+<section class="woods" aria-labelledby="woods-h">
+  <div class="wrap">
+    <p class="label"><span class="label-no">§</span> Woods we use</p>
+    <h2 class="h2" id="woods-h">Five hardwoods, chosen for how they age.</h2>
+    <ul class="woods-list">
+      <% site.woods.forEach(function (w) { %><li><span class="wood-chip" style="--wood: <%= w.tone %>" aria-hidden="true"></span><h3><%= w.name %></h3><p><%= w.note %></p></li><% }) %>
+    </ul>
+  </div>
+</section>
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 class="h2" id="faq-h">Questions we hear often</h2>
+    <div class="faq-list">
+      <% site.faq.forEach(function (f) { %><details><summary><%= f.q %></summary><p><%= f.a %></p></details><% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

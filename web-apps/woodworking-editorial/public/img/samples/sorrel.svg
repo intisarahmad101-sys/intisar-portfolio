@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#4a2620" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Sorrel &amp; Kerf mark</title>
+  <path d="M36.5 6.4A26 26 0 1 1 27.5 6.4"/>
+  <path d="M32 2V20"/>
+  <path d="M32 24C40 28 45 34 42 42C40 47 35 49 32 50C29 49 24 47 22 42C19 34 24 28 32 24Z" fill="#93a05b" stroke="#4a2620"/>
+  <path d="M32 26V58"/>
+  <path d="M32 36L38 31M32 43L37 39M32 36L26 31M32 43L27 39"/>
+</svg>

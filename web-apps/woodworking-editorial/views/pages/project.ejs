@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<% var p = project; var cat = categories.find(function (c) { return c.slug === p.category; }); var idx = projects.indexOf(p); var next = projects[(idx + 1) % projects.length]; var service = site.services.find(function (s) { return s.slug === p.category; }); %>
+<article class="case">
+  <header class="case-head">
+    <div class="wrap case-head-grid">
+      <p class="label"><a href="<%= href('/work') %>">Work</a> <span aria-hidden="true">/</span> <%= cat.name %></p>
+      <h1 class="page-title"><span class="line"><span class="line-in"><%= p.title %></span></span></h1>
+      <p class="lead"><%= p.summary %></p>
+      <dl class="case-facts">
+        <div><dt>Type</dt><dd><%= cat.name %></dd></div>
+        <div><dt>Wood</dt><dd><%= p.wood %></dd></div>
+        <div><dt>Size</dt><dd><%= p.size %></dd></div>
+        <div><dt>Built in</dt><dd><%= p.leadTime %></dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="wrap">
+    <figure class="case-drawing" data-draw>
+      <%- drawingSvg(p.drawing, p.title + ', front elevation drawing') %>
+      <figcaption><span class="fig-no">Drawing</span> Drawn and approved before any wood is cut.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap case-body">
+    <section class="case-sec"><h2 class="case-h"><span>01</span> The brief</h2><p><%= p.problem %></p></section>
+    <section class="case-sec"><h2 class="case-h"><span>02</span> The wood</h2><p><%= p.woodNote %></p></section>
+    <section class="case-sec"><h2 class="case-h"><span>03</span> The joinery</h2><p><%= p.joinery %></p></section>
+    <section class="case-sec"><h2 class="case-h"><span>04</span> The finish</h2><p><%= p.finish %></p></section>
+  </div>
+  <section class="case-photos wrap" aria-label="In the shop">
+    <% p.photos.forEach(function (ph, i) { var im = photo(ph.img, i === 0 ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 34vw, 100vw'); %>
+    <figure class="case-photo<%= i === 0 ? ' is-lead' : '' %>">
+      <button type="button" class="zoom" data-lightbox data-src="<%= asset('/img/' + ph.img + '-1440.webp') %>" data-caption="<%= ph.caption %>" aria-label="Enlarge photo: <%= ph.caption %>">
+        <img src="<%= im.src %>" srcset="<%= im.srcset %>" sizes="<%= im.sizes %>" alt="<%= ph.caption %>" width="1440" height="960" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="fig-no">In the shop</span> <%= ph.caption %></figcaption>
+    </figure>
+    <% }) %>
+  </section>
+  <div class="wrap case-cta">
+    <a class="btn btn-solid" href="<%= href('/contact?service=' + (service ? service.slug : '')) %>">Start a similar project</a>
+  </div>
+  <nav class="case-next" aria-label="Next project">
+    <a class="wrap case-next-link" href="<%= href('/work/' + next.slug) %>"><span class="label">Next project</span><span class="case-next-title"><%= next.title %> <span aria-hidden="true">&rarr;</span></span></a>
+  </nav>
+</article>
+<dialog class="lightbox" data-lightbox-dialog aria-label="Photo">
+  <form method="dialog"><button class="lb-close" type="submit">Close</button></form>
+  <img data-lb-img alt="">
+  <p class="lb-cap" data-lb-cap></p>
+</dialog>
+<%- include('../partials/foot') %>

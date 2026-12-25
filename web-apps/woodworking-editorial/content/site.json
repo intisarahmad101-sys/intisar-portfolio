@@ -1,0 +1,211 @@
+{
+  "contact": {
+    "phone": "(845) 555-0182",
+    "phoneHref": "+18455550182",
+    "email": "studio@example.com",
+    "address": [
+      "Workshop visits by appointment",
+      "Hudson Valley, New York"
+    ],
+    "hours": "Mon to Fri, 8:00 am to 4:30 pm",
+    "area": "Homes within about two hours of the shop"
+  },
+  "home": {
+    "title": "Custom kitchens, furniture, built-ins and doors",
+    "kicker": "Kitchens, furniture, built-ins and doors, made in the Hudson Valley",
+    "heading": ["Drawn for the room.", "Built at the bench."],
+    "lead": "We design and build kitchens, furniture, built-ins and doors in our own shop: solid hardwood, joinery you can see, and one small team from the first sketch to the last adjustment.",
+    "heroImage": { "src": "plane", "alt": "A woodworker marks a line on a board with a pencil, surrounded by plane shavings", "caption": "Marking the shoulder of a tenon before the first cut." },
+    "primaryCta": "Start a quote",
+    "secondaryCta": "See selected work",
+    "mark": {
+      "label": "The mark",
+      "heading": "Everything here starts from one small drawing.",
+      "text": [
+        "Our mark is a sorrel leaf, which grows along the creek behind the shop, set inside a saw kerf: the thin gap a blade leaves in a board.",
+        "The colors on every page come straight from it. Sorrel for the outline, leaf green for the fill, bone for the paper we draw on."
+      ]
+    },
+    "making": {
+      "label": "How a piece is made",
+      "heading": "Five stages, one bench.",
+      "chapters": [
+        { "img": "plane", "title": "Mark", "text": "Every part starts as a pencil line on a flattened board. We mark from one face and one edge so every joint agrees." },
+        { "img": "mortise", "title": "Cut", "text": "Mortises are cut by machine and fitted by hand, so a tenon slides home with hand pressure and no gaps." },
+        { "img": "lathe", "title": "Turn", "text": "Legs, spindles and pulls are turned on the lathe from the same boards as the rest of the piece." },
+        { "img": "carve", "title": "Shape", "text": "Edges, profiles and details are shaped with chisels and gouges where a router would look mechanical." },
+        { "img": "joint", "title": "Join", "text": "Dovetails and through-tenons are left visible where they matter. Good joinery is part of the design." }
+      ]
+    },
+    "work": {
+      "label": "Selected work",
+      "heading": "Recent pieces, drawn and built here.",
+      "link": "All projects"
+    },
+    "servicesIntro": {
+      "label": "What we make",
+      "heading": "Four kinds of work, priced from a drawing."
+    },
+    "process": {
+      "label": "From sketch to install",
+      "heading": "What working with us looks like.",
+      "steps": [
+        { "title": "Visit and measure", "text": "We come to the room, take measurements and talk through how it is used day to day." },
+        { "title": "Sketch", "text": "Pencil sketches first, so ideas stay cheap to change. We agree a direction together." },
+        { "title": "Drawings and one price", "text": "Scaled drawings, wood and finish samples and a single written price. Changes are priced before we make them." },
+        { "title": "Built at the bench", "text": "Lumber is milled, joined and finished in our shop. You get progress photos along the way." },
+        { "title": "Install and walk-through", "text": "The people who built it install it, adjust every door and drawer and show you how to care for it." }
+      ]
+    },
+    "ctaBand": {
+      "heading": "Tell us about the room.",
+      "text": "Four short steps: what you want made, roughly how big, when, and how to reach you. We reply within two business days."
+    }
+  },
+  "about": {
+    "title": "About the shop",
+    "heading": "A small shop, on purpose.",
+    "lead": "Sorrel & Kerf is a custom woodworking shop. We take on a handful of projects at a time, so the person who measures your room is also the one at the bench building it.",
+    "image": { "src": "maker", "alt": "A woodworker leans over the bench, concentrating on his work", "caption": "Most of the day is spent at the bench, not on the phone." },
+    "story": [
+      "We started the shop to build the work that is hard to find off the shelf: cabinets that fit crooked walls, tables sized to a family, and doors that close the same way in August as they do in January.",
+      "Most projects come from homeowners, designers and builders who want one team to own the job from drawing to install. Keeping the shop small is how we keep that promise."
+    ],
+    "values": [
+      { "title": "Solid wood, honest joinery", "text": "Hardwood frames, dovetailed drawers and mortise-and-tenon joints where they carry load. Plywood only where it is the better material, and we tell you where that is." },
+      { "title": "One written price", "text": "A fixed price from approved drawings. If you change something, we price it in writing before the work is done." },
+      { "title": "Careful installs", "text": "Floors covered, dust controlled and the site swept every day. We are working in your home and treat it that way." }
+    ],
+    "shop": {
+      "heading": "Inside the workshop",
+      "text": "A full milling line, a separate assembly room and a ventilated finishing room, so dust never lands on a wet finish.",
+      "image": { "src": "shavings", "alt": "A workbench covered in wood shavings, with shelves of turned and carved pieces behind it", "caption": "The bench at the end of a day of hand planing." },
+      "items": [
+        "Jointer, planer and wide-belt sander for flat, true stock",
+        "Sliding table saw and router table for clean, square parts",
+        "Hollow-chisel mortiser and dovetail jigs for traditional joinery",
+        "Lathe for legs, spindles and pulls",
+        "Ventilated finishing room for durable waterborne finishes"
+      ]
+    },
+    "preview": {
+      "label": "Demo tool",
+      "heading": "Built around a logo.",
+      "text": "Every color, button and band on this site comes from one brand file, which we fill in from the client's logo. Pick a sample logo to watch the whole site re-theme around it. Contrast for text and buttons is checked automatically, so each version stays readable.",
+      "reset": "Back to Sorrel & Kerf"
+    }
+  },
+  "services": [
+    {
+      "slug": "kitchens",
+      "name": "Kitchens",
+      "quoteType": "Kitchen",
+      "from": "$28,000",
+      "img": "mortise",
+      "imgAlt": "A hollow-chisel mortiser cuts a square slot into a thick board",
+      "summary": "Inset, frameless or shaker cabinetry made to the inch for your room.",
+      "detail": "Full kitchens or a single run of cabinets. We work around windows, uneven floors and out-of-square walls, and coordinate with your countertop and appliance suppliers.",
+      "includes": [
+        "Site measure and layout drawings",
+        "Solid-wood face frames and doors",
+        "Dovetailed drawer boxes on soft-close slides",
+        "Islands, pantries and appliance panels",
+        "Installation and final adjustment"
+      ],
+      "timeline": "10 to 14 weeks from approved drawings"
+    },
+    {
+      "slug": "furniture",
+      "name": "Furniture",
+      "quoteType": "Furniture",
+      "from": "$2,400",
+      "img": "lathe",
+      "imgAlt": "Hands guide a chisel along a spinning piece of wood on a lathe",
+      "summary": "Dining tables, beds, desks and stools sized to your space.",
+      "detail": "One-off pieces and small sets designed around how you live. Choose the wood, the size and the details, and we draw it before we build it.",
+      "includes": [
+        "Concept sketches and a scaled drawing",
+        "Hand-selected boards from regional mills",
+        "Traditional joinery for strength",
+        "Hand-rubbed oil or waterborne finish",
+        "Delivery and placement"
+      ],
+      "timeline": "6 to 10 weeks"
+    },
+    {
+      "slug": "built-ins",
+      "name": "Built-ins",
+      "quoteType": "Built-ins",
+      "from": "$6,500",
+      "img": "joint",
+      "imgAlt": "Close-up of hand-cut dovetails at the corner of a wooden cabinet",
+      "summary": "Bookcases, window seats, mudrooms and media walls that look original to the house.",
+      "detail": "Built-ins scribed to your walls and trimmed to match existing moldings, so they look like they were always there. Lighting and power planned in from the start.",
+      "includes": [
+        "Measure, drawings and trim matching",
+        "Paint-grade or stain-grade construction",
+        "Integrated lighting and outlet cut-outs",
+        "Adjustable shelves and hidden storage",
+        "Installation, caulk and paint-ready finish"
+      ],
+      "timeline": "6 to 10 weeks"
+    },
+    {
+      "slug": "doors",
+      "name": "Doors",
+      "quoteType": "Doors",
+      "from": "$3,200",
+      "img": "carve",
+      "imgAlt": "A carving chisel follows a pencil line on a pale board",
+      "summary": "Entry, interior and sliding doors built from stable, properly dried hardwood.",
+      "detail": "Doors built with engineered cores and solid-wood faces so they stay flat through the seasons. Matched to your existing trim and hardware, or designed new.",
+      "includes": [
+        "Measure of the opening and existing frame",
+        "Stile-and-rail or plank construction",
+        "Glass, panel and hardware options",
+        "Weather-rated finish for exterior doors",
+        "Hanging and adjustment"
+      ],
+      "timeline": "4 to 8 weeks"
+    }
+  ],
+  "servicesPage": {
+    "heading": "What we make, and what it costs to start.",
+    "lead": "Every project is priced from drawings, so these are starting points rather than quotes. The final number depends on size, wood and detail, and you get it in writing before we cut anything.",
+    "fromNote": "\"From\" is the typical starting price for a modest project of that kind, including drawings, building, finishing and installation in our area."
+  },
+  "woods": [
+    { "name": "White oak", "note": "Strong, water-resistant and straight-grained. Our most requested wood for kitchens.", "tone": "#c9a874" },
+    { "name": "Black walnut", "note": "Deep brown with a fine, even texture. A favorite for tables and desks.", "tone": "#5b3f2c" },
+    { "name": "Cherry", "note": "Warm and smooth. Darkens to a rich red-brown over the first year.", "tone": "#a2593a" },
+    { "name": "Hard maple", "note": "Pale, dense and hard-wearing. Takes paint beautifully.", "tone": "#e2cfa6" },
+    { "name": "Ash", "note": "Pale and springy with a bold grain. Ideal for chairs and turned legs.", "tone": "#d6c19a" }
+  ],
+  "faq": [
+    { "q": "Do you only work locally?", "a": "We install within about two hours of the shop. Furniture can be crated and shipped farther; ask and we will price delivery." },
+    { "q": "Can you work from a designer's drawings?", "a": "Yes. We often build from a designer's or architect's plans, and we will send shop drawings back for approval before we start." },
+    { "q": "What happens if I change my mind halfway?", "a": "Changes are fine. We price each one in writing and update the schedule before doing the work, so there are no surprises on the final invoice." }
+  ],
+  "quote": {
+    "title": "Request a quote",
+    "heading": "Four steps to a first price.",
+    "lead": "Tell us what you want made and roughly how big. We reply within two business days with questions, a price range and a time to visit.",
+    "steps": ["Project", "Size and budget", "Timeline", "Your details"],
+    "projectTypes": ["Kitchen", "Furniture", "Built-ins", "Doors", "Something else"],
+    "projectHints": {
+      "Kitchen": "Cabinets, islands, pantries",
+      "Furniture": "Tables, beds, desks, stools",
+      "Built-ins": "Bookcases, window seats, mudrooms",
+      "Doors": "Entry, interior, sliding",
+      "Something else": "Tell us about it"
+    },
+    "sizes": ["One piece", "One wall or run", "A whole room", "Several rooms", "Not sure yet"],
+    "budgets": ["Under $5,000", "$5,000 to $15,000", "$15,000 to $40,000", "Over $40,000", "Not sure yet"],
+    "timelines": ["As soon as possible", "In 1 to 3 months", "In 3 to 6 months", "Just planning for now"],
+    "thanks": {
+      "heading": "Thanks, your request is in.",
+      "text": "We read every request ourselves. Expect a reply within two business days with a few questions, a price range and a time to visit."
+    }
+  },
+  "credits": "Workshop photos: Unsplash. The 3D effect comes from depth estimated on the real photos."
+}

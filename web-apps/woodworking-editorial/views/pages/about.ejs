@@ -1,0 +1,50 @@
+<%- include('../partials/head', { preloadImage: site.about.image.src, preloadSizes: '(min-width: 900px) 58vw, 100vw' }) %>
+<% var a = site.about; var img = photo(a.image.src, '(min-width: 900px) 58vw, 100vw'); var shop = photo(a.shop.image.src, '(min-width: 900px) 34vw, 100vw'); %>
+<%- include('../partials/page-head', { label: a.title, heading: a.heading, lead: a.lead }) %>
+<section class="about-hero">
+  <div class="wrap about-hero-grid">
+    <figure class="about-fig">
+      <div class="img-frame tall"><img src="<%= img.src %>" srcset="<%= img.srcset %>" sizes="<%= img.sizes %>" alt="<%= a.image.alt %>" width="1440" height="2160" fetchpriority="high" decoding="async"></div>
+      <figcaption><span class="fig-no">Fig. 1</span> <%= a.image.caption %></figcaption>
+    </figure>
+    <div class="about-story">
+      <% a.story.forEach(function (t, i) { %><p<%= i === 0 ? ' class="dropcap"' : '' %>><%= t %></p><% }) %>
+    </div>
+  </div>
+</section>
+<section class="values" aria-labelledby="values-h">
+  <div class="wrap">
+    <h2 class="h2" id="values-h">How we work</h2>
+    <ol class="values-list">
+      <% a.values.forEach(function (v, i) { %><li><span class="values-no">0<%= i + 1 %></span><h3><%= v.title %></h3><p><%= v.text %></p></li><% }) %>
+    </ol>
+  </div>
+</section>
+<section class="shop" aria-labelledby="shop-h">
+  <div class="wrap shop-grid">
+    <div class="shop-copy">
+      <p class="label"><span class="label-no">§</span> The workshop</p>
+      <h2 class="h2" id="shop-h"><%= a.shop.heading %></h2>
+      <p><%= a.shop.text %></p>
+      <ul class="rule-list"><% a.shop.items.forEach(function (it) { %><li><%= it %></li><% }) %></ul>
+    </div>
+    <figure class="shop-fig">
+      <div class="img-frame"><img src="<%= shop.src %>" srcset="<%= shop.srcset %>" sizes="<%= shop.sizes %>" alt="<%= a.shop.image.alt %>" width="1440" height="1899" loading="lazy" decoding="async"></div>
+      <figcaption><span class="fig-no">Fig. 2</span> <%= a.shop.image.caption %></figcaption>
+    </figure>
+  </div>
+</section>
+<% if (samples.length) { %>
+<section class="preview-sec" id="brand-preview" aria-labelledby="preview-h">
+  <div class="wrap preview-grid">
+    <div>
+      <p class="label"><span class="label-no">§</span> <%= a.preview.label %></p>
+      <h2 class="h2" id="preview-h"><%= a.preview.heading %></h2>
+      <p><%= a.preview.text %></p>
+      <button type="button" class="btn btn-line" data-bp-reset><%= a.preview.reset %></button>
+    </div>
+    <%- include('../partials/brand-preview', { compact: false }) %>
+  </div>
+</section>
+<% } %>
+<%- include('../partials/foot') %>

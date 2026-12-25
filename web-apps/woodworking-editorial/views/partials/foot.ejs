@@ -1,0 +1,43 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-statement">Drawn for the room.<br>Built at the bench.</p>
+      <a class="btn btn-on-dark" href="<%= href('/contact') %>">Start a quote</a>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h2 class="footer-h">Visit or call</h2>
+        <ul class="plain">
+          <li><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a></li>
+          <li><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></li>
+          <% site.contact.address.forEach(function (line) { %><li><%= line %></li><% }) %>
+          <li><%= site.contact.hours %></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Pages</h2>
+        <ul class="plain">
+          <% pages.forEach(function (p) { %><li><a href="<%= href(p.path) %>"><%= p.nav %></a></li><% }) %>
+        </ul>
+      </div>
+      <% if (samples.length) { %>
+      <div class="footer-preview">
+        <h2 class="footer-h">Brand preview</h2>
+        <p class="footer-small">Demo tool: see this site re-theme around a different logo.</p>
+        <%- include('brand-preview', { compact: true }) %>
+      </div>
+      <% } %>
+    </div>
+    <div class="footer-base">
+      <p><span class="footer-brand"><span class="brand-mark" data-brand-mark><%- logoSvg %></span><span data-brand-name><%= brand.name %></span></span></p>
+      <p>&copy; <%= year %> <%= brand.legalName %>. A sample site for a fictional business. <%= site.credits %><% if (isStatic) { %> Concept, design and build: <a href="https://calvyrn.com">Calvyrn</a>.<% } %></p>
+    </div>
+  </div>
+</footer>
+<div class="bp-pill" data-bp-pill hidden>
+  <span>Previewing <strong data-bp-pill-name></strong></span>
+  <button type="button" class="bp-reset" data-bp-reset>Reset</button>
+</div>
+</body>
+</html>

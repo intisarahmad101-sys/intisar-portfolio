@@ -1,0 +1,14 @@
+<% var cat = categories.find(function (c) { return c.slug === p.category; }); %>
+<article class="card<%= locals.cardClass ? ' ' + locals.cardClass : '' %>" data-category="<%= p.category %>">
+  <a class="card-link" href="<%= href('/work/' + p.slug) %>">
+    <div class="card-media">
+      <div class="card-drawing" data-draw><%- drawingSvg(p.drawing, p.title + ', front elevation drawing') %></div>
+      <% if (p.photos[0]) { %><img class="card-photo" src="<%= asset('/img/' + p.photos[0].img + '-800.webp') %>" alt="" width="800" height="533" loading="lazy" decoding="async"><% } %>
+    </div>
+    <div class="card-body">
+      <p class="card-meta"><span><%= cat.name %></span><span><%= p.wood %></span></p>
+      <h3 class="card-title"><%= p.title %></h3>
+      <p class="card-sum"><%= p.summary %></p>
+    </div>
+  </a>
+</article>

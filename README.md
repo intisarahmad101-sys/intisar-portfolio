@@ -65,6 +65,7 @@ Every project below is working code with its own README and tests, and CI runs t
 | [Django inventory API](full-stack/django-inventory-api) | Multi-warehouse stock control with an audit trail that can't be rewritten | Django 5, DRF, MySQL |
 | [Node.js orders API](full-stack/node-orders-api) | Checkout that can't oversell or double-charge on retry | Express 5, MongoDB, Firebase Auth |
 | [Woodworking company website](web-apps/woodworking-site-express) ([live](https://calvyrn.github.io/portfolio/sites/woodworking-express/)) | Five-page business site re-themed from one logo and four colors, with a filterable gallery and an emailed quote form | Node.js, Express 5, EJS, Nodemailer |
+| [Woodworking company website, editorial edition](web-apps/woodworking-editorial) ([live](https://calvyrn.github.io/portfolio/sites/woodworking-editorial/)) | Five pages built around the client's logo: the logo draws itself, a depth-3D scroll story from real workshop photos, case-study pages, a four-step quote wizard and a live brand preview | Node.js, Express 5, EJS, GSAP, Lenis, WebGL, Nodemailer |
 | [Websites & web applications](web-apps) | 46 live site builds across 32 industries, with booking, carts, quote builders and 360° scroll views | three.js, GSAP, Next.js |
 | [Calvyrn studio case study](calvyrn) | Live studio site and invite-only client portal I run end to end | Firebase, Node.js, Hostinger |
 

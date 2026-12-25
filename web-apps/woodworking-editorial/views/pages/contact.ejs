@@ -1,0 +1,147 @@
+<%- include('../partials/head') %>
+<%
+  var q = site.quote;
+  var LABELS = { projectType: 'Project type', size: 'Size', budget: 'Budget', timeline: 'Timeline', location: 'Project location', name: 'Name', email: 'Email', phone: 'Phone', message: 'Project details' };
+  var ICONS = { Kitchen: 'kitchen', Furniture: 'table', 'Built-ins': 'bookcase', Doors: 'door' };
+  var v = function (n) { return values && values[n] ? values[n] : ''; };
+  var has = function (n) { return errors && errors[n]; };
+  var describe = function (n, hint) { var ids = []; if (hint) ids.push(n + '-hint'); if (has(n)) ids.push(n + '-error'); return ids.length ? ' aria-describedby="' + ids.join(' ') + '"' : ''; };
+  var invalid = function (n) { return has(n) ? ' aria-invalid="true"' : ''; };
+  var errorKeys = fieldOrder.filter(function (n) { return errors && errors[n]; });
+  var err = function (n) { return has(n) ? '<p class="field-error" id="' + n + '-error">' + errors[n].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>' : ''; };
+  var chips = function (name, list, cls) {
+    return list.map(function (t, i) {
+      var id = i === 0 ? ' id="' + name + '"' : '';
+      var safe = t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      return '<label class="chip ' + (cls || '') + '"><input type="radio" name="' + name + '" value="' + safe + '"' + (v(name) === t ? ' checked' : '') + id + '><span>' + safe + '</span></label>';
+    }).join('');
+  };
+%>
+<%- include('../partials/page-head', { label: q.title, heading: q.heading, lead: q.lead }) %>
+<section class="quote-sec">
+  <div class="wrap quote-grid">
+    <div class="wizard-card">
+      <% if (notice) { %><div class="notice notice-<%= notice.kind %>" role="alert"><%= notice.text %></div><% } %>
+      <% if (errorKeys.length) { %>
+      <div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+        <h2>Please fix <%= errorKeys.length === 1 ? 'this' : 'these ' + errorKeys.length %> to send your request</h2>
+        <ul><% errorKeys.forEach(function (n) { %><li><a href="#<%= n %>"><%= LABELS[n] %>: <%= errors[n] %></a></li><% }) %></ul>
+      </div>
+      <% } else { %>
+      <div class="error-summary" role="alert" tabindex="-1" data-error-summary hidden></div>
+      <% } %>
+      <form class="wizard" method="post" action="<%= isStatic ? '#' : href('/contact') %>" novalidate data-quote-form<% if (isStatic) { %> data-demo<% } %>>
+        <div class="wz-progress" data-wz-progress hidden>
+          <ol class="wz-steps">
+            <% q.steps.forEach(function (s, i) { %><li><button type="button" class="wz-step-btn" data-goto="<%= i %>" disabled><span class="wz-n">0<%= i + 1 %></span> <span class="wz-l"><%= s %></span></button></li><% }) %>
+          </ol>
+          <div class="wz-bar" aria-hidden="true"><span data-wz-bar></span></div>
+          <p class="wz-count" data-wz-count aria-live="polite">Step 1 of <%= q.steps.length %>: <%= q.steps[0] %></p>
+        </div>
+
+        <fieldset class="wz-panel<%= has('projectType') ? ' has-error' : '' %>" data-step="0"<%- describe('projectType') %>>
+          <legend class="wz-legend"><span class="wz-legend-n">01</span> What would you like made?</legend>
+          <%- err('projectType') %>
+          <div class="type-grid">
+            <% q.projectTypes.forEach(function (t, i) { %>
+            <label class="type-card">
+              <input type="radio" name="projectType" value="<%= t %>"<%= v('projectType') === t ? ' checked' : '' %><% if (i === 0) { %> id="projectType"<% } %>>
+              <span class="type-art" aria-hidden="true"><% if (ICONS[t]) { %><%- drawingSvg(ICONS[t]) %><% } else { %><svg class="drawing" viewBox="0 0 600 400"><path class="dw-line" d="M180 300L420 120L450 150L210 330L170 340Z M400 135L435 165" pathLength="1"/></svg><% } %></span>
+              <span class="type-name"><%= t %></span>
+              <span class="type-hint"><%= q.projectHints[t] %></span>
+            </label>
+            <% }) %>
+          </div>
+        </fieldset>
+
+        <fieldset class="wz-panel" data-step="1">
+          <legend class="wz-legend"><span class="wz-legend-n">02</span> Roughly how big, and what budget?</legend>
+          <div class="group<%= has('size') ? ' has-error' : '' %>" role="radiogroup" aria-labelledby="size-l"<%- describe('size') %>>
+            <p class="group-l" id="size-l">Size <span class="req">required</span></p>
+            <%- err('size') %>
+            <div class="chip-row"><%- chips('size', q.sizes) %></div>
+          </div>
+          <div class="group<%= has('budget') ? ' has-error' : '' %>" role="radiogroup" aria-labelledby="budget-l"<%- describe('budget') %>>
+            <p class="group-l" id="budget-l">Budget <span class="req">required</span></p>
+            <%- err('budget') %>
+            <div class="chip-row"><%- chips('budget', q.budgets) %></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="wz-panel" data-step="2">
+          <legend class="wz-legend"><span class="wz-legend-n">03</span> When, and where?</legend>
+          <div class="group<%= has('timeline') ? ' has-error' : '' %>" role="radiogroup" aria-labelledby="timeline-l"<%- describe('timeline') %>>
+            <p class="group-l" id="timeline-l">Timeline <span class="opt">optional</span></p>
+            <%- err('timeline') %>
+            <div class="chip-row"><%- chips('timeline', q.timelines) %></div>
+          </div>
+          <div class="field<%= has('location') ? ' has-error' : '' %>">
+            <label for="location">Project location <span class="opt">optional</span></label>
+            <p class="hint" id="location-hint">Town or ZIP code, so we can check it is in our area.</p>
+            <%- err('location') %>
+            <input id="location" name="location" type="text" autocomplete="postal-code" maxlength="80" value="<%= v('location') %>"<%- invalid('location') %><%- describe('location', true) %>>
+          </div>
+        </fieldset>
+
+        <fieldset class="wz-panel" data-step="3">
+          <legend class="wz-legend"><span class="wz-legend-n">04</span> How can we reach you?</legend>
+          <div class="row-2">
+            <div class="field<%= has('name') ? ' has-error' : '' %>">
+              <label for="name">Name <span class="req">required</span></label>
+              <%- err('name') %>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="80" value="<%= v('name') %>"<%- invalid('name') %><%- describe('name') %>>
+            </div>
+            <div class="field<%= has('email') ? ' has-error' : '' %>">
+              <label for="email">Email <span class="req">required</span></label>
+              <%- err('email') %>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" value="<%= v('email') %>"<%- invalid('email') %><%- describe('email') %>>
+            </div>
+          </div>
+          <div class="field<%= has('phone') ? ' has-error' : '' %>">
+            <label for="phone">Phone <span class="opt">optional</span></label>
+            <%- err('phone') %>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" value="<%= v('phone') %>"<%- invalid('phone') %><%- describe('phone') %>>
+          </div>
+          <div class="field<%= has('message') ? ' has-error' : '' %>">
+            <label for="message">Project details <span class="req">required</span></label>
+            <p class="hint" id="message-hint">The room, the piece, rough sizes and any woods or finishes you like.</p>
+            <%- err('message') %>
+            <textarea id="message" name="message" rows="5" maxlength="2000"<%- invalid('message') %><%- describe('message', true) %>><%= v('message') %></textarea>
+          </div>
+          <div class="wz-summary" data-wz-summary hidden></div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Leave this field empty</label>
+          <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="wz-nav">
+          <button type="button" class="btn btn-line" data-wz-back hidden>Back</button>
+          <button type="button" class="btn btn-solid" data-wz-next hidden>Next</button>
+          <button type="submit" class="btn btn-solid" data-wz-submit>Send request</button>
+        </div>
+        <p class="form-note">We only use your details to reply about this project.</p>
+        <div class="notice notice-info" role="status" tabindex="-1" data-demo-result hidden></div>
+      </form>
+    </div>
+    <aside class="quote-aside" aria-labelledby="direct-h">
+      <h2 id="direct-h" class="h3">Prefer to talk?</h2>
+      <p>Call or email and ask for a visit.</p>
+      <dl class="contact-list">
+        <div><dt>Phone</dt><dd><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></dd></div>
+        <div><dt>Hours</dt><dd><%= site.contact.hours %></dd></div>
+        <div><dt>Workshop</dt><dd><%= site.contact.address.join(', ') %></dd></div>
+        <div><dt>We cover</dt><dd><%= site.contact.area %></dd></div>
+      </dl>
+      <h3 class="small-h">What happens next</h3>
+      <ol class="next-steps">
+        <li>We reply within two business days.</li>
+        <li>We visit, measure and talk it through.</li>
+        <li>You get drawings and one written price.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/foot') %>

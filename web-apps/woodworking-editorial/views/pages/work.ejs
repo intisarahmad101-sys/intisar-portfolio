@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<%- include('../partials/page-head', { label: 'Selected work', heading: 'Drawn here, built here.', lead: 'Each project starts as a measured drawing. Open one to see the brief, the wood, the joinery and the finish.' }) %>
+<section class="work-sec">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter projects by category" data-filters>
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="filter-n"><%= projects.length %></span></button>
+      <% categories.forEach(function (c) { var n = projects.filter(function (p) { return p.category === c.slug; }).length; %>
+      <button type="button" class="filter" data-filter="<%= c.slug %>" aria-pressed="false"><%= c.name %> <span class="filter-n"><%= n %></span></button>
+      <% }) %>
+    </div>
+    <p class="sr-only" role="status" data-filter-status></p>
+    <h2 class="sr-only">Projects</h2>
+    <div class="work-grid" data-project-grid>
+      <% projects.forEach(function (p) { %><%- include('../partials/project-card', { p: p }) %><% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

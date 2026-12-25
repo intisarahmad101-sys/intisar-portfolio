@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="no-js" data-page="<%= page.id %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= page.title %></title>
+<meta name="description" content="<%= page.description %>">
+<meta name="theme-color" content="<%= brand.colors.surface %>">
+<meta property="og:title" content="<%= page.title %>">
+<meta property="og:description" content="<%= page.description %>">
+<meta property="og:type" content="website">
+<link rel="icon" href="<%= asset('/favicon.svg') %>" type="image/svg+xml">
+<link rel="preload" href="<%= asset('/fonts/' + brand.fonts.heading.file) %>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<%= asset('/fonts/' + brand.fonts.body.files['400']) %>" as="font" type="font/woff2" crossorigin>
+<% if (locals.preloadImage) { var pre = photo(locals.preloadImage, locals.preloadSizes || '100vw'); %>
+<link rel="preload" as="image" href="<%= pre.src %>" imagesrcset="<%= pre.srcset %>" imagesizes="<%= pre.sizes %>" fetchpriority="high">
+<% } %>
+<link rel="stylesheet" href="<%= asset('/css/brand.css') %>">
+<link rel="stylesheet" href="<%= asset('/css/site.css') %>">
+<script type="application/json" id="brand-samples"><%- samplesJson %></script>
+<script src="<%= asset('/js/theme-boot.js') %>"></script>
+<script defer src="<%= asset('/vendor/lenis.min.js') %>"></script>
+<script defer src="<%= asset('/vendor/gsap.min.js') %>"></script>
+<script defer src="<%= asset('/vendor/ScrollTrigger.min.js') %>"></script>
+<script type="module" src="<%= asset('/js/site.js') %>"></script>
+</head>
+<body class="page-<%= page.id %>" data-page="<%= page.id %>" data-default-name="<%= brand.name %>">
+<a class="skip" href="#main">Skip to content</a>
+<% if (isStatic) { %><div class="demo-bar" role="note"><span>Sample site for a fictional shop. Concept, design and build by Calvyrn. The quote form does not send.</span></div><% } %>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="<%= href('/') %>" aria-label="<%= brand.name %>, home">
+      <span class="brand-mark" data-brand-mark><%- logoSvg %></span>
+      <span class="brand-text"><span class="brand-name" data-brand-name><%= brand.name %></span><span class="brand-tag"><%= brand.tagline %></span></span>
+    </a>
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+      <ul>
+        <% pages.forEach(function (p) { if (p.id === 'contact') return; %>
+        <li><a href="<%= href(p.path) %>"<% if (p.id === page.id || (page.id === 'project' && p.id === 'work')) { %> aria-current="page"<% } %>><%= p.nav %></a></li>
+        <% }) %>
+        <li class="nav-cta-item"><a class="btn btn-solid nav-cta" href="<%= href('/contact') %>"<% if (page.id === 'contact') { %> aria-current="page"<% } %>>Start a quote</a></li>
+      </ul>
+      <p class="nav-contact"><a href="tel:<%= site.contact.phoneHref %>"><%= site.contact.phone %></a><br><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></p>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Menu</span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">

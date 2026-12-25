@@ -1,0 +1,153 @@
+[
+  {
+    "slug": "rift-oak-farmhouse-kitchen",
+    "title": "Rift oak farmhouse kitchen",
+    "category": "kitchens",
+    "featured": true,
+    "drawing": "kitchen",
+    "wood": "Rift-sawn white oak",
+    "size": "18 ft of cabinets and a 7 ft island",
+    "leadTime": "13 weeks",
+    "summary": "Inset shaker cabinets for a 1920s farmhouse, with a tall pantry run and an island that seats four.",
+    "problem": "The old kitchen fought the house: walls out of plumb by almost an inch, a window off-center over the sink, and no pantry. The owners wanted cabinets that looked like they had always been there.",
+    "woodNote": "Rift-sawn white oak has straight, quiet grain on every face, so long runs of doors read as one surface instead of a patchwork.",
+    "joinery": "Face frames are mortise-and-tenon. Drawer boxes are hand-dovetailed in maple. Every cabinet was scribed to the wall on site.",
+    "finish": "Two coats of matte waterborne finish, chosen to stand up to water at the sink without looking plastic.",
+    "photos": [
+      { "img": "mortise", "caption": "Cutting the mortises for the face frames." },
+      { "img": "joint", "caption": "Dovetailed corner on a drawer box." },
+      { "img": "plane", "caption": "Marking out a door rail." }
+    ]
+  },
+  {
+    "slug": "walnut-trestle-table",
+    "title": "Walnut trestle dining table",
+    "category": "furniture",
+    "featured": true,
+    "drawing": "table",
+    "wood": "Black walnut",
+    "size": "9 ft by 40 in, seats ten",
+    "leadTime": "8 weeks",
+    "summary": "A ten-seat table with a bookmatched top and a through-tenon trestle base that comes apart for moving.",
+    "problem": "A family of eight needed one table for weekday dinners and holidays, and it had to fit through a narrow farmhouse door.",
+    "woodNote": "Two wide walnut boards from the same log were bookmatched, so the grain mirrors across the center seam.",
+    "joinery": "Through-tenons with tapered wedges hold the base together. Knock out the wedges and the table comes apart into four pieces.",
+    "finish": "Hand-rubbed oil and wax, easy to refresh after years of use.",
+    "photos": [
+      { "img": "plane", "caption": "Laying out the trestle tenons." },
+      { "img": "carve", "caption": "Shaping the curve on the foot." }
+    ]
+  },
+  {
+    "slug": "ash-counter-stools",
+    "title": "Ash counter stools",
+    "category": "furniture",
+    "featured": true,
+    "drawing": "stool",
+    "wood": "White ash",
+    "size": "Set of four, 26 in seat height",
+    "leadTime": "6 weeks",
+    "summary": "Four stools with turned legs and carved seats, made to tuck fully under a kitchen island.",
+    "problem": "Store-bought stools either stuck out past the island or were too low. The owners wanted a set sized exactly to their counter.",
+    "woodNote": "Ash is springy and strong, the traditional choice for chair legs, and its bold grain shows through a light finish.",
+    "joinery": "Legs are turned with round tenons and wedged into the seat. Stretchers are glued into drilled mortises.",
+    "finish": "Clear waterborne finish with a satin sheen.",
+    "photos": [
+      { "img": "lathe", "caption": "Turning a stool leg on the lathe." },
+      { "img": "carve", "caption": "Carving the dish of a seat." }
+    ]
+  },
+  {
+    "slug": "cherry-writing-desk",
+    "title": "Cherry writing desk",
+    "category": "furniture",
+    "featured": false,
+    "drawing": "desk",
+    "wood": "Cherry",
+    "size": "48 by 24 in",
+    "leadTime": "7 weeks",
+    "summary": "A compact desk with two drawers, tapered legs and a small letter rack, finished in hand-rubbed oil.",
+    "problem": "A home office in a small guest room needed a desk that worked hard but looked like furniture, not office equipment.",
+    "woodNote": "Cherry starts pale pink and darkens to a deep red-brown within a year in daylight.",
+    "joinery": "Legs join the aprons with mortise-and-tenon joints. Drawers are half-blind dovetailed at the front.",
+    "finish": "Hand-rubbed oil, left to darken naturally.",
+    "photos": [
+      { "img": "joint", "caption": "Dovetails on a drawer front." },
+      { "img": "mortise", "caption": "Cutting the leg mortises." }
+    ]
+  },
+  {
+    "slug": "painted-library-wall",
+    "title": "Painted library wall",
+    "category": "built-ins",
+    "featured": true,
+    "drawing": "bookcase",
+    "wood": "Poplar and maple, painted",
+    "size": "14 ft wide, floor to ceiling",
+    "leadTime": "9 weeks",
+    "summary": "Floor-to-ceiling bookcases with a rolling ladder rail, closed cabinets below and lighting in every bay.",
+    "problem": "A long living-room wall with a fireplace off to one side, and far more books than shelves.",
+    "woodNote": "Poplar takes paint smoothly. Shelves are hard maple so they will not sag under a full row of books.",
+    "joinery": "Cabinet boxes are dadoed and screwed; face frames are pocket-joined and scribed to the ceiling.",
+    "finish": "Sprayed primer and two coats of enamel in the owners' color, done in our finishing room.",
+    "photos": [
+      { "img": "plane", "caption": "Marking out shelf positions." },
+      { "img": "shavings", "caption": "Hand-planing the face frame stock." }
+    ]
+  },
+  {
+    "slug": "window-seat-with-drawers",
+    "title": "Window seat with drawers",
+    "category": "built-ins",
+    "featured": false,
+    "drawing": "windowseat",
+    "wood": "Maple, painted, with an oak top",
+    "size": "8 ft wide bay window",
+    "leadTime": "6 weeks",
+    "summary": "A deep window seat with three wide drawers and flanking bookshelves, built into a bay window.",
+    "problem": "An empty bay window and nowhere to keep blankets and toys.",
+    "woodNote": "A solid white oak seat top stays natural against the painted base.",
+    "joinery": "Drawers are dovetailed and run on full-extension slides; the frame is scribed to the bay walls.",
+    "finish": "Painted base, oiled oak top.",
+    "photos": [
+      { "img": "joint", "caption": "A drawer corner before glue-up." }
+    ]
+  },
+  {
+    "slug": "arched-oak-entry-door",
+    "title": "Arched oak entry door",
+    "category": "doors",
+    "featured": true,
+    "drawing": "door",
+    "wood": "Quartersawn white oak",
+    "size": "42 by 96 in with an arched top",
+    "leadTime": "7 weeks",
+    "summary": "A stile-and-rail entry door with an arched top rail and divided glass, built to stay flat through humid summers.",
+    "problem": "The original front door had warped and no stock door fit the arched opening.",
+    "woodNote": "Quartersawn oak moves far less with humidity than flat-sawn boards, which keeps a door flat in its frame.",
+    "joinery": "Stiles and rails are joined with deep mortise-and-tenon joints. The arched rail is laminated from thin strips.",
+    "finish": "Marine-grade spar varnish, five coats on every face.",
+    "photos": [
+      { "img": "mortise", "caption": "Mortising a door stile." },
+      { "img": "carve", "caption": "Fairing the curve of the arched rail." }
+    ]
+  },
+  {
+    "slug": "maple-platform-bed",
+    "title": "Maple platform bed",
+    "category": "furniture",
+    "featured": false,
+    "drawing": "bed",
+    "wood": "Hard maple",
+    "size": "Queen",
+    "leadTime": "6 weeks",
+    "summary": "A low platform bed with a slatted headboard and hidden bolts so it breaks down for moving.",
+    "problem": "A renter who moves every few years wanted one good bed that would survive the trips.",
+    "woodNote": "Hard maple is dense and pale, and it barely dents.",
+    "joinery": "Bed bolts with hidden nuts join the rails to the posts. Headboard slats are tenoned into the rails.",
+    "finish": "Clear waterborne finish.",
+    "photos": [
+      { "img": "lathe", "caption": "Turning the bed post caps." }
+    ]
+  }
+]

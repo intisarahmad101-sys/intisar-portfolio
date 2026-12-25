@@ -1,0 +1,17 @@
+<% if (samples.length) { var isCompact = !!locals.compact; %>
+<div class="bp<%= isCompact ? ' bp-compact' : '' %>" data-brand-preview>
+  <div class="bp-chips" role="group" aria-label="Sample logos">
+    <% samples.forEach(function (s, i) { var t = s.tokens; %>
+    <button type="button" class="bp-chip" data-sample="<%= s.id %>" aria-pressed="<%= i === 0 ? 'true' : 'false' %>" style="--primary:<%= t['--primary'] %>;--primary-text:<%= t['--primary-text'] %>;--accent:<%= t['--accent'] %>;--surface:<%= t['--surface'] %>;--text:<%= t['--text'] %>;--line:<%= t['--line'] %>;--muted:<%= t['--muted'] %>">
+      <span class="bp-mark"><%- s.svg %></span>
+      <span class="bp-text">
+        <span class="bp-name"><%= s.name %></span>
+        <% if (!isCompact) { %><span class="bp-note"><%= s.note %></span><% } %>
+        <span class="bp-swatches" aria-hidden="true"><i style="background:<%= s.colors.primary %>"></i><i style="background:<%= s.colors.accent %>"></i><i style="background:<%= s.colors.surface %>"></i></span>
+      </span>
+    </button>
+    <% }) %>
+  </div>
+  <p class="bp-status" data-bp-status aria-live="polite"></p>
+</div>
+<% } %>

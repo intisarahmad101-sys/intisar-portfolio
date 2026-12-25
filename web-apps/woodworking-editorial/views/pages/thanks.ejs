@@ -1,0 +1,9 @@
+<%- include('../partials/head') %>
+<%- include('../partials/page-head', { label: 'Request received', heading: site.quote.thanks.heading, lead: site.quote.thanks.text }) %>
+<section class="section-tight">
+  <div class="wrap ctas">
+    <a class="btn btn-solid" href="<%= href('/work') %>">Browse our work</a>
+    <a class="btn btn-line" href="<%= href('/about') %>">About the shop</a>
+  </div>
+</section>
+<%- include('../partials/foot') %>

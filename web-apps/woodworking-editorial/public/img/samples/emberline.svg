@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#d8c7a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Emberline Turning sample mark</title>
+  <circle cx="32" cy="33" r="25"/>
+  <circle cx="30" cy="35" r="17"/>
+  <circle cx="29" cy="36" r="9.5" fill="#7fb09e"/>
+  <path d="M48 14L39 26"/>
+  <circle cx="28.5" cy="36.5" r="2.4"/>
+</svg>

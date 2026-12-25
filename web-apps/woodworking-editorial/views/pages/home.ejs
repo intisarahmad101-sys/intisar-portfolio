@@ -1,0 +1,162 @@
+<%- include('../partials/head', { preloadImage: site.home.heroImage.src, preloadSizes: '(min-width: 900px) 42vw, 100vw' }) %>
+<% var h = site.home; var hero = photo(h.heroImage.src, '(min-width: 900px) 42vw, 100vw'); var names = brand.colorNames || {}; %>
+<div class="intro" data-intro>
+  <div class="intro-center" aria-hidden="true">
+    <div class="intro-mark"><%- logoSvg %></div>
+    <p class="intro-name"><%= brand.name %></p>
+    <ul class="intro-swatches">
+      <li style="--c: var(--primary)"><i></i><span data-swatch-name="primary"><%= names.primary || 'Primary' %></span><code data-swatch-hex="--primary"><%= brand.colors.primary %></code></li>
+      <li style="--c: var(--accent)"><i></i><span data-swatch-name="accent"><%= names.accent || 'Accent' %></span><code data-swatch-hex="--accent"><%= brand.colors.accent %></code></li>
+      <li style="--c: var(--surface)"><i></i><span data-swatch-name="surface"><%= names.surface || 'Surface' %></span><code data-swatch-hex="--surface"><%= brand.colors.surface %></code></li>
+    </ul>
+  </div>
+  <div class="intro-bloom" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <button class="intro-skip" type="button" data-intro-skip>Skip intro</button>
+</div>
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <p class="hero-kicker"><%= h.kicker %></p>
+    <h1 class="hero-title rise" id="hero-h" data-rise><% h.heading.forEach(function (line) { %><span class="line"><span class="line-in"><%= line %></span></span><% }) %></h1>
+    <figure class="hero-fig">
+      <div class="hero-img-wrap" data-hero-img><img src="<%= hero.src %>" srcset="<%= hero.srcset %>" sizes="<%= hero.sizes %>" alt="<%= h.heroImage.alt %>" width="1440" height="960" fetchpriority="high" decoding="async"></div>
+      <figcaption><span class="fig-no">Fig. 1</span> <%= h.heroImage.caption %></figcaption>
+    </figure>
+    <div class="hero-foot">
+      <p class="lead"><%= h.lead %></p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="<%= href('/contact') %>"><%= h.primaryCta %></a>
+        <a class="btn btn-line" href="<%= href('/work') %>"><%= h.secondaryCta %></a>
+      </div>
+    </div>
+    <nav class="hero-index" aria-label="Services">
+      <ol>
+        <% site.services.forEach(function (s, i) { %><li><a href="<%= href('/services#' + s.slug) %>"><span class="idx">0<%= i + 1 %></span><%= s.name %></a></li><% }) %>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="mark-sec" aria-labelledby="mark-h">
+  <div class="wrap mark-grid">
+    <div class="mark-art" data-draw>
+      <svg class="mark-guides" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle cx="32" cy="32" r="26" pathLength="1"/><circle cx="32" cy="32" r="13" pathLength="1"/>
+        <path d="M0 32H64M32 0V64M6 6L58 58M58 6L6 58" pathLength="1"/>
+      </svg>
+      <div class="mark-big" data-brand-mark><%- logoSvg %></div>
+    </div>
+    <div class="mark-copy">
+      <p class="label"><span class="label-no">§</span> <%= h.mark.label %></p>
+      <h2 class="h2" id="mark-h"><%= h.mark.heading %></h2>
+      <% h.mark.text.forEach(function (t) { %><p><%= t %></p><% }) %>
+      <ul class="swatches">
+        <li style="--c: var(--primary)"><i></i><span class="sw-name" data-swatch-name="primary"><%= names.primary || 'Primary' %></span><code data-swatch-hex="--primary"><%= brand.colors.primary %></code></li>
+        <li style="--c: var(--accent)"><i></i><span class="sw-name" data-swatch-name="accent"><%= names.accent || 'Accent' %></span><code data-swatch-hex="--accent"><%= brand.colors.accent %></code></li>
+        <li style="--c: var(--surface)"><i></i><span class="sw-name" data-swatch-name="surface"><%= names.surface || 'Surface' %></span><code data-swatch-hex="--surface"><%= brand.colors.surface %></code></li>
+      </ul>
+      <% if (samples.length) { %>
+      <div class="mark-demo">
+        <p class="mark-demo-h"><strong>Demo tool:</strong> pick a sample logo and the whole site re-themes around it.</p>
+        <%- include('../partials/brand-preview', { compact: true }) %>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="making" data-making aria-labelledby="making-h">
+  <div class="making-sticky">
+    <% var poster = photo(h.making.chapters[0].img, '100vw'); %><img class="making-poster" src="<%= poster.src %>" srcset="<%= poster.srcset %>" sizes="100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+    <canvas class="making-canvas" data-making-canvas aria-hidden="true"></canvas>
+    <div class="making-shade" aria-hidden="true"></div>
+    <div class="wrap making-ui">
+      <div class="making-head">
+        <p class="label label-light"><span class="label-no">§</span> <%= h.making.label %></p>
+        <h2 class="h2 making-h" id="making-h"><%= h.making.heading %></h2>
+      </div>
+      <ol class="making-chapters" data-chapters>
+        <% h.making.chapters.forEach(function (c, i) { var ph = photo(c.img, '100vw'); %>
+        <li class="chapter<%= i === 0 ? ' is-active' : '' %>" data-chapter="<%= i %>" data-img="<%= c.img %>">
+          <img class="chapter-img" src="<%= ph.src %>" srcset="<%= ph.srcset %>" sizes="(min-width: 900px) 60vw, 100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="chapter-copy">
+            <span class="chapter-no">0<%= i + 1 %></span>
+            <h3 class="chapter-title"><%= c.title %></h3>
+            <p><%= c.text %></p>
+          </div>
+        </li>
+        <% }) %>
+      </ol>
+      <div class="making-meter" aria-hidden="true"><span class="making-count"><span data-making-index>01</span> / 0<%= h.making.chapters.length %></span><span class="making-bar"><i data-making-bar></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rail" data-rail aria-labelledby="work-h">
+  <div class="rail-sticky">
+    <div class="wrap rail-head">
+      <div>
+        <p class="label"><span class="label-no">§</span> <%= h.work.label %></p>
+        <h2 class="h2" id="work-h"><%= h.work.heading %></h2>
+      </div>
+      <a class="link-arrow" href="<%= href('/work') %>"><%= h.work.link %> <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="rail-viewport" data-rail-viewport>
+      <div class="rail-track" data-rail-track>
+        <% projects.filter(function (p) { return p.featured; }).forEach(function (p, i) { %>
+        <%- include('../partials/project-card', { p: p, cardClass: 'card-rail' }) %>
+        <% }) %>
+        <a class="rail-end" href="<%= href('/work') %>"><span class="rail-end-h">See every project</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" aria-labelledby="svc-h">
+  <div class="wrap">
+    <p class="label"><span class="label-no">§</span> <%= h.servicesIntro.label %></p>
+    <h2 class="h2 svc-h" id="svc-h"><%= h.servicesIntro.heading %></h2>
+    <ol class="svc-list" data-svc-list>
+      <% site.services.forEach(function (s, i) { %>
+      <li class="svc-row" data-img="<%= asset('/img/' + s.img + '-800.webp') %>">
+        <a href="<%= href('/services#' + s.slug) %>">
+          <span class="svc-no">0<%= i + 1 %></span>
+          <span class="svc-name"><%= s.name %></span>
+          <span class="svc-sum"><%= s.summary %></span>
+          <span class="svc-from"><small>from</small> <%= s.from %></span>
+        </a>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+  <div class="svc-float" data-svc-float aria-hidden="true"><img alt="" width="800" height="533"></div>
+</section>
+
+<section class="process" data-process aria-labelledby="process-h">
+  <div class="wrap">
+    <p class="label"><span class="label-no">§</span> <%= h.process.label %></p>
+    <h2 class="h2" id="process-h"><%= h.process.heading %></h2>
+    <div class="process-body">
+      <svg class="process-line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-process-path d="M0 70C90 40 150 96 240 66S390 30 470 62S640 100 720 58S880 34 1000 64" pathLength="1"/></svg>
+      <ol class="process-steps">
+        <% h.process.steps.forEach(function (s, i) { %>
+        <li class="process-step"><span class="process-no">0<%= i + 1 %></span><h3><%= s.title %></h3><p><%= s.text %></p></li>
+        <% }) %>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap cta-inner">
+    <h2 class="cta-h" id="cta-h"><%= h.ctaBand.heading %></h2>
+    <div>
+      <p><%= h.ctaBand.text %></p>
+      <div class="ctas">
+        <a class="btn btn-on-dark" href="<%= href('/contact') %>">Start a quote</a>
+        <a class="link-light" href="tel:<%= site.contact.phoneHref %>">or call <%= site.contact.phone %></a>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>
