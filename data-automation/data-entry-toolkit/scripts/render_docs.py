@@ -36,7 +36,7 @@ CSS = """
 body { font-family: Inter, 'DejaVu Sans', sans-serif; background: #F3F5F8; color: #1B2430; }
 .page { padding: 44px 52px; }
 h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: #12253F; }
-.sub { font-size: 17px; color: #5B6573; margin-top: 6px; }
+.sub { font-size: 17px; color: #5B6573; margin-top: 6px; text-wrap: balance; }
 .row { display: flex; gap: 28px; align-items: stretch; margin-top: 28px; }
 .panel { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(18,37,63,.08);
          overflow: hidden; display: flex; flex-direction: column; }
@@ -82,6 +82,8 @@ table { border-collapse: collapse; width: 100%; }
 .legend { display: flex; gap: 16px; font-size: 12.5px; color: #5B6573; padding: 10px 18px; border-top: 1px solid #E4E8EE; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
 .cover .xl { font-size: 13.5px; } .cover .xl td, .cover .xl th.h { padding: 5px 7px; }
+/* the After table has fewer rows than Before (duplicates merged): taller rows keep the panels level */
+.cover > .panel:last-child .xl td, .cover > .panel:last-child .xl th.h { padding: 8px 7px; }
 .pdf img { display: block; width: 100%; }
 """
 
