@@ -92,7 +92,7 @@ flutter test --coverage              # 25 tests
 | Repository | Demo data ordering, advancing through every step (courier assigned, listeners notified, no change after delivered), cancel allowed only before preparation, injected seed data. |
 | Widgets | List order and counts, Active/Past switch, search and empty states, detail with timeline, items and totals, cancel with confirm and "keep order", live status updates on the open screen, screen-reader labels on the timeline, dark theme. |
 
-Line coverage is 99% (379 of 382 lines; `flutter test --coverage`). CI runs analyze, the format check and the tests on every push ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
+Line coverage is 99% (382 of 385 lines; `flutter test --coverage`). CI runs analyze, the format check and the tests on every push ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
 
 ## Stack
 
