@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   strike: { textDecorationLine: 'line-through' },
 });
 
-/** Removes the browser focus ring in the web preview; focus is shown by the border colour instead. */
+/** Removes the browser focus ring in the web preview; focus is shown by the border color instead. */
 export const noWebOutline = Platform.OS === 'web' ? { outlineWidth: 0, outlineColor: 'transparent' } : null;
 
 export function TextField({

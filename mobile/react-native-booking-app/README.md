@@ -25,7 +25,7 @@ Small appointment businesses usually take bookings by phone, Instagram DMs or a 
 | Answers any time | "Ask" tab answers prices, hours, location, payment, policy and "when is my next appointment?" from the business data, with buttons that jump straight to booking. Works offline; a hosted model can be plugged in behind the same interface. |
 | Works on bad signal | Services, team and the customer's bookings are cached on the device. If the network fails the app shows the saved data with a clear offline banner instead of an error. |
 | Ready for a real backend | All data goes through one `BookingApi` interface. The demo uses an on-device mock; set one environment variable to switch to the included REST client. |
-| Accessible | Screen-reader labels and roles on every control, 44 pt touch targets, WCAG AA text contrast in both themes (checked by a test), no colour-only states. |
+| Accessible | Screen-reader labels and roles on every control, 44 pt touch targets, WCAG AA text contrast in both themes (checked by a test), no color-only states. |
 
 ## Screens
 
@@ -54,7 +54,7 @@ flowchart TB
     HM --> SD[Service detail] --> BF[Booking flow] --> BD[Booking detail]
   end
   subgraph STATE["State (src/state)"]
-    AP[AppStateProvider<br/>session, catalogue, bookings, settings]
+    AP[AppStateProvider<br/>session, catalog, bookings, settings]
     RD[bookingsReducer<br/>pure, unit-tested]
   end
   subgraph DOMAIN["Domain (src/lib, src/assistant)"]
@@ -80,11 +80,11 @@ flowchart TB
 ```
 
 - **Navigation**: Expo Router (file-based). `src/app/index.tsx` is a gate that sends the user to onboarding, sign-in or the tabs. Booking, service and booking-detail screens are a stack on top of the tabs; the permission screen is a modal.
-- **State**: one `AppStateProvider` (React context) owns the session, catalogue, bookings and settings, with a pure reducer for booking updates. No extra state library is needed at this size; the provider's API maps one-to-one onto a Redux or Zustand store if the app grows.
+- **State**: one `AppStateProvider` (React context) owns the session, catalog, bookings and settings, with a pure reducer for booking updates. No extra state library is needed at this size; the provider's API maps one-to-one onto a Redux or Zustand store if the app grows.
 - **API layer**: `BookingApi` defines everything the app needs (`signIn`, `listServices`, `listStaff`, `listMyBookings`, `listBusy`, `createBooking`, `cancelBooking`, `rescheduleBooking`). `createMockApi` implements it on the device with the same validation a server would do; `createRestApi` implements it over HTTP with timeouts, bearer tokens and HTTP-status-to-error mapping. The expected REST endpoints are listed at the top of [`src/api/restApi.ts`](src/api/restApi.ts).
 - **Storage**: a small typed wrapper over AsyncStorage with one namespace (`@nuvela/v1/`), safe fallbacks for corrupt values, and "sign out and clear data" that removes only this app's keys.
 - **Assistant**: `AssistantProvider` has one method, `reply(history, context)`. The default provider is deterministic and offline. `createHttpProvider(url)` sends the conversation to an endpoint you host (which holds any model key) and falls back to the offline answers if that call fails.
-- **Design system**: tokens for colour (light and dark palettes), spacing (4-pt scale), radius and type in [`src/theme/tokens.ts`](src/theme/tokens.ts); shared primitives (`Button`, `Card`, `Chip`, `TextField`, `Badge`, `Avatar`, `FadeIn`) and state components (`Skeleton`, `EmptyState`, `ErrorState`, `Banner`).
+- **Design system**: tokens for color (light and dark palettes), spacing (4-pt scale), radius and type in [`src/theme/tokens.ts`](src/theme/tokens.ts); shared primitives (`Button`, `Card`, `Chip`, `TextField`, `Badge`, `Avatar`, `FadeIn`) and state components (`Skeleton`, `EmptyState`, `ErrorState`, `Banner`).
 
 ### Project layout
 
@@ -176,7 +176,7 @@ CI runs type-check, lint and tests with coverage on every push ([`.github/workfl
 ## What a client gets
 
 - The full source code in their own repository, with this README, the architecture above and the test suite.
-- The app re-branded to their business: name, colours, icon, services, team, opening hours and policies (all in `src/data/seed.ts` and `src/theme/tokens.ts`).
+- The app re-branded to their business: name, colors, icon, services, team, opening hours and policies (all in `src/data/seed.ts` and `src/theme/tokens.ts`).
 - Connection to their backend or booking system through the `BookingApi` interface, or a small backend built to the REST contract above.
 - EAS build profiles set up on their Expo account, a tester build (APK / TestFlight) and help through App Store and Google Play submission.
 - A handover document covering configuration, how to change content, how to release an update, and where each piece of code lives.
