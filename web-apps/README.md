@@ -229,6 +229,7 @@
 
 | Project | Stack |
 |---|---|
+| [Woodworking company website](woodworking-site-express) | Express 5 + EJS, logo-driven theming, filterable gallery, quote form with Nodemailer, static export ([live demo](https://calvyrn.github.io/portfolio/sites/woodworking-express/)) |
 | [Clinic booking platform](../full-stack/clinic-booking-platform) | Next.js + FastAPI + PostgreSQL, patient booking and front-desk dashboard |
 | [Inventory API](../full-stack/django-inventory-api) | Django REST + MySQL, multi-warehouse stock control |
 | [Orders API](../full-stack/node-orders-api) | Express + MongoDB + Firebase Auth, checkout and order management |

@@ -1,0 +1,29 @@
+{
+  "name": "Hartwell & Grain",
+  "legalName": "Hartwell & Grain Woodworks",
+  "tagline": "Custom woodworking",
+  "logo": "/img/logo.svg",
+  "colors": {
+    "primary": "#3d2b1f",
+    "accent": "#c98b3f",
+    "surface": "#f7f2ea",
+    "text": "#1f1a16"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Fraunces",
+      "file": "fraunces-latin-600-normal.woff2",
+      "weight": 600,
+      "fallback": "Georgia, 'Times New Roman', serif"
+    },
+    "body": {
+      "family": "Figtree",
+      "files": {
+        "400": "figtree-latin-400-normal.woff2",
+        "600": "figtree-latin-600-normal.woff2"
+      },
+      "fallback": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    }
+  },
+  "radius": "6px"
+}

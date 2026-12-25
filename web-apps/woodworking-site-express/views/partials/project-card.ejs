@@ -1,0 +1,9 @@
+<li class="project" data-category="<%= p.category %>">
+  <button class="project-open" type="button" data-lightbox data-src="<%= asset(p.image) %>" data-title="<%= p.title %>" data-meta="<%= categories.find(function (c) { return c.slug === p.category; }).name %> · <%= p.wood %>" data-summary="<%= p.summary %>" data-alt="<%= p.alt %>">
+    <span class="project-img"><img src="<%= asset(p.image) %>" alt="<%= p.alt %>" width="800" height="600" loading="<%= typeof eager !== 'undefined' && eager ? 'eager' : 'lazy' %>" decoding="async"></span>
+    <span class="project-body">
+      <span class="project-meta"><%= categories.find(function (c) { return c.slug === p.category; }).name %> · <%= p.wood %></span>
+      <span class="project-title"><%= p.title %></span>
+    </span>
+  </button>
+</li>

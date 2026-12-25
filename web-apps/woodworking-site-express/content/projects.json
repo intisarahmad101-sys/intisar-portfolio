@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "white-oak-shaker-kitchen",
+    "title": "White oak shaker kitchen",
+    "category": "kitchens",
+    "wood": "Rift-sawn white oak",
+    "summary": "Full-height cabinets with inset shaker doors, a tall pantry run and dovetailed drawers on soft-close slides.",
+    "image": "/projects/white-oak-shaker-kitchen.svg",
+    "alt": "Placeholder drawing of a shaker kitchen with upper and lower cabinets",
+    "featured": true,
+    "placeholder": {
+      "tone": "oak",
+      "draw": "kitchen"
+    }
+  },
+  {
+    "slug": "walnut-kitchen-island",
+    "title": "Walnut kitchen island",
+    "category": "kitchens",
+    "wood": "Black walnut",
+    "summary": "A seating island with a deep drawer stack, appliance panels and an end-grain cutting board set into the top.",
+    "image": "/projects/walnut-kitchen-island.svg",
+    "alt": "Placeholder drawing of a kitchen island under three pendant lights",
+    "featured": true,
+    "placeholder": {
+      "tone": "walnut",
+      "draw": "island"
+    }
+  },
+  {
+    "slug": "walnut-trestle-table",
+    "title": "Walnut trestle dining table",
+    "category": "furniture",
+    "wood": "Black walnut",
+    "summary": "A ten-seat table with a bookmatched top and through-tenon trestle base that knocks down for moving.",
+    "image": "/projects/walnut-trestle-table.svg",
+    "alt": "Placeholder drawing of a trestle dining table",
+    "featured": true,
+    "placeholder": {
+      "tone": "walnut",
+      "draw": "table"
+    }
+  },
+  {
+    "slug": "cherry-writing-desk",
+    "title": "Cherry writing desk",
+    "category": "furniture",
+    "wood": "Cherry",
+    "summary": "A compact desk with two drawers, tapered legs and a small letter rack, finished in hand-rubbed oil.",
+    "image": "/projects/cherry-writing-desk.svg",
+    "alt": "Placeholder drawing of a writing desk with two drawers and a letter rack",
+    "featured": false,
+    "placeholder": {
+      "tone": "cherry",
+      "draw": "desk"
+    }
+  },
+  {
+    "slug": "maple-platform-bed",
+    "title": "Maple platform bed",
+    "category": "furniture",
+    "wood": "Hard maple",
+    "summary": "A low platform bed with a paneled headboard and a slatted base. No box spring needed.",
+    "image": "/projects/maple-platform-bed.svg",
+    "alt": "Placeholder drawing of a platform bed with a paneled headboard",
+    "featured": false,
+    "placeholder": {
+      "tone": "maple",
+      "draw": "bed"
+    }
+  },
+  {
+    "slug": "library-wall",
+    "title": "Library wall with rolling ladder",
+    "category": "built-ins",
+    "wood": "White oak, paint-grade maple back",
+    "summary": "Floor-to-ceiling shelving scribed to an old plaster wall, with a brass rail and rolling ladder.",
+    "image": "/projects/library-wall.svg",
+    "alt": "Placeholder drawing of a wall of bookshelves with a rolling ladder",
+    "featured": true,
+    "placeholder": {
+      "tone": "oak",
+      "draw": "library"
+    }
+  },
+  {
+    "slug": "window-seat",
+    "title": "Window seat with deep drawers",
+    "category": "built-ins",
+    "wood": "Paint-grade maple",
+    "summary": "A bay window seat with two full-extension drawers and trim matched to the original casing.",
+    "image": "/projects/window-seat.svg",
+    "alt": "Placeholder drawing of a window seat with two drawers below a window",
+    "featured": false,
+    "placeholder": {
+      "tone": "maple",
+      "draw": "seat"
+    }
+  },
+  {
+    "slug": "arched-oak-entry-door",
+    "title": "Arched oak entry door",
+    "category": "doors",
+    "wood": "Quarter-sawn white oak",
+    "summary": "An arched-top entry door with raised panels, a glazed upper section and a marine-grade finish.",
+    "image": "/projects/arched-oak-entry-door.svg",
+    "alt": "Placeholder drawing of an arched entry door with panels and glass",
+    "featured": true,
+    "placeholder": {
+      "tone": "oak",
+      "draw": "arched"
+    }
+  },
+  {
+    "slug": "walnut-barn-door",
+    "title": "Walnut sliding barn door",
+    "category": "doors",
+    "wood": "Black walnut",
+    "summary": "A plank-and-brace sliding door on blackened steel hardware, closing off a home office.",
+    "image": "/projects/walnut-barn-door.svg",
+    "alt": "Placeholder drawing of a plank sliding barn door on a rail",
+    "featured": false,
+    "placeholder": {
+      "tone": "walnut",
+      "draw": "barn"
+    }
+  }
+]

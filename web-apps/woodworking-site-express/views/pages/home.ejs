@@ -1,0 +1,96 @@
+<%- include('../partials/head') %>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><%= site.home.eyebrow %></p>
+      <h1><%= site.home.heading %></h1>
+      <p class="lead"><%= site.home.lead %></p>
+      <div class="actions">
+        <a class="btn btn-accent btn-lg" href="<%= href('/contact') %>"><%= site.home.primaryCta %></a>
+        <a class="btn btn-ghost btn-lg" href="<%= href('/work') %>"><%= site.home.secondaryCta %></a>
+      </div>
+      <ul class="hero-points" aria-label="What you get">
+        <li>Scaled drawings before we build</li>
+        <li>One fixed, written price</li>
+        <li>Built and installed by our team</li>
+      </ul>
+    </div>
+    <figure class="hero-media">
+      <img src="<%= asset('/img/hero.svg') %>" alt="Placeholder drawing of a custom kitchen on a white oak background" width="900" height="1000" fetchpriority="high">
+      <figcaption class="hero-card"><span class="hero-card-k">From sketch to install</span><span>Drawn, built, finished and fitted by the same small team.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we build</p>
+      <h2 id="svc-h">Four kinds of work, one standard.</h2>
+    </div>
+    <ul class="svc-grid">
+      <% site.services.forEach(function (s, i) { %>
+      <li class="svc-card">
+        <span class="svc-num" aria-hidden="true">0<%= i + 1 %></span>
+        <h3><a href="<%= href('/services#' + s.slug) %>"><%= s.name %></a></h3>
+        <p><%= s.summary %></p>
+        <span class="svc-more" aria-hidden="true">Details &rarr;</span>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section-head split">
+      <div>
+        <p class="eyebrow">Recent work</p>
+        <h2 id="work-h">Pieces made for real rooms.</h2>
+      </div>
+      <a class="link-arrow" href="<%= href('/work') %>">See all projects &rarr;</a>
+    </div>
+    <ul class="project-grid featured">
+      <% projects.filter(function (p) { return p.featured; }).slice(0, 5).forEach(function (p) { %>
+      <%- include('../partials/project-card', { p: p }) %>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="intro-h">
+  <div class="wrap intro-grid">
+    <div>
+      <p class="eyebrow">Our shop</p>
+      <h2 id="intro-h"><%= site.home.intro.heading %></h2>
+      <p class="lead-sm"><%= site.home.intro.text %></p>
+      <a class="link-arrow" href="<%= href('/about') %>">About the shop &rarr;</a>
+    </div>
+    <ul class="woods" aria-label="Woods we work with">
+      <% site.woods.forEach(function (w) { %>
+      <li class="wood">
+        <img src="<%= asset('/img/wood-' + w.tone + '.svg') %>" alt="" width="400" height="260" loading="lazy">
+        <div><h3><%= w.name %></h3><p><%= w.note %></p></div>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-dark" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="proc-h">From first visit to final fitting.</h2>
+    </div>
+    <ol class="steps">
+      <% site.home.process.forEach(function (s, i) { %>
+      <li><span class="step-n" aria-hidden="true"><%= i + 1 %></span><h3><%= s.title %></h3><p><%= s.text %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/lightbox') %>
+<%- include('../partials/foot') %>

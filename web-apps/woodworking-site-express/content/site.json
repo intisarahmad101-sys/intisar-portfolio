@@ -1,0 +1,193 @@
+{
+  "contact": {
+    "phone": "(828) 555-0147",
+    "phoneHref": "+18285550147",
+    "email": "shop@example.com",
+    "address": [
+      "Workshop visits by appointment",
+      "Asheville, North Carolina"
+    ],
+    "hours": "Mon to Fri, 8:00 am to 5:00 pm",
+    "area": "Western North Carolina, within about 90 minutes of Asheville"
+  },
+  "home": {
+    "title": "Custom cabinetry and furniture",
+    "eyebrow": "Kitchens, furniture, built-ins and doors",
+    "heading": "Woodwork drawn for your room and built to outlast it.",
+    "lead": "We design and build kitchens, furniture, built-ins and doors in our own shop, from solid hardwood and joinery you can see. One team from the first sketch to the final coat of finish.",
+    "primaryCta": "Request a quote",
+    "secondaryCta": "See our work",
+    "intro": {
+      "heading": "Made here, start to finish",
+      "text": "Every piece is drawn to fit your space, cut and joined at our bench, finished in our spray room and installed by the people who built it. No catalog boxes, no hand-offs between strangers."
+    },
+    "process": [
+      {
+        "title": "Visit and measure",
+        "text": "We come to you, listen, take measurements and talk through how the room is used."
+      },
+      {
+        "title": "Drawings and a fixed quote",
+        "text": "You get scaled drawings, wood and finish samples and one written price. Changes are priced before we make them."
+      },
+      {
+        "title": "Built in our shop",
+        "text": "Lumber is milled, joined and finished at our bench. We send progress photos along the way."
+      },
+      {
+        "title": "Installed and checked",
+        "text": "Our builders install, adjust every door and drawer and walk you through care before we leave."
+      }
+    ],
+    "ctaBand": {
+      "heading": "Have a room or a piece in mind?",
+      "text": "Send a few details and a rough budget. We reply within two business days with next steps and a time for a visit."
+    }
+  },
+  "about": {
+    "title": "About the shop",
+    "heading": "A small shop that builds things properly.",
+    "lead": "Hartwell & Grain is a small custom woodworking shop. We take on a limited number of projects at a time so each one gets the attention it needs.",
+    "story": [
+      "We started the shop to build the kind of work that is hard to find off the shelf: cabinets that fit crooked walls, tables sized to a family, doors that close the same way in August as in January.",
+      "Most of our work comes from homeowners, designers and builders who want one team to own the job from drawing to install. We keep the shop small on purpose, so the person who measures your room is also at the bench building it."
+    ],
+    "values": [
+      {
+        "title": "Solid wood, honest joinery",
+        "text": "Hardwood frames, dovetailed drawers and mortise-and-tenon joints where they matter. Plywood only where it is the better material, and we tell you where that is."
+      },
+      {
+        "title": "One written price",
+        "text": "A fixed quote from approved drawings. If you change something, we price it in writing before the work is done."
+      },
+      {
+        "title": "Clean, careful installs",
+        "text": "Floors covered, dust controlled and the site swept each day. We are working in your home and treat it that way."
+      }
+    ],
+    "shop": {
+      "heading": "Inside the workshop",
+      "text": "Our shop has a full milling line, a dedicated assembly area and a separate spray room for finishing, so dust never reaches a wet finish.",
+      "items": [
+        "Jointer, planer and wide-belt sander for flat, true stock",
+        "Sliding table saw and router table for clean, square parts",
+        "Mortiser and dovetail jig for traditional joinery",
+        "Ventilated spray room for durable waterborne finishes"
+      ]
+    }
+  },
+  "services": [
+    {
+      "slug": "kitchens",
+      "name": "Kitchens",
+      "quoteType": "Kitchen",
+      "summary": "Inset, frameless or shaker cabinetry made to the inch for your room.",
+      "detail": "Full kitchens or a single run of cabinets. We work around windows, uneven floors and out-of-square walls, and coordinate with your countertop and appliance suppliers.",
+      "includes": [
+        "Site measure and layout drawings",
+        "Solid-wood face frames and doors",
+        "Dovetailed drawer boxes on soft-close slides",
+        "Islands, pantries and appliance panels",
+        "Installation and final adjustment"
+      ],
+      "timeline": "Typical lead time 10 to 14 weeks from approved drawings"
+    },
+    {
+      "slug": "furniture",
+      "name": "Furniture",
+      "quoteType": "Furniture",
+      "summary": "Dining tables, beds, desks and cabinets sized to your space.",
+      "detail": "One-off pieces and small sets designed around how you live. Choose the wood, the size and the details, and we draw it before we build it.",
+      "includes": [
+        "Concept sketches and a scaled drawing",
+        "Hand-selected boards from local suppliers",
+        "Traditional joinery for strength",
+        "Hand-rubbed oil or durable waterborne finish",
+        "Delivery and placement"
+      ],
+      "timeline": "Typical lead time 6 to 10 weeks"
+    },
+    {
+      "slug": "built-ins",
+      "name": "Built-ins",
+      "quoteType": "Built-ins",
+      "summary": "Bookcases, window seats, mudrooms and media walls that look original to the house.",
+      "detail": "Built-ins scribed to your walls and trimmed to match existing moldings, so they look like they were always there. Lighting and power planned in from the start.",
+      "includes": [
+        "Measure, drawings and trim matching",
+        "Paint-grade or stain-grade construction",
+        "Integrated lighting and outlet cut-outs",
+        "Adjustable shelves and hidden storage",
+        "Installation, caulk and paint-ready finish"
+      ],
+      "timeline": "Typical lead time 6 to 10 weeks"
+    },
+    {
+      "slug": "doors",
+      "name": "Doors",
+      "quoteType": "Doors",
+      "summary": "Entry, interior and barn doors built from stable, properly dried hardwood.",
+      "detail": "Doors built with engineered cores and solid-wood faces so they stay flat through the seasons. Matched to your existing trim and hardware, or designed new.",
+      "includes": [
+        "Measure of the opening and existing frame",
+        "Stile-and-rail or plank construction",
+        "Glass, panel and hardware options",
+        "Weather-rated finish for exterior doors",
+        "Hanging and adjustment"
+      ],
+      "timeline": "Typical lead time 4 to 8 weeks"
+    }
+  ],
+  "woods": [
+    {
+      "name": "White oak",
+      "note": "Strong, water-resistant, straight grain. Our most requested wood for kitchens.",
+      "tone": "oak"
+    },
+    {
+      "name": "Black walnut",
+      "note": "Deep brown with a fine, even texture. A favorite for tables and furniture.",
+      "tone": "walnut"
+    },
+    {
+      "name": "Cherry",
+      "note": "Warm and smooth. Darkens to a rich red-brown over the first year.",
+      "tone": "cherry"
+    },
+    {
+      "name": "Hard maple",
+      "note": "Pale, dense and very hard-wearing. Takes paint beautifully.",
+      "tone": "maple"
+    }
+  ],
+  "quote": {
+    "title": "Request a quote",
+    "heading": "Tell us about your project.",
+    "lead": "A few details help us give you a realistic price range on the first call. Fields marked required are needed to reply.",
+    "projectTypes": [
+      "Kitchen",
+      "Furniture",
+      "Built-ins",
+      "Doors",
+      "Something else"
+    ],
+    "budgets": [
+      "Under $5,000",
+      "$5,000 to $15,000",
+      "$15,000 to $40,000",
+      "Over $40,000",
+      "Not sure yet"
+    ],
+    "timelines": [
+      "As soon as possible",
+      "In 1 to 3 months",
+      "In 3 to 6 months",
+      "Just planning for now"
+    ],
+    "thanks": {
+      "heading": "Thanks, your request is in.",
+      "text": "We read every request ourselves. Expect a reply within two business days with a few questions and a time for a visit."
+    }
+  }
+}

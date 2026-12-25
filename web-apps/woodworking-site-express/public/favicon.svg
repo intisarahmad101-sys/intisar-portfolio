@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hartwell &amp; Grain logo">
+  <rect width="64" height="64" rx="14" fill="#3d2b1f"/>
+  <g fill="none" stroke="#c98b3f" stroke-width="2.6" stroke-linecap="round">
+    <ellipse cx="29" cy="33" rx="6" ry="8"/>
+    <path d="M29 15c11 0 19 8 19 18s-8 18-19 18"/>
+    <path d="M29 21c-7 0-12 5.4-12 12s5 12 12 12"/>
+    <path d="M29 9c-14 0-24 10.7-24 24"/>
+  </g>
+  <path d="M51 12v40" stroke="#f7f2ea" stroke-width="3" stroke-linecap="round"/>
+</svg>

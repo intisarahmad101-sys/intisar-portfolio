@@ -74,6 +74,9 @@ jobs:
       - name: Orders API (integration tests on in-memory MongoDB)
         working-directory: full-stack/node-orders-api
         run: npm install --no-audit --no-fund && npm test
+      - name: Woodworking website (routes, quote form, static export, lint)
+        working-directory: web-apps/woodworking-site-express
+        run: npm ci --no-audit --no-fund && npm test && npm run lint
       - name: Clinic frontend (type-check and production build)
         working-directory: full-stack/clinic-booking-platform/frontend
         run: npm install --no-audit --no-fund && npx tsc --noEmit && npm run build

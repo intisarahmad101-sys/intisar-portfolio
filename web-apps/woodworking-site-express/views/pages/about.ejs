@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/page-head', { eyebrow: site.about.title, heading: site.about.heading, lead: site.about.lead }) %>
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="prose">
+      <h2>How we work</h2>
+      <% site.about.story.forEach(function (para) { %><p><%= para %></p><% }) %>
+    </div>
+    <figure class="about-media">
+      <img src="<%= asset('/img/shop.svg') %>" alt="Placeholder drawing of a writing desk on a walnut background" width="800" height="600" loading="lazy">
+    </figure>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="values-h">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">What you can count on</p><h2 id="values-h">Three promises on every job.</h2></div>
+    <ul class="value-grid">
+      <% site.about.values.forEach(function (v) { %><li class="value"><h3><%= v.title %></h3><p><%= v.text %></p></li><% }) %>
+    </ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="shop-h">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">The workshop</p>
+      <h2 id="shop-h"><%= site.about.shop.heading %></h2>
+      <p class="lead-sm"><%= site.about.shop.text %></p>
+    </div>
+    <ul class="check-list">
+      <% site.about.shop.items.forEach(function (it) { %><li><%= it %></li><% }) %>
+    </ul>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="area-h">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Where we work</p>
+    <h2 id="area-h">Service area</h2>
+    <p class="lead-sm"><%= site.contact.area %>. Furniture can be delivered further by arrangement.</p>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

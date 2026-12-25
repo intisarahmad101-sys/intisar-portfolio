@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<%- include('../partials/page-head', { eyebrow: 'Services', heading: 'Built to measure, quoted in writing.', lead: 'Every project starts with a visit and scaled drawings, and ends with our own team installing and adjusting the work.' }) %>
+<nav class="wrap svc-jump" aria-label="Services on this page">
+  <% site.services.forEach(function (s) { %><a class="chip" href="#<%= s.slug %>"><%= s.name %></a><% }) %>
+</nav>
+<% site.services.forEach(function (s, i) { var p = projects.find(function (x) { return x.category === s.slug; }); %>
+<section class="section svc-detail<%= i % 2 ? ' section-alt' : '' %>" id="<%= s.slug %>" aria-labelledby="<%= s.slug %>-h">
+  <div class="wrap svc-detail-grid<%= i % 2 ? ' flip' : '' %>">
+    <div>
+      <p class="eyebrow">0<%= i + 1 %> · <%= s.name %></p>
+      <h2 id="<%= s.slug %>-h"><%= s.summary %></h2>
+      <p class="lead-sm"><%= s.detail %></p>
+      <h3 class="small-h">What is included</h3>
+      <ul class="check-list"><% s.includes.forEach(function (it) { %><li><%= it %></li><% }) %></ul>
+      <p class="timeline"><%= s.timeline %></p>
+      <a class="btn btn-primary" href="<%= href('/contact?service=' + s.slug) %>">Get a quote for <%= s.name.toLowerCase() %></a>
+    </div>
+    <% if (p) { %>
+    <figure class="svc-media">
+      <img src="<%= asset(p.image) %>" alt="<%= p.alt %>" width="800" height="600" loading="lazy">
+      <figcaption><%= p.title %> · <%= p.wood %></figcaption>
+    </figure>
+    <% } %>
+  </div>
+</section>
+<% }) %>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>
