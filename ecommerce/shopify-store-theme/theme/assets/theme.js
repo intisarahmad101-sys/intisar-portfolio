@@ -1,5 +1,5 @@
 /**
- * Site-wide behaviour: header menus, announcement bar, hero slideshow, quantity inputs.
+ * Site-wide behavior: header menus, announcement bar, hero slideshow, quantity inputs.
  */
 import { prefersReducedMotion } from './theme-utils.js';
 

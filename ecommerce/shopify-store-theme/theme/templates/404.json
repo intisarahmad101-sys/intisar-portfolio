@@ -5,7 +5,7 @@
       "type": "featured-collection",
       "settings": {
         "eyebrow": "Popular right now",
-        "heading": "Start with a favourite",
+        "heading": "Start with a favorite",
         "collection": "best-sellers",
         "products_to_show": 4,
         "columns_desktop": 4,

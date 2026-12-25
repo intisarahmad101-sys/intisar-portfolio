@@ -58,7 +58,7 @@ function roastDots(level, x, y, color) {
   return out;
 }
 
-/** A stand-up kraft pouch with a coloured label. */
+/** A stand-up kraft pouch with a colored label. */
 function bagShape(p, cx, top, w, h) {
   const left = cx - w / 2;
   const right = cx + w / 2;

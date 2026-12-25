@@ -12,7 +12,7 @@ Most small stores start on a free theme and hit the same walls:
 
 1. **The cart breaks the flow.** "Add to cart" reloads the page or jumps to `/cart`, so shoppers lose their place and abandon.
 2. **Filters and variants feel clumsy.** Collection pages have no filtering, and the product page shows prices or "Add to cart" for combinations that are sold out.
-3. **Customisation needs a developer.** Changing the hero, the menu promo or the upsell means editing code, and heavy page builders slow the store down.
+3. **Customization needs a developer.** Changing the hero, the menu promo or the upsell means editing code, and heavy page builders slow the store down.
 
 ## The solution
 
@@ -22,15 +22,15 @@ Most small stores start on a free theme and hit the same walls:
 | Bigger orders | Free-shipping progress bar in the drawer and on the cart page, updated live after every change ("You are $14.00 away from free shipping"). A one-tap upsell product in the drawer that hides itself once it is in the cart. |
 | Variants that make sense | Pill-style option picker. Price, compare-at price, sold-out state, the selected image and the URL (`?variant=`) update instantly. Values with no stock for the current selection are struck through and announced to screen readers. |
 | Shoppers find products fast | Shopify storefront filtering (availability, price range, product type and metafield filters set up in Search & Discovery) plus sorting. Results update in place through the Section Rendering API, with a slide-out filter panel on mobile and a plain form fallback without JavaScript. |
-| Navigation for a growing catalogue | Mega menu with columns and an optional image promo, standard dropdowns, a full-screen accordion menu on mobile and a search panel in the header. |
-| Store owner in control | Everything is a section or block with settings: slides, feature columns, featured collections, image with text, newsletter, footer columns, product page blocks (including app blocks). Colours, fonts, corner radius, page width and cart behaviour live in Theme settings. |
-| Fast and accessible | No jQuery, no frameworks. JavaScript is split per feature and only the product and collection pages load their own scripts. Skip link, visible focus styles, keyboard-operable menus, focus trap in the drawer, `aria-live` updates, labelled controls and alt text throughout. |
+| Navigation for a growing catalog | Mega menu with columns and an optional image promo, standard dropdowns, a full-screen accordion menu on mobile and a search panel in the header. |
+| Store owner in control | Everything is a section or block with settings: slides, feature columns, featured collections, image with text, newsletter, footer columns, product page blocks (including app blocks). Colors, fonts, corner radius, page width and cart behavior live in Theme settings. |
+| Fast and accessible | No jQuery, no frameworks. JavaScript is split per feature and only the product and collection pages load their own scripts. Skip link, visible focus styles, keyboard-operable menus, focus trap in the drawer, `aria-live` updates, labeled controls and alt text throughout. |
 
 ## Screens
 
 | Collection with filters | Product page, variant selected | Cart drawer |
 |---|---|---|
-| ![Collection page with filters and sorting](docs/collection.png) | ![Product page with Charcoal colour selected and Terracotta sold out](docs/product.png) | ![Cart drawer with free shipping progress and upsell](docs/cart-drawer.png) |
+| ![Collection page with filters and sorting](docs/collection.png) | ![Product page with Charcoal color selected and Terracotta sold out](docs/product.png) | ![Cart drawer with free shipping progress and upsell](docs/cart-drawer.png) |
 
 ![Mobile: product page, cart drawer and filter panel](docs/mobile.png)
 
@@ -49,7 +49,7 @@ theme/
   snippets/        product-card, price, facets, cart-item, free-shipping-bar, pagination,
                    icon, meta-tags, css-variables, social-links (documented with {% doc %})
   assets/          base.css, theme.js, cart.js, product.js, facets.js, theme-utils.js
-preview/           static preview: liquidjs renderer, demo catalogue, SVG art, screenshots
+preview/           static preview: liquidjs renderer, demo catalog, SVG art, screenshots
 tests/             Vitest + jsdom unit tests for the JavaScript
 scripts/           Theme Check runner (fails on any error or warning)
 ```
@@ -62,7 +62,7 @@ scripts/           Theme Check runner (fails on any error or warning)
 | Cart | Line items with quantity and remove, order note, free-shipping bar, subtotal, checkout and accelerated checkout buttons, cross-sell collection |
 | Other | Search with filters, collections list, 404 with search, content pages, password page |
 
-## Customising in the theme editor
+## Customizing in the theme editor
 
 Everything below is changed in **Online Store > Themes > Customize**, no code needed.
 
@@ -82,7 +82,7 @@ Everything below is changed in **Online Store > Themes > Customize**, no code ne
 
 | Section | Settings |
 |---|---|
-| Announcement bar | Up to 4 messages with links, colours, seconds between messages |
+| Announcement bar | Up to 4 messages with links, colors, seconds between messages |
 | Header | Menu, sticky header, mega menu promo block (menu item, image, heading, link) |
 | Hero slideshow | Height, autoplay and speed, screen reader label; per slide: image, small heading, heading, text, two buttons, content position, overlay strength |
 | Feature columns | Heading, background; up to 4 features with icon, title and text |
@@ -124,12 +124,12 @@ After installing:
 
 1. Create the menus `main-menu`, `footer` and `help` (Online Store > Navigation), or pick your own menus in the header and footer sections.
 2. In Search & Discovery, add the filters you want (availability, price and product type work straight away).
-3. Upload the logo and the hero, story and menu promo images (the templates reference the demo file names, which a new store does not have), set colours and fonts in Theme settings, and set the free-shipping threshold to match your shipping rate.
+3. Upload the logo and the hero, story and menu promo images (the templates reference the demo file names, which a new store does not have), set colors and fonts in Theme settings, and set the free-shipping threshold to match your shipping rate.
 4. For products that need different tabs (gear instead of coffee), assign the `product.gear` template in the product's admin page.
 
 ## Static preview (no Shopify store needed)
 
-The preview renders **the real theme files** (layout, JSON templates, sections, snippets and the locale file) with [liquidjs](https://liquidjs.com) and a demo catalogue shaped like Shopify's Liquid objects. Shopify-only tags and filters (`{% section %}`, `{% sections %}`, `{% form %}`, `{% paginate %}`, `image_url`, `money`, `t` and others) are emulated, and a small in-browser stand-in for the Cart API makes the drawer, quick add and quantity changes work.
+The preview renders **the real theme files** (layout, JSON templates, sections, snippets and the locale file) with [liquidjs](https://liquidjs.com) and a demo catalog shaped like Shopify's Liquid objects. Shopify-only tags and filters (`{% section %}`, `{% sections %}`, `{% form %}`, `{% paginate %}`, `image_url`, `money`, `t` and others) are emulated, and a small in-browser stand-in for the Cart API makes the drawer, quick add and quantity changes work.
 
 ```bash
 npm install
@@ -164,14 +164,14 @@ CI runs Theme Check, the unit tests and the preview build on every push ([`.gith
 | Product | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Cart | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-On a live store, scores also depend on the merchant's photos, installed apps and Shopify's own scripts, so I re-run Lighthouse on the client's store after launch.
+Mobile Performance can move by a point between runs (I saw 98 or 99 on the home and collection pages). On a live store, scores also depend on the merchant's photos, installed apps and Shopify's own scripts, so I re-run Lighthouse on the client's store after launch.
 
 To reproduce: `npm run preview:serve`, then `npx lighthouse http://localhost:4173/ --preset=desktop` (omit `--preset` for mobile).
 
 ## What a client gets
 
 - The theme as a zip and as a Git repository, installed on their store as an unpublished theme for review.
-- Their branding applied: logo, colours, fonts, menus, homepage sections and product templates.
+- Their branding applied: logo, colors, fonts, menus, homepage sections and product templates.
 - A short editor guide (the settings tables above, adapted to their store) so their team can change content without code.
 - Theme Check, unit tests and Lighthouse results for their store, and a handover call.
 - Bug fixes for issues found after launch, for the period agreed in the contract.

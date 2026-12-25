@@ -76,7 +76,7 @@
     "best-sellers": {
       "type": "featured-collection",
       "settings": {
-        "eyebrow": "Customer favourites",
+        "eyebrow": "Customer favorites",
         "heading": "Best-selling roasts",
         "collection": "best-sellers",
         "products_to_show": 4,
